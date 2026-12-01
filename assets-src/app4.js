@@ -1,0 +1,117 @@
+// Portal do Aluno e da Família: Hoje do aluno, AVA, entrada, telas de bloqueio e a ponte que recebe o que vem do Portal da Equipe.
+(function () {
+  "use strict";
+  var esc = F.esc, ic = F.ic, HOJE = F.HOJE, ph = R2.ph;
+  function S() { return F.get(); }
+
+  // ---------- Hoje do aluno ----------
+  F.hojeAluno = function () {
+    var c = F.conta(), a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), ag = F.agora(), hr = +ag.slice(0, 2), dd = R2.diaAulas(a), dia = E.grade[dd.w - 1];
+    var i = -1, agoraNa = false;
+    if (dd.hoje) { E.horas.forEach(function (x, k) { if (i < 0 && ag < x[1]) { i = k; agoraNa = ag >= x[0]; } }); } else i = 0;
+    var d = E.disc.filter(function (x) { return x.nome == dia[i]; })[0] || {};
+    var h = R2.chegouBanner() + '<section class="ola"><span class="eb">' + esc(F.fext(HOJE)) + "</span><h1>" + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + "</h1><p>" + esc(t.nome) + ", " + esc(t.sala) + ".</p></section>";
+    h += '<section class="prox" aria-labelledby="t-prox"><span class="eb" id="t-prox">' + (dd.hoje ? (agoraNa ? "Agora" : "Próxima aula") : "Primeira aula de " + esc(F.fext(dd.data).split(",")[0]) ) + '</span><div class="agora"><span class="hr">' + E.horas[i][0] + '</span><div class="qual"><b>' + esc(dia[i]) + "</b><span>" + esc(d.prof || "") + " · " + esc(t.sala) + " · até " + E.horas[i][1] + '</span></div></div><div class="dia-aulas" aria-label="Aulas do dia">' + dia.map(function (x, k) { return '<i class="' + (dd.hoje && ag >= E.horas[k][1] ? "foi" : k == i ? "ag" : "") + '" title="' + esc(x) + '"></i>'; }).join("") + '</div><a class="lk" href="#/horario">Ver o dia inteiro</a></section>';
+    var pv = R2.provasSemana(a, 6);
+    h += '<section class="cx"><div class="cx-h"><h2>Provas desta semana</h2><a href="#/agenda?v=provas">Calendário</a></div>' + (pv.length ? '<ul class="lista">' + pv.map(function (p) { return '<li><span class="ic ' + (p.data == HOJE ? "al" : "") + '">' + ic("agenda") + '</span><div><span class="t">' + esc(p.disc) + " " + esc(F.rel(p.data)) + '</span><span class="d">' + esc(F.fdl(p.data)) + ". " + esc(p.conteudo) + ".</span></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nenhuma prova nos próximos dias.</p>') + "</section>";
+    var nl = R2.naoLidos();
+    h += '<section class="cx"><div class="cx-h"><h2>Avisos</h2><a href="#/avisos">Todos</a></div>' + (nl.length ? '<ul class="lista">' + nl.slice(0, 3).map(function (x) { return '<li><span class="ic">' + ic("avisos") + '</span><div><span class="t">' + esc(x.c.titulo) + '</span><span class="d">' + esc(x.c.texto) + '</span></div><span class="fim"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">Li</button></span></li>'; }).join("") + "</ul>" : '<p class="muted">Tudo lido.</p>') + "</section>";
+    var f = R2.freq(a);
+    h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Frequência</h2><a href="#/frequencia">Detalhes</a></div><p style="font:700 40px/1 var(--f-tt);color:var(--brand)">' + F.num(f.pres) + '%</p><p class="muted">de presença no ano.' + (f.alerta.length ? " Atenção em " + esc(f.alerta.map(function (x) { return x.nome; }).join(", ")) + "." : "") + "</p></section>";
+    var oc = S().oc.filter(function (o) { return o.aluno == a.id && F.difDias(o.data) >= -10; });
+    h += '<section class="cx"><div class="cx-h"><h2>Registros</h2><a href="#/ocorrencias">Ver</a></div><p class="muted">' + (oc.length ? "Há " + (oc.length == 1 ? "um registro recente" : oc.length + " registros recentes") + " sobre você. A sua família também recebeu." : "Nenhum registro recente.") + "</p></section></div>";
+    h += '<div class="atalhos"><a class="atalho" href="#/notas"><span class="ic">' + ic("notas") + '</span>Notas<small>4º bimestre</small></a><a class="atalho" href="#/carteirinha"><span class="ic ok">' + ic("carteirinha") + '</span>Carteirinha<small>Para a portaria</small></a><a class="atalho" href="#/ava"><span class="ic al">' + ic("ava") + '</span>AVA e Portal SAE<small>Atividades e livros</small></a><a class="atalho" href="#/pedidos"><span class="ic">' + ic("pedidos") + "</span>Declarações<small>Na hora</small></a></div>";
+    if (c.maior) h += '<p class="nota">Você tem 18 anos. Veja em <a href="#/conta">Minha conta</a> como ficam os seus dados.</p>';
+    return h;
+  };
+
+  // ---------- AVA e Portal SAE ----------
+  F.tela("ava", "aluno", function () {
+    var h = ph("Sistema de ensino", "AVA e Portal SAE", "Atividades, livros digitais e videoaulas ficam no ambiente do SAE Digital, com o login que a escola entrega. O portal só leva você até lá.");
+    h += '<section class="cx"><div class="acoes"><button class="bt cta gr" type="button" data-acao="ava">' + ic("externo") + "Abrir o AVA</button></div><p class=\"nota\" style=\"margin-top:12px\">A confirmar com a escola: como o aluno do Dom Bosco entra hoje no AVA. Se a SAE permitir, o login fica um só.</p></section>";
+    return h;
+  });
+  F.ACOES.ava = function () { F.toast("Prévia: no portal real, abre o AVA do SAE Digital."); };
+
+  // ---------- bloqueio e não encontrado ----------
+  F.tela("semacesso", "ambos", function (r) {
+    var c = F.conta();
+    if (c.tipo == "aluno") return '<div class="trancado"><span class="ic pe">' + ic("trava") + "</span><h1>Esta parte é só dos responsáveis</h1><p class=\"sub\">O login do aluno não mostra financeiro, contrato, saúde, autorizados de busca, dados de outros alunos nem nada da equipe da escola. Fale com a sua família.</p><a class=\"bt\" href=\"#/hoje\">Voltar para o Hoje</a></div>";
+    return '<div class="trancado"><span class="ic al">' + ic("trava") + "</span><h1>O financeiro fica com quem assina o contrato</h1><p class=\"sub\">Você vê tudo o que é escolar. Boletos e contrato aparecem só para o responsável financeiro.</p><a class=\"bt\" href=\"#/hoje\">Voltar para o Hoje</a></div>";
+  });
+  F.tela("naoachei", "ambos", function () { return '<div class="trancado"><span class="ic">' + ic("info") + '</span><h1>Página não encontrada</h1><a class="bt" href="#/hoje">Voltar para o Hoje</a></div>'; });
+
+  // ---------- entrada ----------
+  F.entrada = function () {
+    var C = F.CONTAS, cur = F.conta();
+    function card(k) {
+      var x = C[k], resp = x.tipo == "resp";
+      return '<a class="perfil' + (cur && cur.id == k ? " atual" : "") + '" href="#/hoje" data-conta="' + k + '"><div class="top">' + F.av(x.nome, resp ? "c2" : "c0") + "<div><b>" + esc(x.nome.split(" ").slice(0, resp ? 1 : 2).join(" ")) + "</b>" + F.st(x.tag, resp ? "al" : "ok") + "</div></div><p>" + esc(x.resumo) + '</p><span class="vai">Entrar' + ic("seta") + "</span></a>";
+    }
+    var r = document.getElementById("perfis-resp"), a = document.getElementById("perfis-aluno");
+    if (r) r.innerHTML = ["camila", "luciana", "andre"].map(card).join("");
+    if (a) a.innerHTML = ["al-pedro", "al-mariana", "al-lucas"].map(card).join("");
+    F.aplicarTema(F.temaEscolhido());
+  };
+
+  // ---------- ponte: o que chega do Portal da Equipe (#/chegou?d=) ----------
+  function normPub(p) {
+    if (p && typeof p == "object" && p.tipo) return { tipo: p.tipo, valor: p.valor };
+    if (typeof p == "string") { if (F.B.SEG[p]) return { tipo: "segmento", valor: p }; if (F.TU[p]) return { tipo: "turma", valor: p }; }
+    return { tipo: "escola" };
+  }
+  function corta(s, n) { return String(s == null ? "" : s).trim().slice(0, n); }
+  function usarConta(kidIds, soResp) {
+    var c = F.conta();
+    function serve(x) { if (!x || (soResp && x.tipo != "resp")) return null; var L = x.tipo == "resp" ? x.filhos : [x.aluno]; return L.filter(function (id) { return kidIds.indexOf(id) > -1; })[0] || null; }
+    var k = serve(c);
+    if (!k) { ["camila", "luciana"].some(function (id) { var x = F.CONTAS[id], kk = serve(x); if (kk) { c = x; k = kk; return true; } return false; }); }
+    if (!k) { var a = F.AL[kidIds[0]]; c = F.DF.contaDe(a); k = a.id; }
+    F.setConta(c.id); if (c.tipo == "resp") F.setFilho(k);
+  }
+  F.chegou = function (raw) {
+    var d; try { d = F.b64urlLer(raw); } catch (e) { F.toast("Não deu para ler o que veio do Portal da Equipe."); return "#/"; }
+    var s = S(), tipo = d && d.tipo, id = corta(d && d.id, 30) || ("eq-" + F.DF.hashN(raw).toString(36));
+    var alunoId = d && (d.alunoId || (d.alunos && d.alunos[0]));
+    var a = alunoId && F.AL[alunoId];
+    if (tipo == "ocorrencia" || tipo == "atraso") {
+      if (!a) { F.toast("O link do Portal da Equipe está incompleto."); return "#/"; }
+      usarConta([a.id], true);
+      if (tipo == "ocorrencia") {
+        var o = s.oc.filter(function (x) { return x.id == id; })[0];
+        if (!o) { o = { id: id, aluno: a.id, data: /^\d{4}-\d{2}-\d{2}$/.test(d.data || "") ? d.data : HOJE, hora: corta(d.hora, 5), categoria: corta(d.categoria || d.tipoOcorrencia, 40) || "Outros", local: corta(d.local, 40), relato: corta(d.relato, 280) || "Registro da escola.", prov: corta(d.providencia, 200) || "A coordenação acompanha.", quem: corta(d.quemRegistrou, 60) || "Coordenação", ciencia: null }; s.oc.push(o); }
+        F.V.chegou = { id: o.id, txt: "Ocorrência d" + F.artigo(a) + " " + F.primeiro(a.nome) + " registrada por: " + o.quem + "." };
+        F.salvar(); F.toast("Chegou agora do Portal da Equipe: ocorrência.");
+        return o.ciencia ? "#/ocorrencias" : "#/hoje";
+      }
+      var x = s.atrasos.filter(function (y) { return y.id == id; })[0];
+      if (!x) { x = { id: id, aluno: a.id, data: HOJE, hora: corta(d.hora, 5) || F.agora(), motivo: corta(d.motivo, 60) || "Não informado", trouxe: corta(d.quemTrouxe, 60) || "Não informado" }; s.atrasos.push(x); s.atrasosMes[a.id] = (s.atrasosMes[a.id] || 0) + 1; }
+      F.V.chegou = { id: x.id, txt: "A portaria registrou a chegada d" + F.artigo(a) + " " + F.primeiro(a.nome) + " às " + x.hora + "." };
+      F.salvar(); F.toast("Chegou agora do Portal da Equipe: atraso.");
+      return "#/dia";
+    }
+    if (tipo == "comunicado" || tipo == "evento") {
+      var pub = normPub(d.publico), kids = F.B.A.filter(function (y) { return F.publicoOk(pub, y); }).map(function (y) { return y.id; });
+      if (!kids.length) { F.toast("O link do Portal da Equipe está incompleto."); return "#/"; }
+      var c = F.conta(), meus = c ? (c.tipo == "resp" ? c.filhos : [c.aluno]) : [];
+      var pref = meus.filter(function (k) { return kids.indexOf(k) > -1; });
+      usarConta(pref.length ? pref : (function () { var dem = F.CONTAS.camila.filhos.concat(F.CONTAS.luciana.filhos).filter(function (k) { return kids.indexOf(k) > -1; }); return dem.length ? dem : kids; })(), false);
+      if (tipo == "comunicado") {
+        var base = DADOS.avisos(F.B).some(function (y) { return y.id == id; });
+        if (!base && !s.extraAv.some(function (y) { return y.id == id; })) s.extraAv.push({ id: id, titulo: corta(d.titulo, 90) || "Comunicado", texto: corta(d.texto, 600), pub: pub, em: HOJE, por: corta(d.quem || d.por, 40) || "Escola", pedeLeitura: d.pedeLeitura !== false, novo: true });
+        F.V.chegou = { id: id, txt: "Comunicado da escola: " + (corta(d.titulo, 90) || "novo aviso") + "." };
+        F.salvar(); F.toast("Chegou agora do Portal da Equipe: comunicado.");
+        return "#/avisos";
+      }
+      var baseE = DADOS.eventos(F.B).some(function (y) { return y.id == id; });
+      if (!baseE && !s.extraEv.some(function (y) { return y.id == id; })) s.extraEv.push({ id: id, titulo: corta(d.titulo, 90) || "Evento", data: /^\d{4}-\d{2}-\d{2}$/.test(d.data || "") ? d.data : DADOS.addUteis(HOJE, 3), hora: corta(d.hora, 5) || "08:00", local: corta(d.local, 60) || "Escola", pub: pub, confirma: d.pedeConfirmacao !== false });
+      F.V.chegou = { id: id, txt: "Evento na agenda: " + (corta(d.titulo, 90) || "novo evento") + "." };
+      F.salvar(); F.toast("Chegou agora do Portal da Equipe: evento.");
+      return "#/agenda";
+    }
+    F.toast("Este link não é do Portal da Equipe.");
+    return "#/";
+  };
+
+  F.iniciar();
+})();

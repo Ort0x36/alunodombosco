@@ -1,0 +1,61 @@
+# Portal Dom Bosco | Aluno e Família (prévia)
+
+Prévia navegável do Portal do Aluno e da Família do Colégio Dom Bosco Vila Matilde, feita pela Sentiero AI. Tudo o que aparece é **fictício**: nomes, notas, faltas, ocorrências e pedidos são gerados por computador. Da escola, só o nome e a marca (a mesma da landing e do Portal da Equipe, sem rebrand).
+
+- No ar: https://alunodombosco.vercel.app
+- Portal da Equipe (ligado a este): https://portaldombosco.vercel.app
+- Landing de matrículas: https://dombosco-eta.vercel.app
+
+## Como gerar
+
+```
+cd sistema/portal-familia/site
+python3 assets-src/build.py     # gera index.html, favicon.svg, robots.txt e sitemap.xml
+python3 assets-src/make_og.py   # gera og-image.jpg (imagem do link no WhatsApp); aumente OG_VER no build.py ao mudar
+```
+
+Teste local: `python3 -m http.server 8834 --bind 127.0.0.1` dentro desta pasta e abra http://127.0.0.1:8834/ (confira o `<title>`: outra porta pode estar com outro site). `?t=09:10` no endereço simula outro horário (próxima aula do aluno).
+Push na `main` publica sozinho na Vercel.
+
+## Onde fica cada coisa
+
+| Arquivo | O que é |
+|---|---|
+| `assets-src/index.src.html` | Esqueleto: abertura com a marca (mochila na barra), topo com troca de filho, menu, barra de abas do celular, tela de entrada e rodapé |
+| `assets-src/portal.css` | Estilo, só com variáveis de cor (tokens de `sistema/cores-claro-escuro.md`) |
+| `assets-src/tema-escuro.css` | Tokens do modo escuro; o build coloca no `@media (prefers-color-scheme: dark)` e no `[data-tema="escuro"]` |
+| `assets-src/marca.js` | Cópia do `marca.js` da landing (monograma DB) |
+| `assets-src/icones.js` | Ícones de linha (`currentColor`), usados no HTML fixo e nas telas |
+| `assets-src/dados-escola.js` | **Cópia sem mudança** do `sistema/site/assets-src/dados-escola.js` (semente 2027): mesmos alunos, turmas, responsáveis, autorizados, avisos e eventos do Portal da Equipe |
+| `assets-src/dados-familia.js` | Camada própria: contas da demonstração, vida escolar de cada aluno (horário, provas, notas, frequência, por semente do id) e o estado inicial coerente com o Portal da Equipe (OC-0341, atraso do Pedro às 07:15, pedidos P-4202, P-4204, P-4205) |
+| `assets-src/app1.js` | Núcleo: estado, contas e vínculo, tema Claro/Escuro/Sistema, rotas, menu, abas, abertura, ponte (codificação) |
+| `assets-src/app2.js` | Regras (o que precisa de você, frequência, notas) e telas comuns: agenda, avisos, frequência, notas, horário, ocorrências |
+| `assets-src/app3.js` | Telas do responsável: Hoje, registros do dia, autorizados, pedidos, rematrícula, saúde, financeiro, carteirinha, conta |
+| `assets-src/app4.js` | Hoje do aluno, AVA, entrada, telas de bloqueio e o receptor da ponte (`#/chegou?d=`) |
+
+## Contas da demonstração
+
+| Conta | Quem | O que mostra |
+|---|---|---|
+| Camila (mãe) | Laura (3º ano, a173) e Pedro (7º ano, a306) | Dois filhos em segmentos diferentes, responsável financeira |
+| Luciana (mãe) | Mariana (1ª série, a430) | Pais separados, guarda compartilhada, assina o contrato; avô autorizado vence em 31/12 |
+| André (pai) | Mariana | Pais separados, login próprio: vê tudo o que é escolar, sem financeiro e sem fazer rematrícula |
+| Pedro (aluno) | 7º ano | Login de aluno do Fundamental II |
+| Mariana (aluna) | 1ª série | Login de aluno do Ensino Médio |
+| Lucas (aluno) | Pré-vestibular, 18 anos (a474) | Aviso de titularidade dos dados |
+
+Educação Infantil e Fundamental I não têm login de aluno (explicado na entrada). Quando a equipe manda algo de outro aluno pela ponte, o portal monta a conta do responsável pedagógico desse aluno na hora.
+
+## O que é prévia
+
+- Sem login: a pessoa escolhe a conta na entrada. No portal real, o responsável entra com CPF e código no WhatsApp; o aluno, com RA e senha.
+- O que a pessoa faz (ciente, Vou, Li, propor autorizado, pedidos, rematrícula, saída antecipada) fica no `localStorage` do aparelho, chave `pfa-estado`; a conta em `pfa-conta`, o filho escolhido em `pfa-filho` e a aparência em `pfa-tema`. Num dia novo, os dados voltam ao começo. "Restaurar a prévia" (menu e entrada) apaga as ações.
+- Botões de fora (Minhas Faturas da educbank, AVA do SAE, baixar PDF, trocar senha) mostram um aviso de prévia.
+- Carteirinha com QR ilustrativo e iniciais no lugar da foto. Nenhuma foto de criança.
+- Notas e frequência fictícias; na versão real, vêm do diário oficial da escola. Média de 6,0 só na prévia.
+- `noindex` enquanto for prévia (`PREVIEW = True` no `build.py`).
+
+## Ponte com o Portal da Equipe (`sistema/PONTE.md`)
+
+- **Recebe** em `#/chegou?d=<base64url(JSON)>`: `ocorrencia` (vai para Hoje, "Precisa de você", com "Estou ciente"), `evento` (Agenda, com Vou / Não vou), `comunicado` (Avisos, com Li) e `atraso` (Registros do dia). Mostra "Chegou agora do Portal da Equipe" e destaca o item; o mesmo link aberto de novo não duplica (pelo `id`). Campos: os de "Campos exatos usados pelo Portal da Equipe" no PONTE.md (`categoria`, `publico: {tipo, valor}` etc.).
+- **Envia** para `https://portaldombosco.vercel.app/#/chegou?d=`: `autorizado` (depois de propor um autorizado) e `pedido` (depois de abrir um protocolo com prazo), pelo link discreto "Prévia: ver como isso chega no Portal da Equipe".
