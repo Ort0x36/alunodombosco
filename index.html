@@ -213,13 +213,13 @@ a.ds-num .ds-num-r:after{content:"";display:inline-block;width:7px;height:7px;bo
 @media (max-width:759px){
  .ds-tabela,.ds-tabela tbody{display:block}
  .ds-tabela thead{display:none}
- .ds-tabela tr{display:grid;gap:4px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:var(--s2);min-height:var(--alt-bt)}
+ .ds-tabela tr{display:grid;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:var(--s2);min-height:var(--alt-bt)}
  .ds-tabela td{display:block;padding:0;border:0}
  .ds-tabela td.ds-td-fora{display:none}
- .ds-tabela td.ds-td-p{font-weight:700;font-size:17px}
+ .ds-tabela td.ds-td-p{font-weight:700;font-size:16px;line-height:1.35}
  .ds-tabela td.ds-td-c{font-size:var(--fs-apoio);color:var(--muted)}
  .ds-tabela td.ds-td-c[data-r]:before{content:attr(data-r) ": ";font-weight:600}
- .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:6px}}
+ .ds-tabela td.ds-td-s{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}}
 
 /* ---------- 2.15 toast ---------- */
 .ds-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;display:flex;align-items:center;gap:var(--s3);max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--r-lg);background:var(--deep);color:var(--on-deep);box-shadow:var(--sh-alta);font:600 var(--fs-corpo)/1.4 var(--f-tx);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}
@@ -1104,6 +1104,13 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 var LOGIN_MOLDE = "<div class=\"lg lg-1\">\n <aside class=\"lg-pn hero\">\n  <a class=\"lg-marca\" href=\"#/\" aria-label=\"Portal Dom Bosco, Aluno e Fam\u00edlia: entrada\"><svg  viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"lpj4d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5CC9C6\"/><stop offset=\"1\" stop-color=\"#9BE6E3\"/></linearGradient><linearGradient id=\"lpj4b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF891C\"/><stop offset=\"1\" stop-color=\"#FFB21C\"/></linearGradient></defs><path fill=\"url(#lpj4b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#lpj4d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#FF891C\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg><span><b>Portal Dom Bosco</b><small>Aluno e Fam\u00edlia</small></span></a>\n  <svg class=\"lg-agua\" viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"laj5d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient><linearGradient id=\"laj5b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient></defs><path fill=\"url(#laj5b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#laj5d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg>\n  <svg class=\"lg-visto\" viewBox=\"0 0 560 360\" aria-hidden=\"true\"><defs><radialGradient id=\"lg-gl-j\"><stop offset=\"0\" stop-color=\"#FFB21C\"/><stop offset=\".35\" stop-color=\"#FF891C\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#FF891C\" stop-opacity=\"0\"/></radialGradient></defs><path class=\"tr\" d=\"M40 200l110 112L516 44\"/><path class=\"tr2\" d=\"M40 200l110 112L516 44\"/><circle class=\"brilho\" cx=\"516\" cy=\"44\" r=\"40\" fill=\"url(#lg-gl-j)\"/><circle class=\"brilho\" cx=\"516\" cy=\"44\" r=\"9\" fill=\"#FFF3D1\"/></svg>\n  <div class=\"lg-esp\"></div>\n  <div class=\"lg-tt\"><span class=\"eb\">Col\u00e9gio Dom Bosco Vila Matilde</span>\n   <h1><span class=\"w\">A</span> <span class=\"w\">escola</span> <span class=\"w\">de</span> <span class=\"w\">cada</span> <span class=\"w\">um,</span><br><span class=\"w\">no</span> <span class=\"w\"><em>celular</em>.</span></h1>\n   <p class=\"lead\">Notas, frequ\u00eancia, avisos e o que precisa de voc\u00ea. Cada pessoa v\u00ea s\u00f3 o que \u00e9 seu.</p></div>\n  <p class=\"lg-cr\">&copy; 2026 Col\u00e9gio Dom Bosco Vila Matilde</p>\n </aside>\n <div class=\"lg-dir\"><div class=\"lg-fm\"><!--CONTEUDO--></div></div>\n</div>\n";
+// Decisões do Wendel aplicadas como padrão (01/12/2026, sistema/ux/AUDITORIA.md, seção 6).
+// Para voltar atrás: troque a chave para false e gere o portal de novo (python3 assets-src/build.py).
+window.DECISOES = {
+  alunoSoDele: true,  // 7: o "Precisa de você" do aluno só com o que é dele (provas e avisos para alunos); reunião de pais, rematrícula e eventos para famílias ficam com o responsável
+  familiaSair: true   // 8: no menu, "Trocar de perfil" vira "Sair" (encerra a sessão e volta ao login)
+};
+
 // Colégio Dom Bosco Vila Matilde: desenhos da marca (fonte única). Usado por build_index.js e make_og.py.
 // Releitura própria do monograma atual "DB": D aberto em azul petróleo com o visto laranja no lugar da haste,
 // B em laranja sobreposto e a palavra DOMBOSCO em letra condensada. Não é recorte do logo original.
@@ -1775,6 +1782,8 @@ var DADOS_FAMILIA = (function () {
   function hashN(s) { var h = 7; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
 
   // ---------- contas da demonstração ----------
+  // avisos da escola que são para as famílias (reunião de pais, rematrícula, feira aberta às famílias, autorização de passeio)
+  var AVISOS_FAMILIA = ["c0", "c1", "c2", "c3"];
   var ID = { laura: "a173", pedro: "a306", mariana: "a430", lucas: "a474", davi: "a264", benjamin: "a361" };
   // vínculo encerrado pela secretaria (a conta do responsável continua, sem aquele aluno)
   var ENCERRADOS = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
@@ -1920,7 +1929,7 @@ var DADOS_FAMILIA = (function () {
     };
   }
 
-  return { ID: ID, ENCERRADOS: ENCERRADOS, EX: EX, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
+  return { ID: ID, AVISOS_FAMILIA: AVISOS_FAMILIA, ENCERRADOS: ENCERRADOS, EX: EX, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
 })();
 
 // Portal do Aluno e da Família: núcleo (estado, contas, tema, roteador, menu, abas, abertura e utilidades).
@@ -1942,7 +1951,14 @@ var F = (function () {
   try { var s0 = JSON.parse(lerLS(K)); if (s0 && s0.ver == 3 && s0.dia == HOJE) S = s0; } catch (e) { }
   if (!S) S = DF.estadoInicial(B);
   function salvar() { gravarLS(K, JSON.stringify(S)); }
-  function restaurar() { S = DF.estadoInicial(B); api.S = S; salvar(); }
+  // "Restaurar a prévia" volta exatamente ao começo do roteiro: estado inicial, sem conta, filho padrão,
+  // aviso Instalar de novo e a tela de entrada. A aparência (claro, escuro, sistema) é do aparelho e fica.
+  function restaurar() {
+    S = DF.estadoInicial(B); api.S = S; salvar();
+    contaId = null; gravarLS(KC, null); filhoSel = {}; gravarLS(KF, null); gravarLS("pfa-instalar", null);
+    try { sessionStorage.removeItem("pfa-inst-agora"); } catch (e) { }
+    V.depois = null; V.chegou = null; V.novaProp = V.novoPed = V.remOk = V.exPed = null;
+  }
 
   // ---------- contas ----------
   var contaId = lerLS(KC), filhoSel = {};
@@ -2160,7 +2176,7 @@ var F = (function () {
         h += '<p class="mt">' + esc(g[0]) + "</p><ul>" + g[1].map(function (it) {
           var n = contagem(it[0]);
           return '<li><a href="#/' + it[0] + '"' + (r.mod == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-        }).join("") + (g[0] == "Conta" ? '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>Trocar de perfil</span></a></li>" : "") + "</ul>";
+        }).join("") + (g[0] == "Conta" ? '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>" + (window.DECISOES && DECISOES.familiaSair ? "Sair" : "Trocar de perfil") + "</span></a></li>" : "") + "</ul>";
       });
     }
     box.innerHTML = h;
@@ -2226,7 +2242,7 @@ var F = (function () {
       var ct = e.target.closest("a[data-conta]");
       if (ct) { setConta(ct.dataset.conta); if (ct.getAttribute("href") == location.hash) { e.preventDefault(); rerender(false); } return; }
       var sair = e.target.closest("[data-sair]");
-      if (sair) { sairConta(); if (location.hash == "#/") { e.preventDefault(); render(); } return; }
+      if (sair) { sairConta(); if (window.DECISOES && DECISOES.familiaSair) toast("Você saiu. Até a próxima."); if (location.hash == "#/") { e.preventDefault(); render(); } return; }
       var fh = e.target.closest("[data-filho]");
       if (fh) { var antes = filho(); setFilho(fh.dataset.filho); var a = AL[fh.dataset.filho]; if (!antes || antes.id != a.id) { toast("Agora você vê " + artigo(a) + " " + primeiro(a.nome) + "."); if (fh.tagName != "A") rerender(true); } return; }
       var a2 = e.target.closest("[data-acao]");
@@ -2240,7 +2256,7 @@ var F = (function () {
       if (FORMS[f.dataset.form]) FORMS[f.dataset.form](f, e);
     });
     window.addEventListener("hashchange", render);
-    ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod && conta()) rerender(false); else render(); };
+    ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: tudo voltou ao começo."); if (location.hash == "#/" || !location.hash) render(); else ir("#/"); };
     ACOES["abrir-menu"] = function () { setMenu(true); };
     render();
   }
@@ -3144,13 +3160,15 @@ var R2 = (function () {
 
   // ---------- Hoje do aluno ----------
   // uma contagem só (AUDITORIA F-06): o número do título é o mesmo do menu e da barra de abas
-  F.contaHojeAluno = function (a) { a = a || F.filho(); return R2.naoLidos().length + R2.provasSemana(a, 1).length; };
+  // decisão 7 (DECISOES.alunoSoDele): o aluno vê no "Precisa de você" só o que é dele; avisos para as famílias ficam com o responsável
+  F.avisosDoAluno = function () { var so = window.DECISOES && DECISOES.alunoSoDele; return R2.naoLidos().filter(function (x) { return !so || F.DF.AVISOS_FAMILIA.indexOf(x.c.id) < 0; }); };
+  F.contaHojeAluno = function (a) { a = a || F.filho(); return F.avisosDoAluno().length + R2.provasSemana(a, 1).length; };
   F.hojeAluno = function () {
     var c = F.conta(), a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), ag = F.agora(), hr = +ag.slice(0, 2), dd = R2.diaAulas(a), dia = E.grade[dd.w - 1];
     var i = -1, agoraNa = false;
     if (dd.hoje) { E.horas.forEach(function (x, k) { if (i < 0 && ag < x[1]) { i = k; agoraNa = ag >= x[0]; } }); } else i = 0;
     var d = E.disc.filter(function (x) { return x.nome == dia[i]; })[0] || {};
-    var nl = R2.naoLidos(), pv0 = R2.provasSemana(a, 1), np = F.contaHojeAluno(a);
+    var nl = F.avisosDoAluno(), pv0 = R2.provasSemana(a, 1), np = F.contaHojeAluno(a);
     var h = R2.chegouBanner() + '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + '</span><h1 id="t-pend">Precisa de você' + (np ? ' <span class="n-ola">' + np + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + esc(t.nome) + ", " + esc(t.sala) + '.</p><div class="resumo">' + DS.botao({ rotulo: "O que você precisa?", tipo: "secundario", href: "#/preciso", icone: "mais" }) + "</div></section>";
     h += np ? '<ul class="pend">' + pv0.map(function (p) { return '<li class="pi k-ev"><span class="ic al">' + ic("agenda") + '</span><div class="meta">' + F.st(p.data == HOJE ? "Hoje" : "Amanhã", "al") + '</div><div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + " " + esc(F.rel(p.data)) + '</div><p class="tx">Conteúdo: ' + esc(p.conteudo) + '.</p><div class="acoes"><a class="bt ln" href="#/agenda?v=provas">Ver o calendário</a></div></li>'; }).join("") +
       nl.map(function (x) { return '<li class="pi k-av"><span class="ic">' + ic("avisos") + '</span><div class="meta">' + F.st("Aviso", "in") + '</div><div class="tit">' + esc(x.c.titulo) + '</div><p class="tx">' + esc(x.c.texto) + '</p><div class="acoes"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">' + ic("check") + "Li</button></div></li>"; }).join("") + "</ul>"

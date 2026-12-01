@@ -81,3 +81,14 @@ O login fica isolado em `assets-src/login/`: `login-base.css` (formulário, igua
 ## Sem rodapé de página
 
 Pedido do Wendel (01/12/2026): sem o rodapé de página, nem no login nem dentro do portal. O crédito "Website by Sentiero AI" (instagram.com/wxrtiz) fica no fim do menu e no fim de Minha conta, e "Prévia com dados fictícios" fica na faixa do topo. O `dispositivos.py` acusa "credito" e "rodapeCoberto" por isso: é esperado neste portal. A tela de login ocupa a altura exata da tela (`100dvh`, com `100vh` de reserva) e não rola no computador.
+
+## Rodada de UX (01/12/2026)
+
+- **Design system comum:** `assets-src/ds/ds.js` e `ds.css` são cópias sem mudança de `sistema/ux/ds/` (fonte única, com demo e teste). O `build.py` junta o `ds.css` antes do `portal.css` e o `ds.js` depois do `marca.js`. Antes de cada commit: `cmp sistema/ux/ds/ds.js assets-src/ds/ds.js` e o mesmo para o `ds.css`.
+- **Login (FA1):** máscara de CPF ou RA, CPFs de demonstração com dígitos válidos (Camila 206.534.505-59, Luciana 601.746.007-20, André 137.825.838-09, Renata 131.326.847-08; os antigos terminados em "-00" ainda entram), erro abaixo do campo, "Reenviar código" com 30 s, "Não tenho mais acesso a este número" e "Site da escola" (no login e no menu).
+- **Bloqueios (FA2):** um motivo por caso (só dos responsáveis, só do login do aluno, só de quem assina o contrato, só do ex-aluno, página não encontrada) e uma saída, "Ir para o início". O ex-aluno abre Minha conta.
+- **Hoje (FA3):** uma contagem só para o título, o menu e a barra de abas; "Vou" tocado duas vezes não desfaz; uma ação laranja por tela.
+- **Autorizados e Pedidos (FA4, FA5):** a ação principal ("Propor um autorizado", "Pedir com prazo") fica no cabeçalho e leva ao formulário; erros ao lado de cada campo.
+- **Ponte (FA6):** o realce do item que chega aparece no claro e no escuro.
+- **Decisões do Wendel (`assets-src/decisoes.js`):** `alunoSoDele` (o "Precisa de você" do aluno só com o que é dele) e `familiaSair` ("Trocar de perfil" virou "Sair"). Para voltar atrás, troque para `false` e gere de novo.
+- **Restaurar a prévia:** volta exatamente ao estado inicial (sem conta, filho padrão, aviso Instalar de novo, tela de entrada). A aparência escolhida fica.

@@ -6,13 +6,15 @@
 
   // ---------- Hoje do aluno ----------
   // uma contagem só (AUDITORIA F-06): o número do título é o mesmo do menu e da barra de abas
-  F.contaHojeAluno = function (a) { a = a || F.filho(); return R2.naoLidos().length + R2.provasSemana(a, 1).length; };
+  // decisão 7 (DECISOES.alunoSoDele): o aluno vê no "Precisa de você" só o que é dele; avisos para as famílias ficam com o responsável
+  F.avisosDoAluno = function () { var so = window.DECISOES && DECISOES.alunoSoDele; return R2.naoLidos().filter(function (x) { return !so || F.DF.AVISOS_FAMILIA.indexOf(x.c.id) < 0; }); };
+  F.contaHojeAluno = function (a) { a = a || F.filho(); return F.avisosDoAluno().length + R2.provasSemana(a, 1).length; };
   F.hojeAluno = function () {
     var c = F.conta(), a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), ag = F.agora(), hr = +ag.slice(0, 2), dd = R2.diaAulas(a), dia = E.grade[dd.w - 1];
     var i = -1, agoraNa = false;
     if (dd.hoje) { E.horas.forEach(function (x, k) { if (i < 0 && ag < x[1]) { i = k; agoraNa = ag >= x[0]; } }); } else i = 0;
     var d = E.disc.filter(function (x) { return x.nome == dia[i]; })[0] || {};
-    var nl = R2.naoLidos(), pv0 = R2.provasSemana(a, 1), np = F.contaHojeAluno(a);
+    var nl = F.avisosDoAluno(), pv0 = R2.provasSemana(a, 1), np = F.contaHojeAluno(a);
     var h = R2.chegouBanner() + '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + '</span><h1 id="t-pend">Precisa de você' + (np ? ' <span class="n-ola">' + np + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + esc(t.nome) + ", " + esc(t.sala) + '.</p><div class="resumo">' + DS.botao({ rotulo: "O que você precisa?", tipo: "secundario", href: "#/preciso", icone: "mais" }) + "</div></section>";
     h += np ? '<ul class="pend">' + pv0.map(function (p) { return '<li class="pi k-ev"><span class="ic al">' + ic("agenda") + '</span><div class="meta">' + F.st(p.data == HOJE ? "Hoje" : "Amanhã", "al") + '</div><div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + " " + esc(F.rel(p.data)) + '</div><p class="tx">Conteúdo: ' + esc(p.conteudo) + '.</p><div class="acoes"><a class="bt ln" href="#/agenda?v=provas">Ver o calendário</a></div></li>'; }).join("") +
       nl.map(function (x) { return '<li class="pi k-av"><span class="ic">' + ic("avisos") + '</span><div class="meta">' + F.st("Aviso", "in") + '</div><div class="tit">' + esc(x.c.titulo) + '</div><p class="tx">' + esc(x.c.texto) + '</p><div class="acoes"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">' + ic("check") + "Li</button></div></li>"; }).join("") + "</ul>"

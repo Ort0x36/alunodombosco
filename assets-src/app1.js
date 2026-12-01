@@ -17,7 +17,14 @@ var F = (function () {
   try { var s0 = JSON.parse(lerLS(K)); if (s0 && s0.ver == 3 && s0.dia == HOJE) S = s0; } catch (e) { }
   if (!S) S = DF.estadoInicial(B);
   function salvar() { gravarLS(K, JSON.stringify(S)); }
-  function restaurar() { S = DF.estadoInicial(B); api.S = S; salvar(); }
+  // "Restaurar a prévia" volta exatamente ao começo do roteiro: estado inicial, sem conta, filho padrão,
+  // aviso Instalar de novo e a tela de entrada. A aparência (claro, escuro, sistema) é do aparelho e fica.
+  function restaurar() {
+    S = DF.estadoInicial(B); api.S = S; salvar();
+    contaId = null; gravarLS(KC, null); filhoSel = {}; gravarLS(KF, null); gravarLS("pfa-instalar", null);
+    try { sessionStorage.removeItem("pfa-inst-agora"); } catch (e) { }
+    V.depois = null; V.chegou = null; V.novaProp = V.novoPed = V.remOk = V.exPed = null;
+  }
 
   // ---------- contas ----------
   var contaId = lerLS(KC), filhoSel = {};
@@ -235,7 +242,7 @@ var F = (function () {
         h += '<p class="mt">' + esc(g[0]) + "</p><ul>" + g[1].map(function (it) {
           var n = contagem(it[0]);
           return '<li><a href="#/' + it[0] + '"' + (r.mod == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-        }).join("") + (g[0] == "Conta" ? '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>Trocar de perfil</span></a></li>" : "") + "</ul>";
+        }).join("") + (g[0] == "Conta" ? '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>" + (window.DECISOES && DECISOES.familiaSair ? "Sair" : "Trocar de perfil") + "</span></a></li>" : "") + "</ul>";
       });
     }
     box.innerHTML = h;
@@ -301,7 +308,7 @@ var F = (function () {
       var ct = e.target.closest("a[data-conta]");
       if (ct) { setConta(ct.dataset.conta); if (ct.getAttribute("href") == location.hash) { e.preventDefault(); rerender(false); } return; }
       var sair = e.target.closest("[data-sair]");
-      if (sair) { sairConta(); if (location.hash == "#/") { e.preventDefault(); render(); } return; }
+      if (sair) { sairConta(); if (window.DECISOES && DECISOES.familiaSair) toast("Você saiu. Até a próxima."); if (location.hash == "#/") { e.preventDefault(); render(); } return; }
       var fh = e.target.closest("[data-filho]");
       if (fh) { var antes = filho(); setFilho(fh.dataset.filho); var a = AL[fh.dataset.filho]; if (!antes || antes.id != a.id) { toast("Agora você vê " + artigo(a) + " " + primeiro(a.nome) + "."); if (fh.tagName != "A") rerender(true); } return; }
       var a2 = e.target.closest("[data-acao]");
@@ -315,7 +322,7 @@ var F = (function () {
       if (FORMS[f.dataset.form]) FORMS[f.dataset.form](f, e);
     });
     window.addEventListener("hashchange", render);
-    ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: os dados fictícios voltaram ao começo."); if (rota().mod && conta()) rerender(false); else render(); };
+    ACOES.restaurar = function () { restaurar(); toast("Prévia restaurada: tudo voltou ao começo."); if (location.hash == "#/" || !location.hash) render(); else ir("#/"); };
     ACOES["abrir-menu"] = function () { setMenu(true); };
     render();
   }

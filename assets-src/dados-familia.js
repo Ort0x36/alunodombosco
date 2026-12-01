@@ -9,6 +9,8 @@ var DADOS_FAMILIA = (function () {
   function hashN(s) { var h = 7; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
 
   // ---------- contas da demonstração ----------
+  // avisos da escola que são para as famílias (reunião de pais, rematrícula, feira aberta às famílias, autorização de passeio)
+  var AVISOS_FAMILIA = ["c0", "c1", "c2", "c3"];
   var ID = { laura: "a173", pedro: "a306", mariana: "a430", lucas: "a474", davi: "a264", benjamin: "a361" };
   // vínculo encerrado pela secretaria (a conta do responsável continua, sem aquele aluno)
   var ENCERRADOS = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
@@ -154,5 +156,5 @@ var DADOS_FAMILIA = (function () {
     };
   }
 
-  return { ID: ID, ENCERRADOS: ENCERRADOS, EX: EX, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
+  return { ID: ID, AVISOS_FAMILIA: AVISOS_FAMILIA, ENCERRADOS: ENCERRADOS, EX: EX, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
 })();

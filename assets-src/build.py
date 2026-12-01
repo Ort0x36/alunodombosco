@@ -38,7 +38,7 @@ I = {
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "MONO_ENT": pref(M["ent"], "dbn"),
  "CSS": css,
- "JS": LOGIN_MOLDE_JS + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "ds/ds.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app6.js", "app4.js"]),
+ "JS": LOGIN_MOLDE_JS + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["decisoes.js", "marca.js", "ds/ds.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app6.js", "app4.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
