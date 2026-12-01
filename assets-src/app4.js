@@ -5,15 +5,17 @@
   function S() { return F.get(); }
 
   // ---------- Hoje do aluno ----------
+  // uma contagem só (AUDITORIA F-06): o número do título é o mesmo do menu e da barra de abas
+  F.contaHojeAluno = function (a) { a = a || F.filho(); return R2.naoLidos().length + R2.provasSemana(a, 1).length; };
   F.hojeAluno = function () {
     var c = F.conta(), a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), ag = F.agora(), hr = +ag.slice(0, 2), dd = R2.diaAulas(a), dia = E.grade[dd.w - 1];
     var i = -1, agoraNa = false;
     if (dd.hoje) { E.horas.forEach(function (x, k) { if (i < 0 && ag < x[1]) { i = k; agoraNa = ag >= x[0]; } }); } else i = 0;
     var d = E.disc.filter(function (x) { return x.nome == dia[i]; })[0] || {};
-    var nl = R2.naoLidos(), pv0 = R2.provasSemana(a, 1), np = nl.length + pv0.length;
-    var h = R2.chegouBanner() + '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + '</span><h1 id="t-pend">Precisa de você' + (np ? ' <span class="n-ola">' + np + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + esc(t.nome) + ", " + esc(t.sala) + '.</p><div class="resumo"><a class="bt cta" href="#/preciso">' + ic("mais2") + "O que você precisa?</a></div></section>";
+    var nl = R2.naoLidos(), pv0 = R2.provasSemana(a, 1), np = F.contaHojeAluno(a);
+    var h = R2.chegouBanner() + '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + '</span><h1 id="t-pend">Precisa de você' + (np ? ' <span class="n-ola">' + np + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + esc(t.nome) + ", " + esc(t.sala) + '.</p><div class="resumo">' + DS.botao({ rotulo: "O que você precisa?", tipo: "secundario", href: "#/preciso", icone: "mais" }) + "</div></section>";
     h += np ? '<ul class="pend">' + pv0.map(function (p) { return '<li class="pi k-ev"><span class="ic al">' + ic("agenda") + '</span><div class="meta">' + F.st(p.data == HOJE ? "Hoje" : "Amanhã", "al") + '</div><div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + " " + esc(F.rel(p.data)) + '</div><p class="tx">Conteúdo: ' + esc(p.conteudo) + '.</p><div class="acoes"><a class="bt ln" href="#/agenda?v=provas">Ver o calendário</a></div></li>'; }).join("") +
-      nl.slice(0, 3).map(function (x) { return '<li class="pi k-av"><span class="ic">' + ic("avisos") + '</span><div class="meta">' + F.st("Aviso", "in") + '</div><div class="tit">' + esc(x.c.titulo) + '</div><p class="tx">' + esc(x.c.texto) + '</p><div class="acoes"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">' + ic("check") + "Li</button></div></li>"; }).join("") + "</ul>"
+      nl.map(function (x) { return '<li class="pi k-av"><span class="ic">' + ic("avisos") + '</span><div class="meta">' + F.st("Aviso", "in") + '</div><div class="tit">' + esc(x.c.titulo) + '</div><p class="tx">' + esc(x.c.texto) + '</p><div class="acoes"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">' + ic("check") + "Li</button></div></li>"; }).join("") + "</ul>"
       : '<div class="feito">' + ic("check") + "<span>Tudo em dia. Nada pede uma ação sua agora.</span></div>";
     h += '<section class="prox" aria-labelledby="t-prox"><span class="eb" id="t-prox">' + (dd.hoje ? (agoraNa ? "Agora" : "Próxima aula") : "Primeira aula de " + esc(F.fext(dd.data).split(",")[0]) ) + '</span><div class="agora"><span class="hr">' + E.horas[i][0] + '</span><div class="qual"><b>' + esc(dia[i]) + "</b><span>" + esc(d.prof || "") + " · " + esc(t.sala) + " · até " + E.horas[i][1] + '</span></div></div><div class="dia-aulas" aria-label="Aulas do dia">' + dia.map(function (x, k) { return '<i class="' + (dd.hoje && ag >= E.horas[k][1] ? "foi" : k == i ? "ag" : "") + '" title="' + esc(x) + '"></i>'; }).join("") + '</div><a class="lk" href="#/horario">Ver o dia inteiro</a></section>';
     var pv = R2.provasSemana(a, 6);
@@ -36,12 +38,23 @@
   F.ACOES.ava = function () { F.toast("Prévia: no portal real, abre o AVA do SAE Digital."); };
 
   // ---------- bloqueio e não encontrado ----------
-  F.tela("semacesso", "ambos", function (r) {
-    var c = F.conta();
-    if (c.tipo == "aluno") return '<div class="trancado"><span class="ic pe">' + ic("trava") + "</span><h1>Esta parte é só dos responsáveis</h1><p class=\"sub\">O login do aluno não mostra financeiro, contrato, saúde, autorizados de busca, dados de outros alunos nem nada da equipe da escola. Fale com a sua família.</p><a class=\"bt\" href=\"#/hoje\">Voltar para o Hoje</a></div>";
-    return '<div class="trancado"><span class="ic al">' + ic("trava") + "</span><h1>O financeiro fica com quem assina o contrato</h1><p class=\"sub\">Você vê tudo o que é escolar. Boletos e contrato aparecem só para o responsável financeiro.</p><a class=\"bt\" href=\"#/hoje\">Voltar para o Hoje</a></div>";
+  // bloqueio com o motivo daquele bloqueio (AUDITORIA F-02) e uma saída só; desenho do DS (vazio, tom bloqueio).
+  // O título vira h1 (o título da tela). A classe .trancado fica para os scripts da auditoria.
+  function bloqueio(titulo, texto) {
+    var c = F.conta(), ini = c && c.tipo == "ex" ? "#/documentos" : "#/hoje";
+    var h = DS.vazio({ tom: "bloqueio", titulo: titulo, texto: texto, acao: DS.botao({ rotulo: "Ir para o início", tipo: "secundario", href: ini }) });
+    return '<div class="trancado">' + h.replace('<p class="ds-vazio-t">', '<h1 class="ds-vazio-t">').replace(/<\/p>/, "</h1>") + "</div>";
+  }
+  F.tela("semacesso", "todos", function (r) {
+    var c = F.conta(), t = F.TELAS[r.mod], perm = t ? t.perm : "";
+    if (perm == "ex") return bloqueio("Esta parte é de quem já saiu da escola", "Meus documentos é a tela do ex-aluno, para pedir declarações e o histórico. " + (c.tipo == "aluno" ? "Você encontra as suas declarações em Declarações." : "Os documentos dos seus filhos ficam em Pedidos e documentos."));
+    if (perm == "aluno") return bloqueio("Esta parte é do login do aluno", "O AVA e o Portal SAE ficam no login do aluno, com o RA e a senha dele. A família acompanha notas, provas e avisos por aqui.");
+    if (c.tipo == "aluno") return bloqueio("Esta parte é só dos responsáveis", "O login do aluno não mostra financeiro, contrato, saúde, autorizados de busca, dados de outros alunos nem nada da equipe da escola. Fale com a sua família.");
+    if (perm == "fin") return bloqueio("O financeiro fica com quem assina o contrato", "Você vê tudo o que é escolar. Boletos e contrato aparecem só para o responsável financeiro.");
+    if (c.tipo == "ex") return bloqueio("O acesso agora é só para documentos", "Depois que o aluno sai da escola, o portal guarda só os documentos, até o fim do prazo.");
+    return bloqueio("Esta parte não está no seu acesso", "Fale com a secretaria se precisar dela.");
   });
-  F.tela("naoachei", "ambos", function () { return '<div class="trancado"><span class="ic">' + ic("info") + '</span><h1>Página não encontrada</h1><a class="bt" href="#/hoje">Voltar para o Hoje</a></div>'; });
+  F.tela("naoachei", "todos", function () { return bloqueio("Página não encontrada", "O endereço pode estar incompleto. Volte ao início e use o menu."); });
 
   // ---------- entrada ----------
   F.entrada = function () {

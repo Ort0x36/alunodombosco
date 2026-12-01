@@ -612,3 +612,12 @@ body.menu-on .inst{display:none!important}
 .cred-conta a{color:var(--brand);display:inline-block;padding:10px 0;text-underline-offset:3px}
 /* cartões lado a lado não esticam até a altura do vizinho (achado no Portal da Equipe, 01/12/2026) */
 .grade,.filhos-hoje{align-items:start}
+
+/* bloqueio e não encontrado com o desenho do DS (FA2); .trancado só marca a tela */
+.trancado{display:block;padding:0;border:0;background:none}
+.trancado h1.ds-vazio-t{color:var(--text)}
+
+/* cabeçalho com a ação principal da tela (FA4, FA5) */
+.ph.ph-com-acao{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.ph .ph-t{display:grid;gap:8px;min-width:0;flex:1 1 420px}
+@media (max-width:639px){.ph .ph-a{width:100%}.ph .ph-a .ds-bt{width:100%;min-height:56px}}

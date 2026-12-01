@@ -67,7 +67,7 @@ var R2 = (function () {
 
   function contagem(mod) {
     if (!F.conta()) return 0;
-    if (mod == "hoje") return pendencias().filter(function (p) { return p.k != "av"; }).length;
+    if (mod == "hoje") return F.ehAluno() ? (F.contaHojeAluno ? F.contaHojeAluno() : 0) : pendencias().length;
     if (mod == "avisos") return naoLidos().length;
     if (mod == "ocorrencias") return F.ehResp() ? S().oc.filter(function (o) { return F.filhos().indexOf(o.aluno) > -1 && !o.ciencia; }).length : 0;
     if (mod == "agenda") return F.ehResp() ? eventos().filter(function (x) { return x.e.confirma && x.e.data >= HOJE && !resposta(x.e.id); }).length : 0;
@@ -77,7 +77,8 @@ var R2 = (function () {
   F.contagem = contagem;
 
   // ---------- peças de tela ----------
-  function ph(eb, t, sub) { return '<header class="ph"><span class="eb">' + esc(eb) + "</span><h1>" + esc(t) + "</h1>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + "</header>"; }
+  // acao (opcional): a ação principal da tela no cabeçalho (FA4, FA5), um DS.botao
+  function ph(eb, t, sub, acao) { return '<header class="ph' + (acao ? " ph-com-acao" : "") + '"><div class="ph-t"><span class="eb">' + esc(eb) + "</span><h1>" + esc(t) + "</h1>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + "</div>" + (acao ? '<div class="ph-a">' + acao + "</div>" : "") + "</header>"; }
   function ebFilho(a) { return F.ehResp() ? F.primeiro(a.nome) + " · " + F.turmaDe(a).nome : F.turmaDe(a).nome; }
   function chegouBanner() {
     var v = F.V.chegou; if (!v) return "";

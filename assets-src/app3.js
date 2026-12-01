@@ -70,7 +70,7 @@
     if (F.ehAluno()) return F.hojeAluno();
     var c = F.conta(), P = R2.pendencias(), hr = +F.agora().slice(0, 2), n = P.length;
     var h = R2.chegouBanner();
-    h += '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(c.nome)) + '</span><h1 id="t-pend">Precisa de você' + (n ? ' <span class="n-ola" data-conta="' + n + '">' + n + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + (n ? (n == 1 ? "Uma coisa pede uma ação sua." : n + " coisas pedem uma ação sua.") + " Cada uma diz de qual filho é." : "Nada pede uma ação sua agora. Veja abaixo como foi o dia.") + '</p><div class="resumo"><a class="bt cta" href="#/preciso">' + ic("mais2") + "O que você precisa?</a></div></section>";
+    h += '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(c.nome)) + '</span><h1 id="t-pend">Precisa de você' + (n ? ' <span class="n-ola" data-conta="' + n + '">' + n + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + (n ? (n == 1 ? "Uma coisa pede uma ação sua." : n + " coisas pedem uma ação sua.") + " Cada uma diz de qual filho é." : "Nada pede uma ação sua agora. Veja abaixo como foi o dia.") + '</p><div class="resumo">' + DS.botao({ rotulo: "O que você precisa?", tipo: "secundario", href: "#/preciso", icone: "mais" }) + "</div></section>";
     h += n ? '<ul class="pend">' + P.map(itemPend).join("") + "</ul>" : '<div class="feito">' + ic("check") + "<span>Tudo em dia. Nada precisa de você agora.</span></div>";
     F.encerrados(c).forEach(function (x) { var a = F.AL[x.aluno]; h += '<div class="alerta in"><h3>O vínculo com ' + esc(a.nome.split(" ")[0]) + " foi encerrado pela secretaria em " + esc(F.fd(x.em)) + "</h3><p>Motivo: " + esc(x.motivo) + ". A sua conta continua, com " + c.filhos.map(function (k) { return F.artigo(F.AL[k]) + " " + F.primeiro(F.AL[k].nome); }).join(" e ") + ". " + esc(a.nome.split(" ")[0]) + " não aparece mais na troca de filho, e os registros anteriores continuam guardados na escola.</p></div>"; });
     h += '<section class="ph" aria-labelledby="t-filhos"><h2 id="t-filhos">' + (c.filhos.length == 1 ? "Seu filho hoje" : "Seus filhos hoje") + "</h2></section>";
@@ -120,7 +120,7 @@
   var PARENTES = ["Avó", "Avô", "Tia", "Tio", "Madrinha", "Padrinho", "Irmã maior de idade", "Irmão maior de idade", "Vizinha", "Vizinho", "Transporte escolar", "Outro"];
   F.tela("autorizados", "resp", function (r) {
     var a = F.filho(), c = F.conta(), nome = F.primeiro(a.nome), ren = r.q.renovar ? R2.autorizados(a).filter(function (u) { return u.id == r.q.renovar; })[0] : null;
-    var h = ph(R2.ebFilho(a), "Autorizados de busca", "Quem pode buscar " + F.artigo(a) + " " + esc(nome) + ". A família propõe; a secretaria confere o documento e aprova. A portaria só vê quem foi aprovado.");
+    var h = ph(R2.ebFilho(a), "Autorizados de busca", "Quem pode buscar " + F.artigo(a) + " " + esc(nome) + ". A família propõe; a secretaria confere o documento e aprova. A portaria só vê quem foi aprovado.", DS.botao({ rotulo: "Propor um autorizado", tipo: "primario", href: "#/autorizados?ir=propor", icone: "mais" }));
     var V = F.V.novaProp;
     if (V) {
       h += '<div class="alerta ok realce"><div style="display:flex;gap:14px;align-items:center"><span class="visto anima">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>Pedido ' + esc(V.id) + " enviado à secretaria</h3><p>" + esc(V.nome) + " (" + esc(V.par.toLowerCase()) + ") fica como \"aguardando aprovação\". Você recebe o aviso quando a secretaria aprovar.</p></div></div>" +
@@ -137,22 +137,24 @@
       return '<li><span class="ic al">' + ic("autorizados") + '</span><div><span class="t">' + esc(p.nome) + " (" + esc(p.par.toLowerCase()) + ')</span><span class="d">Pedido ' + esc(p.id) + " por " + esc(p.por) + " em " + esc(F.fd(p.em)) + ". Validade pedida: " + esc(F.fdc(p.val)) + '.</span></div><span class="fim">' + F.st("Aguardando a secretaria", "al") + "</span></li>";
     }).join("") + "</ul></section>";
     var ks = c.filhos;
-    h += '<section class="cx" id="propor"><div class="cx-h"><h2>' + (ren ? "Renovar a autorização de " + esc(ren.nome) : "Propor um autorizado") + '</h2></div><form class="form" data-form="autorizado"><div class="linha2"><div class="campo"><label for="u-nome">Nome completo</label><input type="text" id="u-nome" name="nome" maxlength="60" required value="' + (ren ? esc(ren.nome) : "") + '"></div><div class="campo"><label for="u-par">Parentesco ou relação</label><select class="in" id="u-par" name="par">' + PARENTES.map(function (p) { return "<option" + (ren && ren.par == p ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div></div>" +
-      '<div class="linha2"><div class="campo"><label for="u-doc">RG ou CPF</label><input type="text" id="u-doc" name="doc" inputmode="numeric" maxlength="14" required><span class="aj">A portaria vê só os 3 últimos números.</span></div><div class="campo"><label for="u-val">Válido até</label><input type="date" id="u-val" name="val" value="2027-12-31" min="' + HOJE + '" required></div></div>' +
+    h += '<section class="cx" id="propor"><div class="cx-h"><h2>' + (ren ? "Renovar a autorização de " + esc(ren.nome) : "Propor um autorizado") + '</h2></div><form class="form" data-form="autorizado" novalidate><div class="linha2">' + DS.campo({ id: "u-nome", nome: "nome", rotulo: "Nome completo", valor: ren ? ren.nome : "", max: 60, autocomplete: "off" }) + '<div class="campo"><label for="u-par">Parentesco ou relação</label><select class="in" id="u-par" name="par">' + PARENTES.map(function (p) { return "<option" + (ren && ren.par == p ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div></div>" +
+      '<div class="linha2">' + DS.campo({ id: "u-doc", nome: "doc", rotulo: "RG ou CPF", ajuda: "A portaria vê só os 3 últimos números.", inputmode: "numeric", max: 14 }) + '<div class="campo"><label for="u-val">Válido até</label><input type="date" id="u-val" name="val" value="2027-12-31" min="' + HOJE + '" required></div></div>' +
       '<fieldset><legend>Como busca</legend><div class="opcs">' + ["A pé", "Carro", "Moto", "Van escolar"].map(function (x, i) { return '<label><input type="radio" name="ret" value="' + x + '"' + ((ren ? ren.ret == x : i == 0) ? " checked" : "") + "><span>" + x + "</span></label>"; }).join("") + "</div></fieldset>" +
       '<div class="linha2"><div class="campo"><label for="u-veic">Veículo e placa (opcional)</label><input type="text" id="u-veic" name="veic" maxlength="60" value="' + (ren && ren.veic ? esc(ren.veic) : "") + '"></div><div class="campo"><label for="u-obs">Observação (opcional)</label><input type="text" id="u-obs" name="obs" maxlength="80" placeholder="Busca às sextas" value="' + (ren && ren.obs ? esc(ren.obs) : "") + '"></div></div>' +
       (ks.length > 1 ? '<fieldset><legend>Pode buscar</legend><div class="opcs">' + ks.map(function (id) { return '<label><input type="checkbox" name="kids" value="' + id + '"' + (id == a.id ? " checked" : "") + "><span>" + esc(nomeKid(id)) + "</span></label>"; }).join("") + "</div></fieldset>" : "") +
       '<div class="resumo-envio">' + ic("info") + '<span><b>Ao enviar:</b> a secretaria recebe e confere o documento, em até 1 dia útil. Até a aprovação, a portaria não libera com essa pessoa. Você acompanha em Autorizados de busca.</span></div>' +
-      '<p class="erro" role="alert"></p><div class="acoes"><button class="bt" type="submit">' + ic("autorizados") + "Enviar para a secretaria aprovar</button></div></form></section>";
+      '<p class="erro" role="alert" id="u-kids-er"></p><div class="acoes"><button class="bt" type="submit" data-um-clique>' + ic("autorizados") + "Enviar para a secretaria aprovar</button></div></form></section>";
     h += '<p class="nota">O aluno não vê esta tela. Só a secretaria muda a lista, a pedido de quem tem a guarda, com documento.</p>';
     return h;
   });
   F.FORMS.autorizado = function (f) {
-    var e = f.querySelector(".erro"), nome = corta(f.nome.value, 60), doc = String(f.doc.value).replace(/\D/g, "");
-    if (nome.split(" ").length < 2) { e.textContent = "Escreva o nome e o sobrenome."; return; }
-    if (doc.length < 5) { e.textContent = "Confira o número do documento."; return; }
+    var e = f.querySelector("#u-kids-er"), nome = corta(f.nome.value, 60), doc = String(f.doc.value).replace(/\D/g, ""), erros = 0;
+    DS.limparErros(f); e.textContent = "";
+    if (nome.split(" ").length < 2) { DS.erroCampo(f, "nome", "Escreva o nome e o sobrenome."); erros++; }
+    if (doc.length < 5) { DS.erroCampo(f, "doc", "Confira o número do documento: pelo menos 5 números."); erros++; }
+    if (erros) { var x = f.querySelector('[aria-invalid="true"]'); if (x) x.focus(); return; }
     var kids = f.kids ? [].slice.call(f.querySelectorAll('input[name="kids"]:checked')).map(function (x) { return x.value; }) : [F.filho().id];
-    if (!kids.length) { e.textContent = "Escolha pelo menos um filho."; return; }
+    if (!kids.length) { e.textContent = "Escolha pelo menos um filho."; DS.liberar(f); return; }
     var ret = (f.querySelector('input[name="ret"]:checked') || {}).value || "A pé";
     var p = { id: "P-" + (4300 + F.seq()), alunos: kids, nome: nome, par: f.par.value, doc: doc.slice(-3), docFull: doc, val: f.val.value || "2027-12-31", ret: ret, veic: corta(f.veic.value, 60), obs: corta(f.obs.value, 80), em: HOJE, por: F.conta().nome, status: "Aguardando aprovação da secretaria" };
     var guard = { id: p.id, alunos: p.alunos, nome: p.nome, par: p.par, doc: p.doc, val: p.val, ret: p.ret, veic: p.veic, obs: p.obs, em: p.em, por: p.por, status: p.status };
@@ -169,7 +171,7 @@
     if (r.seg[0]) return detalhe(r.seg[0]);
     var pre = r.q.novo == "reuniao" ? "Reunião com a coordenação" : r.q.novo == "cadastro" ? "Atualização de cadastro" : r.q.novo == "historico" ? "Histórico escolar" : null;
     if (pre) F.aoRender(function () { var el = document.getElementById("novo"); if (el) el.scrollIntoView({ block: "start", behavior: "instant" }); });
-    var h = ph(R2.ebFilho(a), resp ? "Pedidos e documentos" : "Declarações", resp ? "Declarações de matrícula e de frequência saem na hora, com código de verificação. O resto vira protocolo, com prazo e acompanhamento, sem ir ao balcão." : "Você mesmo emite as declarações de matrícula e de frequência, na hora. Os outros documentos quem pede é a sua família.");
+    var h = ph(R2.ebFilho(a), resp ? "Pedidos e documentos" : "Declarações", resp ? "Declarações de matrícula e de frequência saem na hora, com código de verificação. O resto vira protocolo, com prazo e acompanhamento, sem ir ao balcão." : "Você mesmo emite as declarações de matrícula e de frequência, na hora. Os outros documentos quem pede é a sua família.", resp ? DS.botao({ rotulo: "Pedir com prazo", tipo: "primario", href: "#/pedidos?ir=novo", icone: "mais" }) : "");
     h += '<section class="cx"><div class="cx-h"><h2>Na hora</h2></div><div class="atalhos"><a class="atalho" href="#/pedidos/doc?tipo=matricula"><span class="ic ok">' + ic("pedidos") + '</span>Declaração de matrícula<small>PDF na hora</small></a><a class="atalho" href="#/pedidos/doc?tipo=frequencia"><span class="ic ok">' + ic("frequencia") + "</span>Declaração de frequência<small>PDF na hora</small></a></div></section>";
     if (resp) {
       var V = F.V.novoPed;
