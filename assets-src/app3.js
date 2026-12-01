@@ -290,8 +290,9 @@
   });
 
   // ---------- Minha conta ----------
-  F.tela("conta", "ambos", function () {
-    var c = F.conta(), resp = c.tipo == "resp", h = ph(resp ? "Responsável" : "Aluno", "Minha conta", resp ? "Você entra com CPF e um código de 6 números no WhatsApp. Sem senha para esquecer." : "Você entra com o seu RA e a sua senha.");
+  // "todos": o ex-aluno também tem Minha conta (aparelhos e senha), além dos documentos (AUDITORIA F-01)
+  F.tela("conta", "todos", function () {
+    var c = F.conta(), resp = c.tipo == "resp", h = ph(resp ? "Responsável" : c.tipo == "ex" ? "Ex-aluno" : "Aluno", "Minha conta", resp ? "Você entra com CPF e um código de 6 números no WhatsApp. Sem senha para esquecer." : "Você entra com o seu RA e a sua senha.");
     var AP = F.aparelhos(c);
     h += '<section class="cx" id="aparelhos"><div class="cx-h"><h2>Aparelhos conectados</h2></div>' + (AP.length ? '<ul class="lista">' + AP.map(function (x) {
       return '<li><span class="ic' + (x.atual ? " ok" : "") + '">' + ic(/Celular/.test(x.nome) ? "celular" : "monitor") + '</span><div><span class="t">' + esc(x.nome) + '</span><span class="d">Último acesso: ' + esc(x.quando) + (x.confiavel ? ". Aparelho confiável" : "") + '</span></div><span class="fim"><button class="bt ln" type="button" data-acao="sair-ap" data-id="' + esc(x.id) + '">Sair deste aparelho</button></span></li>';

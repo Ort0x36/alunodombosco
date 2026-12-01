@@ -116,9 +116,11 @@ var R2 = (function () {
     return h;
   });
   F.ACOES.presenca = function (b) {
+    // tocar de novo na mesma resposta não desfaz (AUDITORIA F-08); para mudar, toca-se na outra opção
     var id = b.dataset.id, v = b.dataset.v, s = S();
-    if (s.presenca[chave(id)] == v) delete s.presenca[chave(id)]; else s.presenca[chave(id)] = v;
-    F.salvar(); F.toast(s.presenca[chave(id)] ? (v == "sim" ? "Presença confirmada. A escola já sabe." : "Resposta enviada: você não vai.") : "Resposta desfeita.");
+    if (s.presenca[chave(id)] == v) { F.toast(v == "sim" ? "Sua presença já está confirmada." : "A escola já sabe que você não vai."); return; }
+    s.presenca[chave(id)] = v;
+    F.salvar(); F.toast(v == "sim" ? "Presença confirmada. A escola já sabe." : "Resposta enviada: você não vai.");
     F.rerender(true);
   };
 
