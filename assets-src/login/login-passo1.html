@@ -1,11 +1,11 @@
 <p class="lg-falta" id="lg-falta" hidden></p>
 <form class="lg-form" id="form-id" data-form="identificar" novalidate>
  <div class="lg-ola"><h2>Que bom ver você por aqui</h2><p>Responsável ou aluno, comece por aqui.</p></div>
- <div class="campo"><label for="l-id">CPF do responsável ou RA do aluno</label><input type="text" id="l-id" name="id" inputmode="numeric" autocomplete="username" maxlength="14" required><span class="aj">Responsável: o CPF, com 11 números. Aluno: o RA da carteirinha.</span></div>
- <p class="erro" role="alert"></p>
- <button class="bt cta gr" type="submit" id="bt-continuar">Continuar</button>
+ <div class="ds-campo" data-campo="id"><label for="l-id">CPF do responsável ou RA do aluno</label><input type="text" id="l-id" name="id" aria-describedby="l-id-aj l-id-er" aria-invalid="false" value="" data-mascara="cpf-ra" inputmode="numeric" autocomplete="username" maxlength="14" required><p class="ds-ajuda" id="l-id-aj">Responsável: o CPF, com 11 números (os pontos entram sozinhos). Aluno a partir do 6º ano: o RA da carteirinha.</p><p class="ds-erro" id="l-id-er" role="alert" hidden></p></div>
+ <button class="bt cta gr" type="submit" id="bt-continuar" data-um-clique>Continuar</button>
  <p class="lg-sec"><a href="#/primeiro-acesso">Primeiro acesso</a> · <button type="button" data-acao="ajuda">Preciso de ajuda</button></p>
  <p class="lg-termos">Ao continuar, você concorda com os <a href="#/" data-acao="termos">Termos de uso</a> e a <a href="#/" data-acao="termos">Política de privacidade</a> do colégio.</p>
+ <p class="lg-sec lg-site"><a href="https://dombosco-eta.vercel.app/" target="_blank" rel="noopener">Site da escola<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></p>
 </form>
 <p class="lg-nota">Até o 5º ano, quem entra é o responsável, com o CPF. O aluno tem acesso próprio a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p>
 <div class="lg-tema"><span id="rot-tema-e">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-e" data-tema-sel></div></div>
