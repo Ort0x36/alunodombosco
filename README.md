@@ -31,7 +31,8 @@ Push na `main` publica sozinho na Vercel.
 | `assets-src/app1.js` | Núcleo: estado, contas e vínculo, tema Claro/Escuro/Sistema, rotas, menu, abas, abertura, ponte (codificação) |
 | `assets-src/app2.js` | Regras (o que precisa de você, frequência, notas) e telas comuns: agenda, avisos, frequência, notas, horário, ocorrências |
 | `assets-src/app3.js` | Telas do responsável: Hoje, registros do dia, autorizados, pedidos, rematrícula, saúde, financeiro, carteirinha, conta |
-| `assets-src/app4.js` | Hoje do aluno, AVA, entrada, telas de bloqueio e o receptor da ponte (`#/chegou?d=`) |
+| `assets-src/app5.js` | Login simulado (`#/entrar/<conta>`), aparelhos conectados, "O que você precisa?" (`#/preciso`, com busca e Ctrl+K) e o ex-aluno (`#/documentos`) |
+| `assets-src/app4.js` | Hoje do aluno, AVA, entrada, telas de bloqueio e o receptor da ponte (`#/chegou?d=`); por último, inicia o portal |
 
 ## Contas da demonstração
 
@@ -43,12 +44,15 @@ Push na `main` publica sozinho na Vercel.
 | Pedro (aluno) | 7º ano | Login de aluno do Fundamental II |
 | Mariana (aluna) | 1ª série | Login de aluno do Ensino Médio |
 | Lucas (aluno) | Pré-vestibular, 18 anos (a474) | Aviso de titularidade dos dados |
+| Renata (mãe) | Davi (6º ano, a264) | Vínculo com o Benjamin (a361) encerrado pela secretaria em 18/11: some da troca de filho, a conta continua |
+| Rafael (ex-aluno) | Concluiu em 2025 (fora da base comum) | "Somente documentos" até 31/01/2027: declaração de conclusão e histórico |
 
 Educação Infantil e Fundamental I não têm login de aluno (explicado na entrada). Quando a equipe manda algo de outro aluno pela ponte, o portal monta a conta do responsável pedagógico desse aluno na hora.
 
 ## O que é prévia
 
-- Sem login: a pessoa escolhe a conta na entrada. No portal real, o responsável entra com CPF e código no WhatsApp; o aluno, com RA e senha.
+- Login simulado: o cartão da entrada abre a tela Entrar com os campos já preenchidos (responsável: CPF e depois código de 6 números, qualquer um entra; aluno e ex-aluno: RA e senha). Em Minha conta, "Sair deste aparelho" e "Sair de todos" funcionam na prévia.
+- Hoje sempre começa por "Precisa de você". Formulários que avisam alguém mostram o resumo "Ao enviar" antes do botão.
 - O que a pessoa faz (ciente, Vou, Li, propor autorizado, pedidos, rematrícula, saída antecipada) fica no `localStorage` do aparelho, chave `pfa-estado`; a conta em `pfa-conta`, o filho escolhido em `pfa-filho` e a aparência em `pfa-tema`. Num dia novo, os dados voltam ao começo. "Restaurar a prévia" (menu e entrada) apaga as ações.
 - Botões de fora (Minhas Faturas da educbank, AVA do SAE, baixar PDF, trocar senha) mostram um aviso de prévia.
 - Carteirinha com QR ilustrativo e iniciais no lugar da foto. Nenhuma foto de criança.
