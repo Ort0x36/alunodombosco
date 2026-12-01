@@ -69,3 +69,11 @@ Educação Infantil e Fundamental I não têm login de aluno (explicado na entra
 ## Opções de login (página interna, só para escolher)
 
 `opcoes-login/index.html`, gerada por `python3 assets-src/build_opcoes.py` (fonte: `assets-src/opcoes-login.src.html` e `assets-src/opcoes.js`). Endereço: https://alunodombosco.vercel.app/opcoes-login/ (noindex, sem link a partir do portal). Mostra 4 conceitos de tela de login (Dividida com a marca, Fachada da escola, Cartão central com o monograma, Útil antes de entrar) nos dois portais, no computador e no celular, com seletor de claro e escuro. Cada maquete é a mesma página em `?tela=1&c=1..4&p=equipe|familia&m=claro|escuro&h=manha|tarde|noite`. Nenhum conceito foi aplicado nos portais.
+
+## Tela de login (estilo trocável)
+
+O login fica isolado em `assets-src/login/`: `login-base.css` (formulário, igual em todos os estilos), `login-1.css` + `login-1.html` ("Dividida com a marca", escolhida pelo Wendel) e `login-3.css` + `login-3.html` ("Cartão central com o monograma", pronta). Para trocar, mude `LOGIN_ESTILO = 1` para `3` no `assets-src/build.py` e rode o build. O passo 1 está em `login-passo1.html`; o passo 2 e o "Primeiro acesso" são montados pelo JS (`app5.js`, `F.telaLogin`) dentro do mesmo molde (`var LOGIN_MOLDE`). Quem abre uma página sem login vê "Falta entrar" e volta para ela depois do login. Documentação para o Portal da Equipe: `sistema/login-opcoes/LOGIN-OPCAO-1.md`.
+
+## App instalável (PWA)
+
+`manifest.webmanifest`, `sw.js` e `offline.html` são gerados pelo `build.py`; os ícones, pelo `assets-src/make_icons.py`. O aviso "Instalar" (uma vez, depois do primeiro login) e o bloco de Minha conta ficam em `assets-src/app6.js`. Detalhes e estratégia de cache: `sistema/login-opcoes/PWA.md`.

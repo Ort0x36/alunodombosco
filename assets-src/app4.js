@@ -46,6 +46,7 @@
   // ---------- entrada ----------
   F.entrada = function () {
     F.aplicarTema(F.temaEscolhido());
+    if (F.avisoFalta) F.avisoFalta();
     if (F.preencherEntrada) F.preencherEntrada();
   };
 

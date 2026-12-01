@@ -140,7 +140,7 @@ var F = (function () {
     fecharMenu();
     if (r.mod == "chegou") { var dest = api.chegou ? api.chegou(r.q.d) : "#/"; history.replaceState(null, "", location.pathname + location.search + dest); r = rota(); }
     if ((r.mod == "entrar" || r.mod == "primeiro-acesso") && api.telaLogin) {
-      ent.hidden = true; app.hidden = false; body.className = "sem-perfil com-login";
+      ent.hidden = true; app.hidden = false; body.className = "sem-perfil com-login tela-login";
       montarTopo(true); montarMenu(); montarAbas(true);
       app.innerHTML = '<div class="vista' + (reduz ? "" : " entra") + '">' + api.telaLogin(r) + "</div>";
       document.title = "Entrar | Portal Dom Bosco"; scrollTo({ top: 0, behavior: "instant" });
@@ -150,10 +150,11 @@ var F = (function () {
     var c = conta();
     if (c && c.tipo == "ex" && r.mod && ["documentos", "conta"].indexOf(r.mod) < 0) { history.replaceState(null, "", location.pathname + location.search + "#/documentos"); r = rota(); }
     if (!r.mod || !c) {
-      app.hidden = true; ent.hidden = false; body.className = "sem-perfil";
+      if (r.mod && !c && r.mod != "chegou") V.depois = location.hash; // "Falta entrar": depois do login, volta para cá
+      else if (!r.mod) V.depois = V.depois || null;
+      app.hidden = true; ent.hidden = false; body.className = "sem-perfil tela-login";
       document.title = "Portal Dom Bosco | Aluno e Família";
       montarTopo(); montarMenu(); montarAbas(); if (api.entrada) api.entrada();
-      if (r.mod && !c) toast("Escolha primeiro como quer entrar.");
       scrollTo({ top: 0, behavior: "instant" }); return;
     }
     ent.hidden = true; app.hidden = false;
@@ -297,7 +298,7 @@ var F = (function () {
     document.addEventListener("click", function (e) {
       var tm = e.target.closest("[data-tema-op]");
       if (tm) { aplicarTema(tm.dataset.temaOp); toast(tm.dataset.temaOp == "sistema" ? "Aparência: igual à do seu aparelho." : "Aparência: " + (tm.dataset.temaOp == "claro" ? "clara." : "escura.")); return; }
-      var ct = e.target.closest("[data-conta]");
+      var ct = e.target.closest("a[data-conta]");
       if (ct) { setConta(ct.dataset.conta); if (ct.getAttribute("href") == location.hash) { e.preventDefault(); rerender(false); } return; }
       var sair = e.target.closest("[data-sair]");
       if (sair) { sairConta(); if (location.hash == "#/") { e.preventDefault(); render(); } return; }

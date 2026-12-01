@@ -66,6 +66,7 @@
     return L;
   }
   F.tela("hoje", "ambos", function () {
+    if (F.talvezInstalar) F.aoRender(F.talvezInstalar);
     if (F.ehAluno()) return F.hojeAluno();
     var c = F.conta(), P = R2.pendencias(), hr = +F.agora().slice(0, 2), n = P.length;
     var h = R2.chegouBanner();
@@ -310,6 +311,7 @@
       if (c.maior) h += '<div class="alerta in"><h3>Você tem 18 anos</h3><p>A proposta é que os seus dados sejam seus: o responsável vê o que você autorizar ou o que o contrato prevê. A escola confirma essa regra com o advogado dela.</p></div>';
       h += '<section class="cx"><div class="cx-h"><h2>Senha</h2></div><p class="muted">Esqueceu? A sua família cria uma nova pelo portal dela.</p><div class="acoes" style="margin-top:12px"><button class="bt ln" type="button" data-acao="senha">Trocar a senha</button></div></section>';
     }
+    if (F.blocoInstalar) h += F.blocoInstalar();
     h += '<section class="cx"><div class="tema-bloco"><span class="rot" id="rot-tema-c">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-c" data-tema-sel></div></div></section>';
     F.aoRender(function () { F.aplicarTema(F.temaEscolhido()); });
     return h;

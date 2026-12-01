@@ -40,42 +40,55 @@
     }
     F.ir("#/entrar/" + achou);
   };
+  function molde(h) { return LOGIN_MOLDE.replace("<!--CONTEUDO-->", h); }
   F.telaLogin = function (r) {
+    F.aoRender(function () { F.aplicarTema(F.temaEscolhido()); var i = document.querySelector("#app input:not([type=hidden])"); if (i && innerWidth > 899) i.focus({ preventScroll: true }); });
     if (r.mod == "primeiro-acesso") {
-      return '<a class="lk" href="#/">' + ic("voltar") + 'Voltar para a entrada</a><section class="login-c" aria-labelledby="t-login"><span class="eb">Primeiro acesso</span><h1 id="t-login">Como entrar pela primeira vez</h1>' +
+      return molde('<a class="lk lg-volta" href="#/">' + ic("voltar") + 'Voltar para a entrada</a><div class="lg-ola"><span class="eb">Primeiro acesso</span><h2>Como entrar pela primeira vez</h2></div>' +
         '<div class="passo-pa"><span class="ic">' + ic("casa") + '</span><div><b>Responsável</b><p>Digite o CPF que está no cadastro da escola. O código chega no WhatsApp cadastrado. Se o número mudou, avise a secretaria antes.</p></div></div>' +
         '<div class="passo-pa"><span class="ic ok">' + ic("mochila") + '</span><div><b>Aluno do 6º ano em diante</b><p>Digite o RA, que está na carteirinha e no boletim. No primeiro acesso, a senha é criada com um código enviado à sua família.</p></div></div>' +
         '<div class="passo-pa"><span class="ic al">' + ic("info") + '</span><div><b>Até o 5º ano</b><p>Não há login de aluno. Quem acompanha é a família, pelo CPF do responsável.</p></div></div>' +
-        '<a class="bt cta gr" href="#/">Ir para a entrada</a><button class="lk" type="button" data-acao="ajuda">Preciso de ajuda</button></section>';
+        '<a class="bt cta gr" href="#/">Ir para a entrada</a><p class="lg-sec"><button type="button" data-acao="ajuda">Preciso de ajuda</button></p>');
     }
     var c = F.contaDeId(r.seg[0]);
-    if (!c) return '<div class="trancado"><h1>Conta não encontrada</h1><a class="bt" href="#/">Voltar para a entrada</a></div>';
-    var h = '<a class="lk" href="#/">' + ic("voltar") + "Usar outro CPF ou RA</a>";
-    h += '<section class="login-c" aria-labelledby="t-login"><div class="login-top">' + F.av(c.nome, c.tipo == "resp" ? "c2" : c.tipo == "ex" ? "c3" : "c0", true) + "<div><span class=\"eb\">" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno" : "Aluno") + '</span><h1 id="t-login">Olá, ' + esc(c.nome.split(" ")[0]) + '</h1><p class="muted">' + (c.tipo == "resp" ? "CPF " + esc(mascaraCpf(c)) : "RA " + esc(raDe(c))) + "</p></div></div>";
+    if (!c) return molde('<div class="lg-ola"><h2>Conta não encontrada</h2><p>Confira o CPF ou o RA.</p></div><a class="bt cta gr" href="#/">Voltar para a entrada</a>');
+    var h = '<a class="lk lg-volta" href="#/">' + ic("voltar") + "Usar outro CPF ou RA</a>";
+    h += '<div class="lg-quem">' + F.av(c.nome, c.tipo == "resp" ? "c2" : c.tipo == "ex" ? "c3" : "c0", true) + "<div><span class=\"eb\">" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno" : "Aluno") + '</span><h2 id="t-login">Olá, ' + esc(c.nome.split(" ")[0]) + '</h2><p class="muted">' + (c.tipo == "resp" ? "CPF " + esc(mascaraCpf(c)) : "RA " + esc(raDe(c))) + "</p></div></div>";
+    if (F.V.depois) h += '<p class="lg-falta">' + ic("info") + "<span>Depois de entrar, você volta para <b>" + esc(nomeTela(F.V.depois)) + "</b>.</span></p>";
     if (c.tipo == "resp") {
-      h += '<form class="form" data-form="login-codigo" data-conta="' + esc(c.id) + '"><p>Enviamos um código de 6 números para o WhatsApp <b>' + esc(telDe(c)) + '</b>.</p><div class="campo"><label for="l-cod">Código</label><input type="text" id="l-cod" name="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482915" required class="cod"></div><label class="aceite"><input type="checkbox" name="confiar" checked><span>Confiar neste aparelho por 90 dias</span></label><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="reenviar">Não recebi o código</button></form>';
+      h += '<form class="lg-form" data-form="login-codigo" data-login="' + esc(c.id) + '"><p>Enviamos um código de 6 números para o WhatsApp <b>' + esc(telDe(c)) + '</b>.</p><div class="campo"><label for="l-cod">Código</label><input type="text" id="l-cod" name="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482915" required class="cod"></div><label class="aceite"><input type="checkbox" name="confiar" checked><span>Confiar neste aparelho por 90 dias</span></label><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="reenviar">Não recebi o código</button></form>';
       h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: o código já vem preenchido e qualquer código de 6 números entra. No portal real, ele chega no WhatsApp e vale 5 minutos.</span></p>";
     } else {
-      h += '<form class="form" data-form="login-ra" data-conta="' + esc(c.id) + '"><input type="hidden" name="ra" value="' + esc(raDe(c)) + '"><div class="campo"><label for="l-senha">Senha</label><input type="password" id="l-senha" name="senha" autocomplete="current-password" value="previa2026" required></div><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="esqueci">Esqueci a senha</button></form>';
+      h += '<form class="lg-form" data-form="login-ra" data-login="' + esc(c.id) + '"><input type="hidden" name="ra" value="' + esc(raDe(c)) + '"><div class="campo"><div class="lg-rt"><label for="l-senha">Senha</label><a href="#/" data-acao="esqueci">Esqueceu a senha?</a></div><div class="lg-in"><input type="password" id="l-senha" name="senha" autocomplete="current-password" value="previa2026" required><button class="lg-olho" type="button" data-acao="olho" aria-label="Mostrar senha" aria-pressed="false">' + ic("olho") + '</button></div></div><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button></form>';
       h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: a senha já vem preenchida. No portal real, ela é criada no primeiro acesso, com um código enviado à família.</span></p>";
     }
-    return h + "</section>";
+    return molde(h);
   };
+  var NOMES_TELA = { hoje: "Hoje", agenda: "Agenda", avisos: "Avisos", notas: "Notas", frequencia: "Frequência", horario: "Horário", ocorrencias: "Ocorrências", autorizados: "Autorizados de busca", pedidos: "Pedidos e documentos", rematricula: "Rematrícula 2027", saude: "Saúde", carteirinha: "Carteirinha", financeiro: "Financeiro", conta: "Minha conta", dia: "Registros do dia", preciso: "O que você precisa?", ava: "AVA e Portal SAE", documentos: "Meus documentos" };
+  function nomeTela(h) { var m = String(h).replace(/^#\/?/, "").split(/[/?]/)[0]; return NOMES_TELA[m] || "a página que você abriu"; }
+  F.nomeTela = nomeTela;
+  F.ACOES.olho = function (b) {
+    var i = b.parentNode.querySelector("input"), mostra = i.type == "password";
+    i.type = mostra ? "text" : "password"; b.setAttribute("aria-pressed", mostra); b.setAttribute("aria-label", mostra ? "Ocultar senha" : "Mostrar senha"); b.innerHTML = ic(mostra ? "olhoX" : "olho");
+  };
+  F.ACOES.termos = function () { F.toast("Prévia: aqui abriria o texto dos termos e da política de privacidade."); };
   function entrar(id) {
     var s = S(), w = innerWidth < 760 ? "Celular" : "Computador", agora = F.agora();
     s.aparelhos[id] = (s.aparelhos[id] || aparelhosIniciais()).filter(function (x) { return x.id != "atual"; });
     s.aparelhos[id].unshift({ id: "atual", nome: w + ", este aparelho", quando: "hoje, " + agora, atual: true });
-    F.setConta(id); F.salvar();
-    var c = F.conta(); F.toast("Você entrou como " + c.nome.split(" ")[0] + ".");
-    F.ir(c.tipo == "ex" ? "#/documentos" : "#/hoje");
+    F.setConta(id); F.salvar(); if (F.depoisDoLogin) F.depoisDoLogin();
+    var c = F.conta(), volta = F.V.depois; F.V.depois = null;
+    var mod = volta ? volta.replace(/^#\/?/, "").split(/[/?]/)[0] : "";
+    F.toast("Você entrou como " + c.nome.split(" ")[0] + "." + (volta && F.pode(mod) ? " Voltando para " + nomeTela(volta) + "." : ""));
+    F.ir(c.tipo == "ex" ? "#/documentos" : volta && F.pode(mod) ? volta : "#/hoje");
   }
   F.FORMS["login-codigo"] = function (f) {
     if (!/^\d{6}$/.test(String(f.cod.value).trim())) { f.querySelector(".erro").textContent = "O código tem 6 números."; return; }
-    entrar(f.dataset.conta);
+    entrar(f.dataset.login);
   };
   F.FORMS["login-ra"] = function (f) {
     if (!String(f.senha.value)) { f.querySelector(".erro").textContent = "Digite a senha."; return; }
-    entrar(f.dataset.conta);
+    entrar(f.dataset.login);
   };
   F.ACOES.reenviar = function () { F.toast("Prévia: no portal real, dá para pedir o código de novo por SMS depois de 30 segundos."); };
   F.ACOES.esqueci = function () { F.toast("Peça à sua família: o responsável cria uma nova senha pelo portal dele."); };
@@ -114,6 +127,11 @@
     if (F.conta()) F.sairConta();
     F.V.preencher = numeroDe(k);
     if (location.hash == "" || location.hash == "#/" || location.hash == "#") F.render(); else F.ir("#/");
+  };
+  F.avisoFalta = function () {
+    var el = document.getElementById("lg-falta"); if (!el) return;
+    if (F.V.depois) { el.hidden = false; el.innerHTML = ic("info") + "<span><b>Falta entrar.</b> Depois do login, você volta direto para " + esc(nomeTela(F.V.depois)) + ".</span>"; }
+    else el.hidden = true;
   };
   F.preencherEntrada = function () {
     var v = F.V.preencher; if (!v) return; F.V.preencher = null;

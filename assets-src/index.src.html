@@ -9,6 +9,13 @@
 <meta name="theme-color" content="#F4F8FB">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dom Bosco Família">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="Dom Bosco Família">
 <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
@@ -88,24 +95,7 @@
  </nav>
  <main id="conteudo" tabindex="-1">
   <noscript><p class="sem-js">O portal precisa do JavaScript ligado para funcionar.</p></noscript>
-  <div class="entrada" id="entrada">
-   <section class="hero login-tela" aria-labelledby="t-entrada">
-    <div class="marca-l">
-     {{MONO_ENT}}
-     <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
-     <h1 id="t-entrada"><span class="w">Portal</span> <span class="w">do</span> <span class="w"><em>Aluno</em></span> <span class="w"><em>e</em></span> <span class="w"><em>da</em></span> <span class="w"><em>Família</em></span></h1>
-     <p class="lead">Notas, frequência, avisos, pedidos e o que precisa de você, num lugar só. Cada pessoa vê só o que é seu.</p>
-    </div>
-    <form class="login-c" id="form-id" data-form="identificar" novalidate>
-     <h2>Entrar</h2>
-     <div class="campo"><label for="l-id">CPF do responsável ou RA do aluno</label><input type="text" id="l-id" name="id" inputmode="numeric" autocomplete="username" maxlength="14" required><span class="aj">Responsável: o CPF, com 11 números. Aluno: o RA da carteirinha.</span></div>
-     <p class="erro" role="alert"></p>
-     <button class="bt cta gr" type="submit" id="bt-continuar">Continuar</button>
-     <div class="login-links"><a href="#/primeiro-acesso">Primeiro acesso</a><button type="button" class="lk" data-acao="ajuda">Preciso de ajuda</button></div>
-    </form>
-   </section>
-   <p class="login-nota">Até o 5º ano, quem entra é o responsável, com o CPF. O aluno tem acesso próprio a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p>
-  </div>
+  <div class="entrada" id="entrada">{{LOGIN_ENTRADA}}</div>
   <div id="app" hidden></div>
  </main>
 </div>
