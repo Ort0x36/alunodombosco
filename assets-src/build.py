@@ -1,7 +1,7 @@
 """Gera ../index.html, favicon.svg, robots.txt e sitemap.xml a partir de index.src.html.
 Uso: python3 assets-src/build.py   (rodar dentro de portal-familia/site)
 Junta num arquivo só: portal.css (+ tokens do modo escuro em tema-escuro.css) + marca.js + icones.js + dados-escola.js
-(base comum, cópia sem mudança do Portal da Equipe) + dados-familia.js + app1..4.js.
+(base comum, cópia sem mudança do Portal da Equipe) + dados-familia.js + app1, app2, app3, app5 e app4 (app4 inicia).
 O _ferramentas/publicar.py troca SITE sozinho pelo domínio real da Vercel."""
 import json, pathlib, re, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; SITE_DIR = HERE.parent
@@ -23,7 +23,7 @@ I = {
  "MONO": pref(M["mono"], "dbh"),
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "CSS": css,
- "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app4.js"]),
+ "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app4.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")

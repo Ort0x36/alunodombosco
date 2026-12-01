@@ -9,7 +9,11 @@ var DADOS_FAMILIA = (function () {
   function hashN(s) { var h = 7; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
 
   // ---------- contas da demonstração ----------
-  var ID = { laura: "a173", pedro: "a306", mariana: "a430", lucas: "a474" };
+  var ID = { laura: "a173", pedro: "a306", mariana: "a430", lucas: "a474", davi: "a264", benjamin: "a361" };
+  // vínculo encerrado pela secretaria (a conta do responsável continua, sem aquele aluno)
+  var ENCERRADOS = { a361: [{ resp: "Renata Batista Campos", em: "2026-11-18", motivo: "decisão judicial anexada ao cadastro pela secretaria" }] };
+  // ex-aluno (fora da base comum, que só tem alunos ativos): acesso "somente documentos" por um prazo
+  var EX = { id: "ex01", nome: "Rafael Moreira Lopes", fem: false, mat: "230412", nasc: "2007-09-21", saida: "Concluiu a 3ª série do Ensino Médio em 2025", ate: "2027-01-31", desde: 2014, turma: "3ª série · Manhã (2025)" };
   function contas(B) {
     var AL = {}; B.A.forEach(function (a) { AL[a.id] = a; });
     var mar = AL[ID.mariana], luc = AL[ID.lucas];
@@ -21,13 +25,18 @@ var DADOS_FAMILIA = (function () {
       "al-mariana": { id: "al-mariana", tipo: "aluno", nome: mar.nome, aluno: mar.id, resumo: "1ª série do médio, manhã.", tag: "Ensino Médio" },
       "al-lucas": { id: "al-lucas", tipo: "aluno", nome: luc.nome, aluno: luc.id, resumo: "Pré-vestibular, tarde. Tem 18 anos.", tag: "Pré-vestibular", maior: true }
     };
+    var dav = AL[ID.davi];
+    C.renata = { id: "renata", tipo: "resp", nome: dav.resp[0].nome, par: "Mãe", filhos: [dav.id], fin: [dav.id], resumo: "Mãe do Davi (6º ano). O vínculo com o outro filho foi encerrado pela secretaria: a conta continua, só com o Davi.", tag: "Vínculo encerrado" };
+    C["ex-rafael"] = { id: "ex-rafael", tipo: "ex", nome: EX.nome, resumo: "Concluiu o Ensino Médio em 2025. Entra só para documentos, até 31/01/2027.", tag: "Somente documentos" };
     C.luciana.casa = "Mora com a Mariana";
     C.andre.casa = "Mora em outra casa";
     return C;
   }
   // conta montada na hora para um aluno qualquer (quando chega da equipe um aviso de outro aluno)
   function contaDe(a) {
-    var r = a.resp.filter(function (x) { return x.ped; })[0] || a.resp[0];
+    var fora = (ENCERRADOS[a.id] || []).map(function (x) { return x.resp; });
+    var L = a.resp.filter(function (x) { return fora.indexOf(x.nome) < 0; });
+    var r = L.filter(function (x) { return x.ped; })[0] || L[0] || a.resp[0];
     return { id: "x-" + a.id, tipo: "resp", nome: r.nome, par: r.par, filhos: [a.id], fin: r.fin ? [a.id] : [], resumo: r.par + " de " + a.nome.split(" ")[0] + ".", tag: "Família" };
   }
 
@@ -128,7 +137,7 @@ var DADOS_FAMILIA = (function () {
   function estadoInicial(B) {
     var fam = B.familia, laura = fam[0], pedro = fam[1];
     return {
-      ver: 2, dia: HOJE,
+      ver: 3, dia: HOJE, aparelhos: {}, sessao: {},
       oc: [{ id: "OC-0341", aluno: pedro, data: subUteis(HOJE, 1), hora: "10:20", categoria: "Uso de celular", local: "Sala de aula", relato: "Celular usado durante a aula, fora do combinado da turma. O aparelho ficou guardado na coordenação até o fim do turno.", prov: "Celular devolvido ao responsável no fim do turno.", quem: "Coordenação do Fundamental II e Médio", ciencia: null }],
       atrasos: [{ id: "at3", aluno: pedro, data: HOJE, hora: "07:15", motivo: "Consulta médica", trouxe: "Marcos Santos (pai)" }],
       atrasosMes: { a306: 3 },
@@ -145,5 +154,5 @@ var DADOS_FAMILIA = (function () {
     };
   }
 
-  return { ID: ID, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
+  return { ID: ID, ENCERRADOS: ENCERRADOS, EX: EX, contas: contas, contaDe: contaDe, escolar: escolar, estadoInicial: estadoInicial, horarios: horarios, hashN: hashN, SEMANAS: SEMANAS };
 })();

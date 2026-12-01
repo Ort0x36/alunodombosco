@@ -10,12 +10,14 @@
     var i = -1, agoraNa = false;
     if (dd.hoje) { E.horas.forEach(function (x, k) { if (i < 0 && ag < x[1]) { i = k; agoraNa = ag >= x[0]; } }); } else i = 0;
     var d = E.disc.filter(function (x) { return x.nome == dia[i]; })[0] || {};
-    var h = R2.chegouBanner() + '<section class="ola"><span class="eb">' + esc(F.fext(HOJE)) + "</span><h1>" + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + "</h1><p>" + esc(t.nome) + ", " + esc(t.sala) + ".</p></section>";
+    var nl = R2.naoLidos(), pv0 = R2.provasSemana(a, 1), np = nl.length + pv0.length;
+    var h = R2.chegouBanner() + '<section class="ola" aria-labelledby="t-pend"><span class="eb">' + (hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite") + ", " + esc(F.primeiro(a.nome)) + '</span><h1 id="t-pend">Precisa de você' + (np ? ' <span class="n-ola">' + np + "</span>" : "") + "</h1><p>" + esc(F.fext(HOJE).charAt(0).toUpperCase() + F.fext(HOJE).slice(1)) + ". " + esc(t.nome) + ", " + esc(t.sala) + '.</p><div class="resumo"><a class="bt cta" href="#/preciso">' + ic("mais2") + "O que você precisa?</a></div></section>";
+    h += np ? '<ul class="pend">' + pv0.map(function (p) { return '<li class="pi k-ev"><span class="ic al">' + ic("agenda") + '</span><div class="meta">' + F.st(p.data == HOJE ? "Hoje" : "Amanhã", "al") + '</div><div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + " " + esc(F.rel(p.data)) + '</div><p class="tx">Conteúdo: ' + esc(p.conteudo) + '.</p><div class="acoes"><a class="bt ln" href="#/agenda?v=provas">Ver o calendário</a></div></li>'; }).join("") +
+      nl.slice(0, 3).map(function (x) { return '<li class="pi k-av"><span class="ic">' + ic("avisos") + '</span><div class="meta">' + F.st("Aviso", "in") + '</div><div class="tit">' + esc(x.c.titulo) + '</div><p class="tx">' + esc(x.c.texto) + '</p><div class="acoes"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">' + ic("check") + "Li</button></div></li>"; }).join("") + "</ul>"
+      : '<div class="feito">' + ic("check") + "<span>Tudo em dia. Nada pede uma ação sua agora.</span></div>";
     h += '<section class="prox" aria-labelledby="t-prox"><span class="eb" id="t-prox">' + (dd.hoje ? (agoraNa ? "Agora" : "Próxima aula") : "Primeira aula de " + esc(F.fext(dd.data).split(",")[0]) ) + '</span><div class="agora"><span class="hr">' + E.horas[i][0] + '</span><div class="qual"><b>' + esc(dia[i]) + "</b><span>" + esc(d.prof || "") + " · " + esc(t.sala) + " · até " + E.horas[i][1] + '</span></div></div><div class="dia-aulas" aria-label="Aulas do dia">' + dia.map(function (x, k) { return '<i class="' + (dd.hoje && ag >= E.horas[k][1] ? "foi" : k == i ? "ag" : "") + '" title="' + esc(x) + '"></i>'; }).join("") + '</div><a class="lk" href="#/horario">Ver o dia inteiro</a></section>';
     var pv = R2.provasSemana(a, 6);
     h += '<section class="cx"><div class="cx-h"><h2>Provas desta semana</h2><a href="#/agenda?v=provas">Calendário</a></div>' + (pv.length ? '<ul class="lista">' + pv.map(function (p) { return '<li><span class="ic ' + (p.data == HOJE ? "al" : "") + '">' + ic("agenda") + '</span><div><span class="t">' + esc(p.disc) + " " + esc(F.rel(p.data)) + '</span><span class="d">' + esc(F.fdl(p.data)) + ". " + esc(p.conteudo) + ".</span></div></li>"; }).join("") + "</ul>" : '<p class="muted">Nenhuma prova nos próximos dias.</p>') + "</section>";
-    var nl = R2.naoLidos();
-    h += '<section class="cx"><div class="cx-h"><h2>Avisos</h2><a href="#/avisos">Todos</a></div>' + (nl.length ? '<ul class="lista">' + nl.slice(0, 3).map(function (x) { return '<li><span class="ic">' + ic("avisos") + '</span><div><span class="t">' + esc(x.c.titulo) + '</span><span class="d">' + esc(x.c.texto) + '</span></div><span class="fim"><button class="bt ok" type="button" data-acao="li" data-id="' + esc(x.c.id) + '">Li</button></span></li>'; }).join("") + "</ul>" : '<p class="muted">Tudo lido.</p>') + "</section>";
     var f = R2.freq(a);
     h += '<div class="grade g2"><section class="cx"><div class="cx-h"><h2>Frequência</h2><a href="#/frequencia">Detalhes</a></div><p style="font:700 40px/1 var(--f-tt);color:var(--brand)">' + F.num(f.pres) + '%</p><p class="muted">de presença no ano.' + (f.alerta.length ? " Atenção em " + esc(f.alerta.map(function (x) { return x.nome; }).join(", ")) + "." : "") + "</p></section>";
     var oc = S().oc.filter(function (o) { return o.aluno == a.id && F.difDias(o.data) >= -10; });
@@ -46,11 +48,11 @@
     var C = F.CONTAS, cur = F.conta();
     function card(k) {
       var x = C[k], resp = x.tipo == "resp";
-      return '<a class="perfil' + (cur && cur.id == k ? " atual" : "") + '" href="#/hoje" data-conta="' + k + '"><div class="top">' + F.av(x.nome, resp ? "c2" : "c0") + "<div><b>" + esc(x.nome.split(" ").slice(0, resp ? 1 : 2).join(" ")) + "</b>" + F.st(x.tag, resp ? "al" : "ok") + "</div></div><p>" + esc(x.resumo) + '</p><span class="vai">Entrar' + ic("seta") + "</span></a>";
+      return '<a class="perfil' + (cur && cur.id == k ? " atual" : "") + '" href="#/entrar/' + k + '"><div class="top">' + F.av(x.nome, resp ? "c2" : x.tipo == "ex" ? "c3" : "c0") + "<div><b>" + esc(x.nome.split(" ").slice(0, resp ? 1 : 2).join(" ")) + "</b>" + F.st(x.tag, resp ? (x.tag == "Vínculo encerrado" ? "pe" : "al") : x.tipo == "ex" ? "in" : "ok") + "</div></div><p>" + esc(x.resumo) + '</p><span class="vai">Entrar' + ic("seta") + "</span></a>";
     }
     var r = document.getElementById("perfis-resp"), a = document.getElementById("perfis-aluno");
-    if (r) r.innerHTML = ["camila", "luciana", "andre"].map(card).join("");
-    if (a) a.innerHTML = ["al-pedro", "al-mariana", "al-lucas"].map(card).join("");
+    if (r) r.innerHTML = ["camila", "luciana", "andre", "renata"].map(card).join("");
+    if (a) a.innerHTML = ["al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(card).join("");
     F.aplicarTema(F.temaEscolhido());
   };
 

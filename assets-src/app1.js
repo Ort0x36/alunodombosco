@@ -14,7 +14,7 @@ var F = (function () {
   function lerLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function gravarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
   var S = null;
-  try { var s0 = JSON.parse(lerLS(K)); if (s0 && s0.ver == 2 && s0.dia == HOJE) S = s0; } catch (e) { }
+  try { var s0 = JSON.parse(lerLS(K)); if (s0 && s0.ver == 3 && s0.dia == HOJE) S = s0; } catch (e) { }
   if (!S) S = DF.estadoInicial(B);
   function salvar() { gravarLS(K, JSON.stringify(S)); }
   function restaurar() { S = DF.estadoInicial(B); api.S = S; salvar(); }
@@ -33,9 +33,9 @@ var F = (function () {
   function setConta(id) { contaId = id; gravarLS(KC, id); }
   function ehResp() { var c = conta(); return !!c && c.tipo == "resp"; }
   function ehAluno() { var c = conta(); return !!c && c.tipo == "aluno"; }
-  function filhos() { var c = conta(); return !c ? [] : c.tipo == "aluno" ? [c.aluno] : c.filhos; }
+  function filhos() { var c = conta(); return !c || c.tipo == "ex" ? [] : c.tipo == "aluno" ? [c.aluno] : c.filhos; }
   function filho() {
-    var c = conta(); if (!c) return null;
+    var c = conta(); if (!c || c.tipo == "ex") return null;
     if (c.tipo == "aluno") return AL[c.aluno];
     var id = filhoSel[c.id]; if (c.filhos.indexOf(id) < 0) id = c.filhos[0];
     return AL[id];
@@ -124,6 +124,9 @@ var F = (function () {
   function tela(id, perm, fn) { TELAS[id] = { perm: perm, fn: fn }; }
   function pode(id) {
     var t = TELAS[id], c = conta(); if (!t || !c) return false;
+    if (t.perm == "todos") return true;
+    if (t.perm == "ex") return c.tipo == "ex";
+    if (c.tipo == "ex") return false;
     if (t.perm == "ambos") return true;
     if (t.perm == "resp") return c.tipo == "resp";
     if (t.perm == "aluno") return c.tipo == "aluno";
@@ -135,7 +138,16 @@ var F = (function () {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     fecharMenu();
     if (r.mod == "chegou") { var dest = api.chegou ? api.chegou(r.q.d) : "#/"; history.replaceState(null, "", location.pathname + location.search + dest); r = rota(); }
+    if (r.mod == "entrar" && api.telaLogin) {
+      ent.hidden = true; app.hidden = false; body.className = "sem-perfil com-login";
+      montarTopo(true); montarMenu(); montarAbas(true);
+      app.innerHTML = '<div class="vista' + (reduz ? "" : " entra") + '">' + api.telaLogin(r) + "</div>";
+      document.title = "Entrar | Portal Dom Bosco"; scrollTo({ top: 0, behavior: "instant" });
+      var d0 = depois; depois = []; d0.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
+      return;
+    }
     var c = conta();
+    if (c && c.tipo == "ex" && r.mod && ["documentos", "conta"].indexOf(r.mod) < 0) { history.replaceState(null, "", location.pathname + location.search + "#/documentos"); r = rota(); }
     if (!r.mod || !c) {
       app.hidden = true; ent.hidden = false; body.className = "sem-perfil";
       document.title = "Portal Dom Bosco | Aluno e Família";
@@ -144,7 +156,7 @@ var F = (function () {
       scrollTo({ top: 0, behavior: "instant" }); return;
     }
     ent.hidden = true; app.hidden = false;
-    body.className = "com-perfil " + (c.tipo == "resp" ? "com-resp" : "com-aluno");
+    body.className = "com-perfil " + (c.tipo == "resp" ? "com-resp" : c.tipo == "ex" ? "com-ex" : "com-aluno");
     montarTopo(); montarMenu(); montarAbas();
     var html;
     if (!TELAS[r.mod]) html = TELAS.naoachei.fn(r);
@@ -158,6 +170,7 @@ var F = (function () {
     if (focarTitulo && h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
     focarTitulo = true;
     var d = depois; depois = []; d.forEach(function (f) { try { f(app); } catch (e) { console.error(e); } });
+    if (r.q.ir) { var alvo = document.getElementById(r.q.ir); if (alvo) alvo.scrollIntoView({ block: "start", behavior: "instant" }); }
     animar(app);
     V.chegou = null;
   }
@@ -176,28 +189,36 @@ var F = (function () {
   }
 
   // ---------- topo: quem está, troca de filho ----------
-  function montarTopo() {
-    var c = conta(), q = document.getElementById("quem"), fl = document.getElementById("filhos"), sub = document.getElementById("logo-sub");
+  function montarTopo(login) {
+    var c = login ? null : conta(), q = document.getElementById("quem"), fl = document.getElementById("filhos"), sub = document.getElementById("logo-sub");
     if (!c) { q.innerHTML = ""; fl.innerHTML = ""; sub.textContent = "Aluno e Família"; return; }
-    sub.textContent = c.tipo == "resp" ? "Família" : "Aluno";
+    sub.textContent = c.tipo == "resp" ? "Família" : c.tipo == "ex" ? "Ex-aluno" : "Aluno";
+    if (c.tipo == "ex") { q.innerHTML = av(c.nome, "c3") + "<div><b>" + esc(c.nome.split(" ").slice(0, 2).join(" ")) + "</b><small>Somente documentos</small></div>"; fl.innerHTML = ""; return; }
     q.innerHTML = av(c.nome, c.tipo == "aluno" ? "c0" : "c2") + "<div><b>" + esc(c.nome.split(" ").slice(0, 2).join(" ")) + "</b><small>" + (c.tipo == "resp" ? esc(c.par) + (c.fin.length ? (c.par == "Pai" ? ", responsável financeiro" : ", responsável financeira") : "") : esc(turmaDe(AL[c.aluno]).nome)) + "</small></div>";
     if (c.tipo != "resp") { fl.innerHTML = ""; return; }
     var cur = filho();
     fl.innerHTML = '<div class="fw" role="group" aria-label="Filho"><span class="rot">' + (c.filhos.length > 1 ? "Ver" : "Filho") + "</span>" + c.filhos.map(function (id) {
       var a = AL[id];
       return '<button class="fh" type="button" data-filho="' + id + '" aria-pressed="' + (cur && cur.id == id) + '">' + '<span class="av ' + corFilho(id) + '" aria-hidden="true">' + esc(ini(a.nome)) + "</span>" + esc(primeiro(a.nome)) + " <small>" + esc(turmaDe(a).serie) + "</small></button>";
-    }).join("") + "</div>";
+    }).join("") + encerrados(c).map(function (x) { return '<span class="fh-fim">' + esc(primeiro(AL[x.aluno].nome)) + ": vínculo encerrado em " + fd(x.em) + "</span>"; }).join("") + "</div>";
+  }
+  // vínculos que a secretaria encerrou para esta conta (o aluno some da troca de filho)
+  function encerrados(c) {
+    var L = []; if (!c || c.tipo != "resp") return L;
+    Object.keys(DF.ENCERRADOS).forEach(function (id) { DF.ENCERRADOS[id].forEach(function (x) { if (x.resp == c.nome) L.push({ aluno: id, em: x.em, motivo: x.motivo }); }); });
+    return L;
   }
 
   // ---------- menu (modelo menu-celular.html) ----------
   function itensMenu() {
     var c = conta(); if (!c) return [];
-    if (c.tipo == "aluno") return [["Meu dia", [["hoje", "Hoje", "hoje"], ["horario", "Horário", "horario"], ["agenda", "Agenda e provas", "agenda"], ["avisos", "Avisos", "avisos"]]],
+    if (c.tipo == "ex") return [["Documentos", [["documentos", "Meus documentos", "pedidos"]]], ["Conta", [["conta", "Minha conta", "conta"]]]];
+    if (c.tipo == "aluno") return [["Meu dia", [["preciso", "O que você precisa?", "mais2"], ["hoje", "Hoje", "hoje"], ["horario", "Horário", "horario"], ["agenda", "Agenda e provas", "agenda"], ["avisos", "Avisos", "avisos"]]],
       ["Escola", [["notas", "Notas", "notas"], ["frequencia", "Frequência", "frequencia"], ["ocorrencias", "Ocorrências", "ocorrencias"], ["pedidos", "Declarações", "pedidos"], ["carteirinha", "Carteirinha", "carteirinha"], ["ava", "AVA e Portal SAE", "ava"]]],
       ["Conta", [["conta", "Minha conta", "conta"]]]];
     var fam = [["autorizados", "Autorizados de busca", "autorizados"], ["pedidos", "Pedidos e documentos", "pedidos"], ["rematricula", "Rematrícula 2027", "rematricula"], ["saude", "Saúde", "saude"], ["carteirinha", "Carteirinha", "carteirinha"]];
     if (temFin()) fam.push(["financeiro", "Financeiro", "financeiro"]);
-    return [["Dia a dia", [["hoje", "Hoje", "hoje"], ["agenda", "Agenda e eventos", "agenda"], ["avisos", "Avisos", "avisos"], ["dia", "Registros do dia", "dia"]]],
+    return [["Dia a dia", [["preciso", "O que você precisa?", "mais2"], ["hoje", "Hoje", "hoje"], ["agenda", "Agenda e eventos", "agenda"], ["avisos", "Avisos", "avisos"], ["dia", "Registros do dia", "dia"]]],
       ["Escola", [["notas", "Notas", "notas"], ["frequencia", "Frequência", "frequencia"], ["horario", "Horário", "horario"], ["ocorrencias", "Ocorrências", "ocorrencias"]]],
       ["Família", fam], ["Conta", [["conta", "Minha conta", "conta"]]]];
   }
@@ -205,9 +226,9 @@ var F = (function () {
   function montarMenu() {
     var r = rota(), box = document.getElementById("menu-itens"), c = conta(), h = "";
     if (!c) {
-      h = '<p class="mt">Entrar como</p><ul>' + ["camila", "luciana", "andre", "al-pedro", "al-mariana", "al-lucas"].map(function (k) { var x = CONTAS[k]; return '<li><a href="#/hoje" data-conta="' + k + '">' + ic(x.tipo == "resp" ? "casa" : "mochila") + "<span>" + esc(x.nome.split(" ")[0]) + " (" + (x.tipo == "resp" ? esc(x.par.toLowerCase()) : "aluno") + ")</span></a></li>"; }).join("") + "</ul>";
+      h = '<p class="mt">Entrar como</p><ul>' + ["camila", "luciana", "andre", "renata", "al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(function (k) { var x = CONTAS[k]; return '<li><a href="#/entrar/' + k + '">' + ic(x.tipo == "resp" ? "casa" : "mochila") + "<span>" + esc(x.nome.split(" ")[0]) + " (" + (x.tipo == "resp" ? esc(x.par.toLowerCase()) : x.tipo == "ex" ? "ex-aluno" : "aluno") + ")</span></a></li>"; }).join("") + "</ul>";
     } else {
-      h = '<div class="mconta">' + av(c.nome, c.tipo == "aluno" ? "c0" : "c2") + "<div><b>" + esc(c.nome) + "</b><small>" + (c.tipo == "resp" ? "Responsável" : "Aluno") + "</small></div></div>";
+      h = '<div class="mconta">' + av(c.nome, c.tipo == "aluno" ? "c0" : "c2") + "<div><b>" + esc(c.nome) + "</b><small>" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno, somente documentos" : "Aluno") + "</small></div></div>";
       itensMenu().forEach(function (g) {
         h += '<p class="mt">' + esc(g[0]) + "</p><ul>" + g[1].map(function (it) {
           var n = contagem(it[0]);
@@ -217,13 +238,13 @@ var F = (function () {
     }
     box.innerHTML = h;
   }
-  function montarAbas() {
-    var bar = document.getElementById("tabbar"), c = conta(), r = rota();
-    if (!c) { bar.innerHTML = ""; return; }
-    var L = c.tipo == "resp" ? [["hoje", "Hoje", "hoje"], ["agenda", "Agenda", "agenda"], ["avisos", "Avisos", "avisos"], ["notas", "Notas", "notas"]] : [["hoje", "Hoje", "hoje"], ["horario", "Horário", "horario"], ["notas", "Notas", "notas"], ["avisos", "Avisos", "avisos"]];
+  function montarAbas(login) {
+    var bar = document.getElementById("tabbar"), c = login ? null : conta(), r = rota();
+    if (!c || c.tipo == "ex") { bar.innerHTML = ""; return; }
+    var L = c.tipo == "resp" ? [["hoje", "Hoje", "hoje"], ["agenda", "Agenda", "agenda"], ["preciso", "Ações", "mais2"], ["avisos", "Avisos", "avisos"]] : [["hoje", "Hoje", "hoje"], ["horario", "Horário", "horario"], ["preciso", "Ações", "mais2"], ["avisos", "Avisos", "avisos"]];
     bar.innerHTML = L.map(function (it) {
-      var n = contagem(it[0]);
-      return '<a href="#/' + it[0] + '"' + (r.mod == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + it[1] + "</span>" + (n ? '<b class="n" aria-label="' + n + ' pendentes">' + n + "</b>" : "") + "</a>";
+      var n = contagem(it[0]), mais = it[0] == "preciso";
+      return '<a href="#/' + it[0] + '"' + (mais ? ' class="acao" aria-label="O que você precisa?"' : "") + (r.mod == it[0] ? ' aria-current="page"' : "") + ">" + (mais ? '<i class="mais-c">' + ic("mais2") + "</i>" : ic(it[2])) + "<span>" + it[1] + "</span>" + (n ? '<b class="n" aria-label="' + n + ' pendentes">' + n + "</b>" : "") + "</a>";
     }).join("") + '<button type="button" data-acao="abrir-menu">' + ic("mais") + "<span>Mais</span></button>";
   }
   var setMenu = function () { };
@@ -262,6 +283,8 @@ var F = (function () {
     setTimeout(sai, 2800);
   }
 
+  function sairConta() { contaId = null; gravarLS(KC, null); }
+
   // ---------- ações (cliques com data-acao, formulários com data-form) ----------
   var ACOES = {}, FORMS = {};
   function iniciar() {
@@ -276,13 +299,15 @@ var F = (function () {
       var ct = e.target.closest("[data-conta]");
       if (ct) { setConta(ct.dataset.conta); if (ct.getAttribute("href") == location.hash) { e.preventDefault(); rerender(false); } return; }
       var sair = e.target.closest("[data-sair]");
-      if (sair) { setConta(null); gravarLS(KC, null); contaId = null; if (location.hash == "#/") { e.preventDefault(); render(); } return; }
+      if (sair) { sairConta(); if (location.hash == "#/") { e.preventDefault(); render(); } return; }
       var fh = e.target.closest("[data-filho]");
       if (fh) { var antes = filho(); setFilho(fh.dataset.filho); var a = AL[fh.dataset.filho]; if (!antes || antes.id != a.id) { toast("Agora você vê " + artigo(a) + " " + primeiro(a.nome) + "."); if (fh.tagName != "A") rerender(true); } return; }
       var a2 = e.target.closest("[data-acao]");
       if (a2 && ACOES[a2.dataset.acao]) { e.preventDefault(); ACOES[a2.dataset.acao](a2, e); }
     });
     document.addEventListener("change", function (e) { var c = e.target.closest("[data-muda]"); if (c && ACOES[c.dataset.muda]) ACOES[c.dataset.muda](c, e); });
+    document.addEventListener("input", function (e) { var c = e.target.closest("[data-digita]"); if (c && ACOES[c.dataset.digita]) ACOES[c.dataset.digita](c, e); });
+    document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && (e.key == "k" || e.key == "K") && conta() && conta().tipo != "ex") { e.preventDefault(); ir("#/preciso"); } });
     document.addEventListener("submit", function (e) {
       var f = e.target.closest("form[data-form]"); if (!f) return; e.preventDefault();
       if (FORMS[f.dataset.form]) FORMS[f.dataset.form](f, e);
@@ -295,7 +320,7 @@ var F = (function () {
 
   var api = {
     B: B, S: S, HOJE: HOJE, AL: AL, TU: TU, CONTAS: CONTAS, DF: DF, TELAS: TELAS, ACOES: ACOES, FORMS: FORMS, V: V,
-    tela: tela, pode: pode, conta: conta, setConta: setConta, ehResp: ehResp, ehAluno: ehAluno, filhos: filhos, filho: filho, setFilho: setFilho, ehFin: ehFin, temFin: temFin, corFilho: corFilho,
+    tela: tela, pode: pode, conta: conta, setConta: setConta, sairConta: sairConta, encerrados: encerrados, contaDeId: contaDeId, ehResp: ehResp, ehAluno: ehAluno, filhos: filhos, filho: filho, setFilho: setFilho, ehFin: ehFin, temFin: temFin, corFilho: corFilho,
     ic: ic, esc: esc, ini: ini, av: av, kid: kid, primeiro: primeiro, fd: fd, fdc: fdc, fdl: fdl, fext: fext, rel: rel, difDias: difDias, st: st, agora: agora, plural: plural, turmaDe: turmaDe, escolar: escolar, seq: seq, artigo: artigo, num: num, publicoOk: publicoOk,
     toast: toast, ponte: ponte, b64url: b64url, b64urlLer: b64urlLer, rota: rota, ir: ir, render: render, rerender: rerender, salvar: salvar, montarMenu: montarMenu, montarAbas: montarAbas, iniciar: iniciar,
     aoRender: function (f) { depois.push(f); }, reduz: reduz, temaEscolhido: temaEscolhido, temaEfetivo: temaEfetivo, aplicarTema: aplicarTema,
