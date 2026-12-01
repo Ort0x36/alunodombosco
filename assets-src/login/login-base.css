@@ -42,7 +42,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 /* FA1: reenviar com contagem, "Não tenho mais acesso a este número", Esqueceu a senha, Site da escola */
 .lg-reenv{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
 .lg-reenv .lk[disabled]{color:var(--muted);text-decoration:none;cursor:default}
-.lg-esq{font-size:15px;font-weight:700;color:var(--teal-txt);text-decoration:none;padding:10px 0;margin:-10px 0}
+.lg-esq{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--teal-txt);text-decoration:none;margin:-12px 0}
 .lg-esq:hover{text-decoration:underline}
 .lg-site a{display:inline-flex;align-items:center;gap:6px;color:var(--teal-txt)}
 .lg-site svg{width:18px;height:18px}

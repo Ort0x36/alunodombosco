@@ -621,3 +621,5 @@ body.menu-on .inst{display:none!important}
 .ph.ph-com-acao{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
 .ph .ph-t{display:grid;gap:8px;min-width:0;flex:1 1 420px}
 @media (max-width:639px){.ph .ph-a{width:100%}.ph .ph-a .ds-bt{width:100%;min-height:56px}}
+/* o aviso "Instalar" é de quem já entrou: nunca fica por cima do login (achado depois de Restaurar e de Sair) */
+.tela-login .inst{display:none!important}
