@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opções de login | Dom Bosco</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Página interna de opções: quatro conceitos de tela de login para os portais do Colégio Dom Bosco Vila Matilde. Dados fictícios.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>(function(h){h.classList.add("js");var q=new URLSearchParams(location.search);if(q.get("tela")){h.classList.add("modo-tela");h.setAttribute("data-tema",q.get("m")=="escuro"?"escuro":"claro")}})(document.documentElement)</script>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(../fonts/figtree.woff2) format("woff2")}
+:root{color-scheme:light;
+ --bg:#F4F8FB;--surface:#FFFFFF;--surface-2:#E4EEF6;--line:#D3DEEA;--text:#14223A;--muted:#4A5873;
+ --brand:#12306B;--on-brand:#FFFFFF;--accent-txt:#B04F00;--teal-txt:#11696A;--cta:#FF891C;--on-cta:#1A1206;--focus:#B04F00;
+ --deep:#0B1F49;--deep-2:#12306B;--on-deep:#FFFFFF;--deep-muted:#C9D6EA;--deep-line:#24407A;
+ --field:#FFFFFF;--field-line:#93A5BD;--danger-t:#B3261E;--info-f:#E4EEF6;--info-t:#12306B;--warn-f:#FFF1D6;--warn-t:#8A5A00;
+ --sh:0 1px 2px rgba(11,31,73,.06),0 18px 40px -22px rgba(11,31,73,.35);
+ --f-tt:"Barlow Condensed",system-ui,sans-serif;--f-tx:Figtree,system-ui,sans-serif}
+:root[data-tema="escuro"]{color-scheme:dark;
+ --bg:#0C1526;--surface:#131F35;--surface-2:#1B2A45;--line:#2C3D5C;--text:#E8EEF7;--muted:#A9B6CB;
+ --brand:#8DB4F5;--on-brand:#0C1526;--accent-txt:#FFA24D;--teal-txt:#5CC9C6;--focus:#FFB21C;
+ --deep:#08122A;--deep-2:#0E1D3D;--deep-muted:#C9D6EA;--deep-line:#2E4573;
+ --field:#0F1A2E;--field-line:#5A6E8F;--danger-t:#FF8A80;--info-f:#1B2A45;--info-t:#8DB4F5;--warn-f:#2A2312;--warn-t:#FFB21C;
+ --sh:0 0 0 1px #2C3D5C}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--f-tx);overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--f-tt);font-weight:700;line-height:1.05;margin:0;color:var(--brand)}
+p{margin:0}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =================== formulário (comum aos 4 conceitos) =================== */
+.fm{display:grid;gap:18px;width:100%;max-width:400px}
+.fm .ola{display:grid;gap:6px}
+.fm h2{font-size:clamp(32px,4vw,40px);color:var(--brand)}
+.fm .ola p{color:var(--muted);font-size:16px}
+.cp{display:grid;gap:6px}
+.cp .rt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cp label{font-weight:700;font-size:15px;color:var(--text)}
+.cp .esq{font-size:15px;font-weight:700;color:var(--teal-txt);text-decoration:none;padding:10px 0;margin:-10px 0}
+.cp .esq:hover{text-decoration:underline}
+.in-w{position:relative}
+.cp input{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--field-line);border-radius:12px;background:var(--field);color:var(--text);font-size:17px;-webkit-appearance:none;appearance:none}
+.cp input:focus{border-color:var(--brand);outline:3px solid var(--focus);outline-offset:1px}
+.cp input.cod{font:700 28px/1 var(--f-tt);letter-spacing:.35em;text-align:center}
+.cp .aj{font-size:15px;color:var(--muted)}
+.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.olho svg{width:22px;height:22px}
+.olho:hover{color:var(--text)}
+.in-w input[type=password],.in-w input.com-olho{padding-right:52px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:17px;cursor:pointer;transition:transform .15s,filter .15s}
+.bt:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.erro{color:var(--danger-t);font-weight:700;font-size:15px}
+.erro:empty{display:none}
+.sec{text-align:center;font-size:16px;color:var(--muted)}
+.sec a,.sec button{color:var(--brand);font-weight:700;text-decoration:none;background:none;border:0;padding:10px 4px;cursor:pointer;font-size:16px}
+.sec a:hover,.sec button:hover{text-decoration:underline}
+.termos{text-align:center;font-size:14px;color:var(--muted);line-height:1.5}
+.termos a{text-decoration:underline;text-underline-offset:2px;color:var(--muted)}
+.sim{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--warn-f);color:var(--text);font-size:15px}
+.sim svg{width:20px;height:20px;flex:none;color:var(--warn-t);margin-top:2px}
+.ok-box{display:grid;gap:10px;justify-items:start;padding:18px;border-radius:16px;background:var(--info-f);color:var(--text)}
+.ok-box b{font-size:18px}
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.marca svg{width:46px;height:32px;flex:none}
+.marca span{display:grid;line-height:1}
+.marca b{font:700 22px/1 var(--f-tt);letter-spacing:.3px}
+.marca b,.marca small{white-space:nowrap}
+@media (max-width:359px){header .marca b{font-size:19px}header .marca svg{width:36px;height:25px}header .hd{gap:8px}}
+.marca small{font-size:14px;font-weight:700;letter-spacing:.04em;margin-top:3px}
+
+/* =================== 1. Dividida com a marca =================== */
+.c1,.c4{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pn{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+.pn .marca b{color:#fff}.pn .marca small{color:#9FD9D7}
+.pn .tt{position:relative;z-index:2;display:grid;gap:16px;max-width:600px}
+.pn h1{color:#fff;font-size:clamp(44px,4.6vw,64px);line-height:.98}
+.pn h1 em{font-style:normal;color:#FF9B3D}
+.pn .tt p{color:var(--deep-muted);font-size:18px;line-height:1.55;max-width:42ch}
+.pn .cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
+.dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
+.c1 .agua{position:absolute;right:-90px;bottom:-60px;width:520px;opacity:.09;pointer-events:none}
+.c1 .visto{position:absolute;left:-40px;top:18%;width:min(560px,80%);height:auto;z-index:1;pointer-events:none}
+.c1 .visto .tr{fill:none;stroke:#1C3A78;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.c1 .visto .tr2{fill:none;stroke:#FF891C;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:700;stroke-dashoffset:0}
+.js .c1 .visto .tr2{animation:desenha 1.6s .2s cubic-bezier(.4,0,.2,1) both}
+@keyframes desenha{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+.c1 .brilho{animation:brilho 1.6s .2s both}
+@keyframes brilho{0%,70%{opacity:0}100%{opacity:1}}
+@media (max-width:899px){
+ .c1,.c4{grid-template-columns:minmax(0,1fr);min-height:0}
+ .pn{padding:22px 20px 26px;gap:18px}
+ .pn h1{font-size:clamp(34px,9vw,44px)}
+ .pn .tt p{font-size:16px}
+ .pn .cr{display:none}
+ .c1 .visto{left:auto;right:-70px;top:-10px;width:260px}
+ .c1 .agua{width:260px;right:-60px;bottom:-40px}
+ .dir{padding:28px 20px 36px}
+}
+
+/* =================== 2. Fachada da escola =================== */
+.c2{min-height:100vh;position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;overflow:hidden}
+.ceu{position:absolute;inset:0;z-index:0}
+.c2.h-manha{background-color:#9FD4FF}.c2.h-tarde{background-color:#FFB067}.c2.h-noite{background-color:#071433}
+[data-tema="escuro"] .c2.h-manha{background-color:#1E4E7E}[data-tema="escuro"] .c2.h-tarde{background-color:#5B2E14}[data-tema="escuro"] .c2.h-noite{background-color:#030A1C}
+.h-manha .ceu{background:linear-gradient(180deg,#9FD4FF 0%,#D8EEFF 60%,#F4F8FB 100%)}
+.h-tarde .ceu{background:linear-gradient(180deg,#FFB067 0%,#FFD9AE 45%,#E6EEFA 100%)}
+.h-noite .ceu{background:linear-gradient(180deg,#071433 0%,#12306B 70%,#1B3B7A 100%)}
+[data-tema="escuro"] .h-manha .ceu{background:linear-gradient(180deg,#1E4E7E 0%,#2B5D8C 60%,#0C1526 100%)}
+[data-tema="escuro"] .h-tarde .ceu{background:linear-gradient(180deg,#5B2E14 0%,#3A2A3E 55%,#0C1526 100%)}
+[data-tema="escuro"] .h-noite .ceu{background:linear-gradient(180deg,#030A1C 0%,#0B1F49 75%,#0C1526 100%)}
+.estrelas{position:absolute;inset:0 0 40% 0;opacity:0;transition:opacity .6s}
+.h-noite .estrelas{opacity:1}
+.estrelas i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+.c2 .cena2{position:relative;z-index:1;align-self:end;padding:0 0 0 4%;display:grid}
+.c2 .fach{width:min(620px,100%);height:auto}
+.h-noite .fach>g>circle:first-child{fill:#F4F1E1}
+.c2 .topo2{position:absolute;left:40px;top:32px;z-index:2}
+.h-manha .topo2 .marca b,.h-tarde .topo2 .marca b{color:#0B1F49}.h-manha .topo2 .marca small,.h-tarde .topo2 .marca small{color:#0C5859}
+.h-noite .topo2 .marca b,[data-tema="escuro"] .topo2 .marca b{color:#fff}.h-noite .topo2 .marca small,[data-tema="escuro"] .topo2 .marca small{color:#9FD9D7}
+.c2 .cap{position:absolute;left:40px;bottom:28px;z-index:2;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#0B1F49;color:#fff}
+.c2 .cartao{position:relative;z-index:2;justify-self:center;width:min(460px,calc(100% - 48px));background:var(--surface);border-radius:28px;padding:36px 34px;box-shadow:0 30px 70px -28px rgba(7,15,32,.55);display:grid;justify-items:center;margin:40px 0}
+.c2 .cartao .fm{max-width:none}
+.c2 .hora svg{width:18px;height:18px;flex:none}
+.c2 .hora{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--accent-txt);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:899px){
+ .c2{grid-template-columns:minmax(0,1fr);min-height:0;align-items:start}
+ .c2 .topo2{left:20px;top:16px}
+ .c2 .cena2{padding:76px 0 0;justify-items:center}
+ .c2 .fach{width:min(360px,92%)}
+ .c2 .cap{display:none}
+ .c2 .cartao{margin:-34px auto 32px;width:calc(100% - 32px);padding:26px 20px;border-radius:24px}
+}
+
+/* =================== 3. Cartão central com o monograma =================== */
+.c3{min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:var(--bg);position:relative;overflow:hidden}
+.c3:before{content:"";position:absolute;left:50%;top:-38vh;width:120vh;height:60vh;transform:translateX(-50%);border-radius:50%;background:var(--surface-2);z-index:0}
+.c3 .col{position:relative;z-index:1;width:min(440px,100%);display:grid;gap:22px;justify-items:center}
+.c3 .mono-g{width:132px;height:92px}
+.c3 .mono-g svg{width:100%;height:100%;overflow:visible}
+.js .c3 .mono-g svg>path:nth-of-type(1),.js .c3 .mono-g svg>path:nth-of-type(2){animation:sobe .7s cubic-bezier(.2,.9,.3,1.2) both}
+.js .c3 .mono-g svg>path:nth-of-type(2){animation-delay:.12s}
+.c3 .mono-g svg>path:nth-of-type(3){stroke-dasharray:60;stroke-dashoffset:0}
+.js .c3 .mono-g svg>path:nth-of-type(3){animation:visto3 .8s .45s cubic-bezier(.4,0,.2,1) both}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes visto3{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.c3 .nome{text-align:center;display:grid;gap:4px}
+.c3 .nome b{font:700 30px/1 var(--f-tt);color:var(--brand)}
+.c3 .nome small{font-size:15px;font-weight:700;color:var(--teal-txt);letter-spacing:.06em;text-transform:uppercase}
+.c3 .cartao{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;box-shadow:var(--sh);display:grid;justify-items:center}
+.c3 .cartao .fm{max-width:none}
+.c3 .cr{font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:480px){.c3{padding:28px 16px;place-items:start center}.c3 .cartao{padding:24px 18px}.c3 .mono-g{width:96px;height:67px}}
+
+/* =================== 4. Útil antes de entrar =================== */
+.c4 .pn{background:var(--deep)}
+.c4 .pn:after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;border:34px solid #FF891C;opacity:.9}
+.c4 .pn>*{position:relative;z-index:1}
+.c4 .dia{display:grid;gap:6px}
+.c4 .dia .eb{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFC48A}
+.c4 .dia h1{font-size:clamp(40px,4.2vw,58px)}
+.c4 .dia p{color:var(--deep-muted);font-size:17px}
+.c4 .agenda{display:grid;gap:10px;max-width:460px}
+.c4 .it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:14px 16px;border-radius:16px;background:var(--deep-2);border:1px solid var(--deep-line)}
+.c4 .it .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1E3D7A;color:#FFC48A}
+.c4 .it .ic svg{width:22px;height:22px}
+.c4 .it b{color:#fff;font-size:16px;line-height:1.35}
+.c4 .it .ds{color:var(--deep-muted);font-size:15px}
+.c4 .ex{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FFB21C;color:#1A1206;font-size:14px;font-weight:700;vertical-align:2px}
+@media (max-width:899px){.c4 .pn:after{width:200px;height:200px;border-width:22px;right:-90px;top:-90px}.c4 .dia h1{font-size:34px}.c4 .agenda .it:nth-child(n+3){display:none}}
+
+/* =================== galeria =================== */
+.modo-tela .galeria{display:none}
+.galeria{min-height:100vh}
+.g-topo{position:sticky;top:0;z-index:30}
+.g-faixa{display:flex;align-items:center;justify-content:center;min-height:32px;padding:4px 16px;background:var(--deep);color:#fff;font-size:14px;font-weight:600;text-align:center}
+header{background:var(--surface);border-bottom:1px solid var(--line);color:var(--brand)}
+header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 0;margin:0 16px}
+header .marca{margin-right:auto}
+header .marca b{color:var(--brand)}header .marca small{color:var(--teal-txt)}
+header nav{display:flex;gap:4px}
+header nav a{text-decoration:none;font-weight:700;color:var(--text);padding:12px 10px;border-radius:10px;font-size:15px}
+header nav a:hover{background:var(--bg)}
+.menu-bt{display:none;width:46px;height:46px;flex:none;border-radius:12px;border:2px solid currentColor;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--brand)}
+.menu-bt i{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;position:relative;transition:background .2s}
+.menu-bt i::before,.menu-bt i::after{content:"";position:absolute;left:0;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s}
+.menu-bt i::before{top:-7px}.menu-bt i::after{top:7px}
+.menu-bt[aria-expanded="true"] i{background:transparent}
+.menu-bt[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+.menu-bt[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
+.menu{position:fixed;left:0;right:0;top:var(--hh,99px);bottom:0;z-index:29;background:var(--surface);padding:14px 22px 24px;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.menu.on{opacity:1;visibility:visible}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li a{display:flex;align-items:center;min-height:52px;padding:10px 12px;border-radius:12px;font-weight:700;text-decoration:none;color:var(--text)}
+html.menu-on,body.menu-on{overflow:hidden}
+body.menu-on .g-topo{position:fixed;left:0;right:0;top:0}
+@media (max-width:980px){header nav{display:none}.menu-bt{display:inline-flex}}
+section[id]{scroll-margin-top:calc(var(--hh,99px) + 8px)}
+.g-main{max-width:1240px;margin:0 auto;padding:28px 16px 40px;display:grid;gap:40px}
+.g-intro{display:grid;gap:12px;max-width:820px}
+.g-intro .eb{font:700 14px/1.3 var(--f-tx);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-txt)}
+.g-intro h1{font-size:clamp(36px,5vw,56px)}
+.g-intro p{font-size:18px;color:var(--muted);max-width:66ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface-2)}
+.ctrl>span{font-weight:700;font-size:15px;color:var(--text)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line);flex-wrap:wrap}
+.seg button{min-height:44px;padding:6px 14px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:15px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.conceito{display:grid;gap:16px;padding-top:8px;border-top:1px solid var(--line)}
+.c-h{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.c-h h2{font-size:clamp(30px,3.6vw,40px)}
+.c-h h2 span{color:var(--accent-txt);margin-right:8px}
+.porque{display:grid;gap:4px;max-width:78ch}
+.porque p{font-size:17px;color:var(--muted)}
+.porque p:first-child{color:var(--text);font-weight:600}
+.c-ac{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.cheia{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:12px;background:var(--brand);color:var(--on-brand);font-weight:700;text-decoration:none;font-size:15px}
+.cheia svg{width:18px;height:18px}
+.frames{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+@media (max-width:860px){.frames{grid-template-columns:minmax(0,1fr);justify-items:center}}
+.nav-fr{width:100%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh)}
+.nav-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.nav-bar i{width:11px;height:11px;border-radius:50%;background:#C9D3E3;display:block}
+.nav-bar span{margin-left:8px;flex:1;min-width:0;padding:4px 10px;border-radius:8px;background:var(--surface);color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp{position:relative;overflow:hidden;background:var(--bg)}
+.vp iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:var(--bg)}
+.vp-d{aspect-ratio:1280/800}
+.cel-fr{width:270px;padding:12px;border-radius:44px;background:#14223A;box-shadow:var(--sh)}
+.cel-fr .vp{border-radius:32px;width:246px;height:532px}
+.legenda{font-size:15px;color:var(--muted);text-align:center;margin-top:8px}
+.g-rod{max-width:1240px;margin:0 auto;padding:8px 16px 28px;color:var(--muted)}
+.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.rod-fim p{margin:0}
+.rod-fim a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+@media (max-width:700px){.rod-fim{flex-direction:column;align-items:flex-start;gap:6px}}
+.nota-g{font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="galeria" id="galeria">
+ <div class="g-topo">
+  <div class="g-faixa">Página interna de opções. Não faz parte dos portais.</div>
+  <header id="hd"><div class="hd">
+   <a class="marca" href="#topo" aria-label="Opções de login, início"><svg class="mono"  viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="oa1d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5C78"/><stop offset="1" stop-color="#239394"/></linearGradient><linearGradient id="oa1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#oa1b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#oa1d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><span><b>Portal Dom Bosco</b><small>Opções de login</small></span></a>
+   <nav aria-label="Conceitos"><a href="#c1">1. Dividida</a><a href="#c2">2. Fachada</a><a href="#c3">3. Cartão</a><a href="#c4">4. Útil</a></nav>
+   <button class="menu-bt" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div></header>
+ </div>
+ <div class="menu" id="menu" aria-label="Menu"><ul><li><a href="#c1">1. Dividida com a marca</a></li><li><a href="#c2">2. Fachada da escola</a></li><li><a href="#c3">3. Cartão central com o monograma</a></li><li><a href="#c4">4. Útil antes de entrar</a></li></ul></div>
+ <main class="g-main" id="topo">
+  <section class="g-intro" aria-labelledby="t-g">
+   <span class="eb">Para o Wendel escolher</span>
+   <h1 id="t-g">Quatro caminhos para a tela de entrada</h1>
+   <p>Cada conceito aparece nos dois portais: Equipe (e-mail, senha e código) e Aluno e Família (um campo para CPF ou RA). As maquetes são de verdade: dá para digitar, mostrar a senha e passar para o segundo passo. Nada disso foi aplicado nos portais ainda.</p>
+  </section>
+  <div class="ctrl" role="group" aria-label="Controles das maquetes">
+   <span>Modo das maquetes</span>
+   <div class="seg" id="seg-modo"><button type="button" data-modo="claro" aria-pressed="true">Claro</button><button type="button" data-modo="escuro" aria-pressed="false">Escuro</button></div>
+  </div>
+  <section class="conceito" id="c1" aria-labelledby="t-c1">
+   <div class="c-h"><h2 id="t-c1"><span>1</span>Dividida com a marca</h2></div>
+   <div class="porque"><p>A estrutura das boas telas de entrada: a marca de um lado, o formulário limpo do outro, com saudação calorosa e botão laranja largo.</p><p>O visto do monograma vira a forma assinatura, com um ponto de luz no fim, e a frase do portal deixa claro onde a pessoa está.</p></div>
+   <div class="c-ac"><div class="seg" role="group" aria-label="Portal" data-seg-c="1"><button type="button" data-portal="equipe" aria-pressed="true">Portal da Equipe</button><button type="button" data-portal="familia" aria-pressed="false">Portal do Aluno e da Família</button></div>
+    <a class="cheia" data-cheia="1" href="./?tela=1&amp;c=1&amp;p=equipe&amp;m=claro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver em tela cheia</a></div>
+   <div class="frames"><div style="width:100%"><div class="nav-fr"><div class="nav-bar" aria-hidden="true"><i></i><i></i><i></i><span data-url="1">portaldombosco.vercel.app</span></div><div class="vp vp-d" data-vp="d" data-c="1"></div></div><p class="legenda">Computador</p></div>
+    <div><div class="cel-fr"><div class="vp" data-vp="m" data-c="1"></div></div><p class="legenda">Celular</p></div></div>
+  </section>
+  <section class="conceito" id="c2" aria-labelledby="t-c2">
+   <div class="c-h"><h2 id="t-c2"><span>2</span>Fachada da escola</h2></div>
+   <div class="porque"><p>A própria escola recebe quem entra: a fachada ilustrada da marca, com o céu de São Paulo mudando conforme a hora.</p><p>A saudação acompanha o céu (Bom dia, Boa tarde, Boa noite). Calorosa, sem deixar de ser uma tela de login séria.</p></div>
+   <div class="c-ac"><div class="seg" role="group" aria-label="Portal" data-seg-c="2"><button type="button" data-portal="equipe" aria-pressed="true">Portal da Equipe</button><button type="button" data-portal="familia" aria-pressed="false">Portal do Aluno e da Família</button></div><div class="seg" role="group" aria-label="Hora do céu"><button type="button" data-hora="" aria-pressed="true">Agora</button><button type="button" data-hora="manha" aria-pressed="false">Manhã</button><button type="button" data-hora="tarde" aria-pressed="false">Tarde</button><button type="button" data-hora="noite" aria-pressed="false">Noite</button></div>
+    <a class="cheia" data-cheia="2" href="./?tela=1&amp;c=2&amp;p=equipe&amp;m=claro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver em tela cheia</a></div>
+   <div class="frames"><div style="width:100%"><div class="nav-fr"><div class="nav-bar" aria-hidden="true"><i></i><i></i><i></i><span data-url="2">portaldombosco.vercel.app</span></div><div class="vp vp-d" data-vp="d" data-c="2"></div></div><p class="legenda">Computador</p></div>
+    <div><div class="cel-fr"><div class="vp" data-vp="m" data-c="2"></div></div><p class="legenda">Celular</p></div></div>
+  </section>
+  <section class="conceito" id="c3" aria-labelledby="t-c3">
+   <div class="c-h"><h2 id="t-c3"><span>3</span>Cartão central com o monograma</h2></div>
+   <div class="porque"><p>O mais leve e o mais rápido no celular: só o monograma, o nome do portal e o formulário num cartão.</p><p>O visto se desenha quando a tela abre, como na abertura do site. Funciona igual em qualquer tamanho de tela.</p></div>
+   <div class="c-ac"><div class="seg" role="group" aria-label="Portal" data-seg-c="3"><button type="button" data-portal="equipe" aria-pressed="true">Portal da Equipe</button><button type="button" data-portal="familia" aria-pressed="false">Portal do Aluno e da Família</button></div>
+    <a class="cheia" data-cheia="3" href="./?tela=1&amp;c=3&amp;p=equipe&amp;m=claro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver em tela cheia</a></div>
+   <div class="frames"><div style="width:100%"><div class="nav-fr"><div class="nav-bar" aria-hidden="true"><i></i><i></i><i></i><span data-url="3">portaldombosco.vercel.app</span></div><div class="vp vp-d" data-vp="d" data-c="3"></div></div><p class="legenda">Computador</p></div>
+    <div><div class="cel-fr"><div class="vp" data-vp="m" data-c="3"></div></div><p class="legenda">Celular</p></div></div>
+  </section>
+  <section class="conceito" id="c4" aria-labelledby="t-c4">
+   <div class="c-h"><h2 id="t-c4"><span>4</span>Útil antes de entrar</h2></div>
+   <div class="porque"><p>A entrada já serve para alguma coisa: a data, o próximo evento e o horário da secretaria, antes mesmo do login.</p><p>Só informação pública da escola, igual para todo mundo (aqui marcada como exemplo); o que é pessoal continua depois do login.</p></div>
+   <div class="c-ac"><div class="seg" role="group" aria-label="Portal" data-seg-c="4"><button type="button" data-portal="equipe" aria-pressed="true">Portal da Equipe</button><button type="button" data-portal="familia" aria-pressed="false">Portal do Aluno e da Família</button></div>
+    <a class="cheia" data-cheia="4" href="./?tela=1&amp;c=4&amp;p=equipe&amp;m=claro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Ver em tela cheia</a></div>
+   <div class="frames"><div style="width:100%"><div class="nav-fr"><div class="nav-bar" aria-hidden="true"><i></i><i></i><i></i><span data-url="4">portaldombosco.vercel.app</span></div><div class="vp vp-d" data-vp="d" data-c="4"></div></div><p class="legenda">Computador</p></div>
+    <div><div class="cel-fr"><div class="vp" data-vp="m" data-c="4"></div></div><p class="legenda">Celular</p></div></div>
+  </section>
+  <p class="nota-g">Referência do Wendel: a tela de entrada da Sentiero AI (dividida, painel escuro, saudação calorosa, botão laranja largo). A ideia foi levar essa qualidade para a marca Dom Bosco, sem copiar.</p>
+ </main>
+ <footer class="g-rod"><div class="rod-fim"><p>&copy; 2026 Colégio Dom Bosco Vila Matilde · Opções de login (prévia)</p><p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p></div></footer>
+</div>
+<div id="tela"></div>
+<script>
+var MONO_A = "<svg  viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"ob1d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0E5C78\"/><stop offset=\"1\" stop-color=\"#239394\"/></linearGradient><linearGradient id=\"ob1b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF891C\"/><stop offset=\"1\" stop-color=\"#FFB21C\"/></linearGradient></defs><path fill=\"url(#ob1b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#ob1d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#FF891C\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg>", MONO_C = "<svg  viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"oc2d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5CC9C6\"/><stop offset=\"1\" stop-color=\"#9BE6E3\"/></linearGradient><linearGradient id=\"oc2b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF891C\"/><stop offset=\"1\" stop-color=\"#FFB21C\"/></linearGradient></defs><path fill=\"url(#oc2b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#oc2d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#FF891C\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg>", MONO_W = "<svg  viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"ow3d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient><linearGradient id=\"ow3b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient></defs><path fill=\"url(#ow3b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#ow3d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg>", ESCOLA = "<svg class=\"fach\" viewBox=\"0 0 360 300\" aria-hidden=\"true\"><g stroke=\"#0B1F49\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"300\" cy=\"62\" r=\"26\" fill=\"#FFB21C\"/><path d=\"M8 268c-4-26 4-46 18-54 12 12 14 34 6 54z\" fill=\"#2FA86B\"/><rect x=\"56\" y=\"70\" width=\"248\" height=\"200\" rx=\"6\" fill=\"#2F6BD0\"/><path d=\"M48 70h264l-14-26H62z\" fill=\"#12306B\"/><rect x=\"98\" y=\"38\" width=\"164\" height=\"22\" rx=\"4\" fill=\"#fff\" stroke-width=\"2.2\"/><text x=\"180\" y=\"54.5\" text-anchor=\"middle\" font-family=\"Barlow Condensed, sans-serif\" font-weight=\"700\" font-size=\"16\" letter-spacing=\"1.5\" fill=\"#12306B\" stroke=\"none\">COL\u00c9GIO DOM BOSCO</text><rect x=\"76\" y=\"88\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#CFE7FF\"/><path d=\"M93 88v30M76 103h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"124\" y=\"88\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#FFE7B8\"/><path d=\"M141 88v30M124 103h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"202\" y=\"88\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#CFE7FF\"/><path d=\"M219 88v30M202 103h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"250\" y=\"88\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#FFE7B8\"/><path d=\"M267 88v30M250 103h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"76\" y=\"142\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#FFE7B8\"/><path d=\"M93 142v30M76 157h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"124\" y=\"142\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#CFE7FF\"/><path d=\"M141 142v30M124 157h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"202\" y=\"142\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#CFE7FF\"/><path d=\"M219 142v30M202 157h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"250\" y=\"142\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#CFE7FF\"/><path d=\"M267 142v30M250 157h34\" fill=\"none\" stroke-width=\"2\"/><rect x=\"164\" y=\"96\" width=\"32\" height=\"70\" rx=\"3\" fill=\"#12306B\"/><svg x=\"166\" y=\"112\" width=\"28\" height=\"20\" viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"oe4d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5CC9C6\"/><stop offset=\"1\" stop-color=\"#9BE6E3\"/></linearGradient><linearGradient id=\"oe4b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF891C\"/><stop offset=\"1\" stop-color=\"#FFB21C\"/></linearGradient></defs><path fill=\"url(#oe4b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#oe4d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#FF891C\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg><path d=\"M172 146h16M174 154h12\" fill=\"none\" stroke=\"#FFB21C\" stroke-width=\"2.4\"/><rect x=\"66\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#FF891C\" stroke-width=\"2\"/><rect x=\"95\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#FFB21C\" stroke-width=\"2\"/><rect x=\"124\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#239394\" stroke-width=\"2\"/><rect x=\"153\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#E2483A\" stroke-width=\"2\"/><rect x=\"182\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#2F6BD0\" stroke-width=\"2\"/><rect x=\"211\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#FFB21C\" stroke-width=\"2\"/><rect x=\"240\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#FF891C\" stroke-width=\"2\"/><rect x=\"269\" y=\"214\" width=\"25\" height=\"18\" rx=\"2\" fill=\"#239394\" stroke-width=\"2\"/><path d=\"M148 270v-28a32 20 0 0 1 64 0v28z\" fill=\"#FF891C\"/><path d=\"M180 222v48\" fill=\"none\"/><path d=\"M10 270h340\" fill=\"none\" stroke-width=\"3\"/><path d=\"M318 268c-6-24 2-44 14-50 10 10 12 30 4 50z\" fill=\"#2FA86B\"/></g></svg>";
+// Colégio Dom Bosco Vila Matilde: base de dados FICTÍCIA comum aos portais (Portal da Equipe e, depois, Portal do Aluno e da Família).
+// Semente fixa: qualquer aparelho e qualquer portal geram exatamente os mesmos alunos, turmas, responsáveis, autorizados,
+// funcionários e avisos. Nomes brasileiros comuns combinados ao acaso; telefones no formato (11) 9XXXX-0000. Nenhum dado real.
+// Uso: DADOS.gerarBase() -> { T: turmas, A: alunos, F: funcionários, SEG, SERIES, PROX, familia: [ids da família da demonstração] }
+//      DADOS.avisos(base) -> comunicados da escola; DADOS.eventos(base) -> agenda; DADOS.HOJE e as funções de data no fuso de São Paulo.
+// Não mude a ordem dos sorteios: mudar a ordem muda todos os nomes nos dois portais.
+var DADOS = (function () {
+  "use strict";
+  var SEMENTE = 2027;
+  function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var R;
+  function ri(a, b) { return a + Math.floor(R() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(R() * a.length)]; }
+  function chance(p) { return R() < p; }
+  function pad(n, k) { n = String(n); while (n.length < (k || 2)) n = "0" + n; return n; }
+
+  // ---------- datas no fuso de São Paulo ----------
+  var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  function pt(t) { return +parts.filter(function (p) { return p.type == t; })[0].value; }
+  var HOJE = pt("year") + "-" + pad(pt("month")) + "-" + pad(pt("day"));
+  function addDias(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function diaSemana(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+  function addUteis(iso, n) { var d = iso, k = 0; while (k < n) { d = addDias(d, 1); var w = diaSemana(d); if (w && w < 6) k++; } return d; }
+  function subUteis(iso, n) { var d = iso, k = 0; while (k < n) { d = addDias(d, -1); var w = diaSemana(d); if (w && w < 6) k++; } return d; }
+  function agoraHM() { var p = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); return p; }
+
+  // ---------- nomes ----------
+  var MENINAS = "Ana,Beatriz,Laura,Júlia,Mariana,Isabela,Sofia,Helena,Alice,Manuela,Valentina,Luiza,Gabriela,Larissa,Camila,Fernanda,Letícia,Yasmin,Lívia,Clara,Cecília,Lorena,Heloísa,Eduarda,Rafaela,Bianca,Vitória,Nicole,Giovanna,Isadora,Melissa,Agatha,Antonella,Maria Clara,Ana Luiza".split(",");
+  var MENINOS = "Miguel,Arthur,Gael,Heitor,Theo,Davi,Gabriel,Bernardo,Samuel,Pedro,Lucas,Matheus,Rafael,Gustavo,Felipe,Enzo,Lorenzo,Benjamin,Nicolas,Guilherme,Henrique,Murilo,Vinícius,João Pedro,Leonardo,Daniel,Bruno,Caio,Thiago,Eduardo,Otávio,Bryan,Kauã,Pietro,Joaquim".split(",");
+  var SOBRE = "Silva,Santos,Oliveira,Souza,Lima,Pereira,Ferreira,Costa,Rodrigues,Almeida,Nascimento,Carvalho,Araújo,Ribeiro,Gomes,Martins,Rocha,Barbosa,Melo,Cardoso,Teixeira,Moreira,Correia,Mendes,Freitas,Nunes,Moura,Batista,Campos,Pinto,Dias,Castro,Vieira,Andrade,Monteiro,Lopes,Machado,Ramos,Fonseca,Siqueira".split(",");
+  var MULHERES = "Adriana,Patrícia,Juliana,Fernanda,Aline,Vanessa,Renata,Priscila,Daniela,Tatiane,Simone,Cristiane,Luciana,Elaine,Kelly,Michele,Sandra,Roberta,Carla,Débora,Viviane,Jéssica,Natália,Paula,Raquel,Sabrina,Bruna,Thaís".split(",");
+  var HOMENS = "Rodrigo,Marcelo,Fábio,Anderson,Leandro,Alexandre,Ricardo,Fernando,André,Paulo,Márcio,Diego,Wagner,Rogério,Eduardo,Sérgio,Cláudio,Renato,Thiago,Luciano,Maurício,Robson,Júlio,Gilberto,Edson,Vagner".split(",");
+  var AVOS_F = "Maria,Aparecida,Antônia,Benedita,Neusa,Cleide,Terezinha,Sueli,Marlene,Vera".split(",");
+  var AVOS_M = "Sebastião,José,Francisco,Luiz,Osvaldo,Antônio,Geraldo,Valdir".split(",");
+  function tel() { return "(11) 9" + ri(1000, 9999) + "-0000"; }
+  function placa() { var L = "ABCDEFGHJKLMNPRSTUVWXYZ"; return pick(L.split("")) + pick(L.split("")) + pick(L.split("")) + ri(0, 9) + pick(L.split("")) + ri(10, 99); }
+  function veiculo() { return pick(["Onix", "HB20", "Gol", "Kwid", "Corolla", "Strada", "Sandero"]) + " " + pick(["prata", "branco", "preto", "cinza", "vermelho"]) + ", placa " + placa(); }
+  function docRG() { return pad(ri(0, 999), 3); }
+
+  // ---------- turmas ----------
+  var SEG = { infantil: "Educação Infantil", fund1: "Fundamental I", fund2: "Fundamental II", medio: "Ensino Médio", prevest: "Pré-vestibular" };
+  var SERIES = [
+    ["Turma de 2 anos", "infantil", 2, 16], ["Turma de 3 anos", "infantil", 3, 18], ["Pré I", "infantil", 4, 20], ["Pré II", "infantil", 5, 20],
+    ["1º ano", "fund1", 6, 25], ["2º ano", "fund1", 7, 25], ["3º ano", "fund1", 8, 25], ["4º ano", "fund1", 9, 25], ["5º ano", "fund1", 10, 25],
+    ["6º ano", "fund2", 11, 30], ["7º ano", "fund2", 12, 30], ["8º ano", "fund2", 13, 30], ["9º ano", "fund2", 14, 30],
+    ["1ª série", "medio", 15, 35], ["2ª série", "medio", 16, 35], ["3ª série", "medio", 17, 35], ["Pré-vestibular", "prevest", 18, 35]
+  ];
+  var PROX = {}; SERIES.forEach(function (s, i) { PROX[s[0]] = (s[0] == "3ª série" || s[0] == "Pré-vestibular") ? null : SERIES[i + 1][0]; });
+
+  function gerarBase() {
+    R = rng(SEMENTE);
+    var T = [], A = [], F = [], i;
+    SERIES.forEach(function (s) {
+      var pers = s[1] == "medio" ? ["Manhã"] : s[1] == "prevest" ? ["Tarde"] : ["Manhã", "Tarde"];
+      pers.forEach(function (p) {
+        var id = "t" + pad(T.length + 1);
+        T.push({ id: id, serie: s[0], seg: s[1], per: p, nome: s[0] + " · " + p, cap: s[3], idade: s[2], sala: (s[1] == "infantil" ? "Sala " : "Sala ") + (T.length + 1), prof: null });
+      });
+    });
+
+    // ----- funcionários (60) -----
+    var nf = 0;
+    // cargo no feminino ou no masculino conforme o nome sorteado
+    var PARES = [["Diretor", "Diretora"], ["Coordenador", "Coordenadora"], ["Professor", "Professora"], ["Porteiro", "Porteira"], ["Inspetor", "Inspetora"], ["Secretário", "Secretária"], ["Cozinheiro", "Cozinheira"], ["Bibliotecário", "Bibliotecária"], ["Orientador", "Orientadora"], ["administrativo", "administrativa"]];
+    function generoCargo(c, fem) { PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[1] + "\\b"), p[0]); }); if (fem) PARES.forEach(function (p) { c = c.replace(new RegExp("\\b" + p[0] + "\\b"), p[1]); }); return c; }
+    function func(cargo, setor, turno, extra) {
+      var fem = chance(.7), nome = (fem ? pick(MULHERES) : pick(HOMENS)) + " " + pick(SOBRE);
+      cargo = generoCargo(cargo, fem);  // só texto: não muda nenhum sorteio
+      var f = { id: "f" + pad(++nf), nome: nome, cargo: cargo, setor: setor, turno: turno, tel: tel(), desde: ri(2006, 2025), vinculo: "CLT", carga: /Professor/.test(cargo) && !/Educação Infantil|Fundamental I$/.test(cargo) ? ri(12, 32) + " aulas por semana" : turno == "Integral" ? "44 horas por semana" : ri(20, 30) + " horas por semana" };
+      for (var k in extra) f[k] = extra[k];
+      F.push(f); return f;
+    }
+    func("Diretora geral", "Direção", "Integral"); func("Diretor administrativo", "Direção", "Integral");
+    func("Coordenadora da Educação Infantil", "Coordenação", "Integral", { seg: "infantil" });
+    func("Coordenadora do Fundamental I", "Coordenação", "Integral", { seg: "fund1" });
+    func("Coordenador do Fundamental II e Médio", "Coordenação", "Integral", { seg: "fund2" });
+    func("Orientadora educacional", "Coordenação", "Integral");
+    func("Secretária escolar", "Secretaria", "Integral"); func("Auxiliar de secretaria", "Secretaria", "Manhã"); func("Auxiliar de secretaria", "Secretaria", "Tarde");
+    var profInf = [], profF1 = [], auxInf = [];
+    for (i = 0; i < 6; i++) profInf.push(func("Professora da Educação Infantil", "Pedagógico", i < 3 ? "Manhã" : "Tarde", { disc: "Polivalente", seg: "infantil" }));
+    for (i = 0; i < 6; i++) auxInf.push(func("Auxiliar de classe", "Pedagógico", i < 3 ? "Manhã" : "Tarde", { seg: "infantil" }));
+    for (i = 0; i < 7; i++) profF1.push(func("Professora do Fundamental I", "Pedagógico", i < 4 ? "Manhã" : "Tarde", { disc: "Polivalente", seg: "fund1" }));
+    ["Inglês", "Educação Física", "Arte"].forEach(function (d) { func("Professor de " + d, "Pedagógico", "Manhã e tarde", { disc: d, seg: "fund1" }); });
+    var DISC = ["Língua Portuguesa", "Língua Portuguesa", "Matemática", "Matemática", "Ciências e Biologia", "Física", "Química", "História", "Geografia", "Inglês", "Educação Física", "Arte", "Filosofia e Sociologia", "Redação"];
+    var profF2 = DISC.map(function (d) { return func("Professor de " + d, "Pedagógico", "Manhã e tarde", { disc: d, seg: "fund2" }); });
+    for (i = 0; i < 3; i++) func("Inspetor de alunos", "Apoio", i < 2 ? "Manhã" : "Tarde");
+    func("Porteiro", "Portaria", "Manhã"); func("Porteiro", "Portaria", "Tarde");
+    for (i = 0; i < 4; i++) func("Auxiliar de limpeza", "Apoio", i < 2 ? "Manhã" : "Tarde");
+    func("Cozinheira", "Cozinha", "Integral"); func("Auxiliar de cozinha", "Cozinha", "Integral"); func("Nutricionista", "Cozinha", "Manhã");
+    func("Auxiliar de manutenção", "Apoio", "Integral"); func("Apoio de tecnologia", "Apoio", "Tarde"); func("Bibliotecária", "Apoio", "Manhã e tarde");
+
+    // professor responsável por turma
+    T.forEach(function (t) {
+      if (t.seg == "infantil") { var L = profInf.filter(function (f) { return f.turno == t.per; }); t.prof = L[(t.idade - 2) % L.length].id; }
+      else if (t.seg == "fund1") { var M = profF1.filter(function (f) { return f.turno == t.per; }); t.prof = M[(t.idade - 6) % M.length].id; }
+      else t.prof = profF2[(t.idade * 3 + (t.per == "Tarde" ? 1 : 0)) % profF2.length].id;
+    });
+
+    // documentos com validade: ASO, antecedentes criminais (ECA, art. 59-A) e primeiros socorros (Lei Lucas)
+    F.forEach(function (f, k) {
+      f.docs = [];
+      f.docs.push({ nome: "ASO periódico", val: addDias(HOJE, ri(-40, 330)) });
+      f.docs.push({ nome: "Certidão de antecedentes criminais", val: addDias(HOJE, ri(-20, 340)) });
+      var lida = /Professor|Auxiliar de classe|Inspetor|Porteir|Coordena|Orientador|Diretor|Secretári/.test(f.cargo);
+      if (lida ? chance(.58) : chance(.3)) f.docs.push({ nome: "Primeiros socorros (Lei Lucas)", val: addDias(HOJE, ri(-25, 320)) });
+    });
+
+    // ----- alunos -----
+    var na = 0;
+    T.forEach(function (t) {
+      var n = Math.round(t.cap * (.46 + R() * .3));
+      if (t.seg == "infantil") n = Math.round(t.cap * (.55 + R() * .3));
+      for (var k = 0; k < n; k++) A.push(novoAluno(t, ++na));
+    });
+
+    function novoAluno(t, n) {
+      var fem = chance(.5), primeiro = fem ? pick(MENINAS) : pick(MENINOS), s1 = pick(SOBRE), s2 = pick(SOBRE);
+      if (s2 == s1) s2 = pick(SOBRE);
+      var ano = 2026 - t.idade - 1, mes = ri(4, 15), y = mes > 12 ? ano + 1 : ano, m = mes > 12 ? mes - 12 : mes;
+      var nasc = y + "-" + pad(m) + "-" + pad(ri(1, 28));
+      var mae = pick(MULHERES) + " " + s1 + " " + s2, pai = pick(HOMENS) + " " + s2;
+      var resp = [{ nome: mae, par: "Mãe", tel: tel(), fin: true, ped: true }];
+      if (chance(.8)) resp.push({ nome: pai, par: "Pai", tel: tel(), fin: false, ped: true });
+      if (chance(.3)) { resp[0].fin = false; if (resp[1]) resp[1].fin = true; else resp[0].fin = true; }
+      var aut = resp.map(function (r) { var c = chance(.55); return { id: "u" + n + r.par[0], nome: r.nome, par: r.par, doc: docRG(), val: "", ret: c ? "Carro" : "A pé", veic: c ? veiculo() : "" }; });
+      if (chance(.55)) { var avf = chance(.6); aut.push({ id: "u" + n + "v", nome: (avf ? pick(AVOS_F) : pick(AVOS_M)) + " " + s1, par: avf ? "Avó" : "Avô", doc: docRG(), val: pick(["2026-12-31", "2027-06-30", "2027-12-31", "2026-11-20"]) }); }
+      if (chance(.25)) { var tf = chance(.6); aut.push({ id: "u" + n + "t", nome: (tf ? pick(MULHERES) : pick(HOMENS)) + " " + pick([s1, s2]), par: tf ? "Tia" : "Tio", doc: docRG(), val: pick(["2027-06-30", "2026-12-31"]) }); }
+      if (chance(.12) && t.seg != "medio" && t.seg != "prevest") aut.push({ id: "u" + n + "e", nome: pick(HOMENS) + " " + pick(SOBRE), par: "Transporte escolar", doc: docRG(), val: "2026-12-31", ret: "Van escolar", veic: "Van branca, placa " + placa(), obs: "Busca na saída do turno, com a lista da van" });
+      var al = [];
+      if (chance(.11)) al.push(pick(["Amendoim", "Lactose", "Dipirona", "Camarão", "Picada de inseto", "Glúten (doença celíaca)", "Corante amarelo"]));
+      var docsOk = { "Certidão de nascimento": true, "CPF do aluno": true, "RG e CPF dos responsáveis": true, "Comprovante de residência": true, "Carteira de vacinação": t.seg == "infantil" || t.seg == "fund1", "Histórico ou declaração de transferência": t.idade >= 7, "Contrato 2026 assinado": true };
+      for (var d in docsOk) if (docsOk[d] && chance(.035)) docsOk[d] = false;
+      return {
+        id: "a" + pad(n, 3), nome: primeiro + " " + s1 + " " + s2, fem: fem, turma: t.id, nasc: nasc, mat: "24" + pad(n, 4),
+        resp: resp, aut: aut,
+        saude: { alergias: al, med: chance(.05) ? "Antialérgico em caso de crise, com receita arquivada na secretaria" : "", obs: chance(.04) ? "Usa óculos" : "", emerg: resp[0].nome.split(" ")[0] + " (" + resp[0].par.toLowerCase() + ") " + resp[0].tel },
+        img: chance(.86), sozinho: t.idade >= 12 && chance(.45), desde: Math.max(2014, 2026 - ri(0, Math.min(10, t.idade - 2))),
+        docs: docsOk, faltasSeg: chance(.018) ? ri(3, 7) : 0, faltas: chance(.04) ? +(8 + R() * 5).toFixed(1) : +(R() * 5.5).toFixed(1)
+      };
+    }
+
+    // família da demonstração: Laura (3º ano manhã) e Pedro (7º ano manhã)
+    function trocar(serie, per, nome, fem, nasc) {
+      var t = T.filter(function (x) { return x.serie == serie && x.per == per; })[0];
+      var a = A.filter(function (x) { return x.turma == t.id; })[0];
+      a.nome = nome; a.fem = fem; a.nasc = nasc; a.familia = true; a.img = true; a.sozinho = false; a.desde = 2021;
+      a.resp = [{ nome: "Camila Ribeiro Santos", par: "Mãe", tel: "(11) 94812-0000", fin: true, ped: true }, { nome: "Marcos Santos", par: "Pai", tel: "(11) 95530-0000", fin: false, ped: true }];
+      a.aut = [{ id: a.id + "m", nome: "Camila Ribeiro Santos", par: "Mãe", doc: "418", val: "", ret: "Carro", veic: "HB20 prata, placa FRT4C21" }, { id: a.id + "p", nome: "Marcos Santos", par: "Pai", doc: "207", val: "", ret: "A pé", veic: "" }, { id: a.id + "v", nome: "Neusa Ribeiro", par: "Avó", doc: "331", val: "2027-06-30", ret: "A pé", veic: "", obs: "Busca às terças e quintas" }];
+      a.faltasSeg = 0;
+      a.saude = { alergias: fem ? [] : ["Amendoim"], med: "", obs: "", emerg: "Camila (mãe) (11) 94812-0000" };
+      for (var d in a.docs) if (a.docs[d] === false) a.docs[d] = true;
+      a.faltas = fem ? 2.1 : 3.4;
+      return a;
+    }
+    var laura = trocar("3º ano", "Manhã", "Laura Ribeiro Santos", true, "2017-08-14");
+    var pedro = trocar("7º ano", "Manhã", "Pedro Ribeiro Santos", false, "2013-05-02");
+
+    return { T: T, A: A, F: F, SEG: SEG, SERIES: SERIES, PROX: PROX, familia: [laura.id, pedro.id] };
+  }
+
+  // ---------- avisos (comunicados) da escola: os mesmos no Portal da Equipe e no Portal do Aluno e da Família ----------
+  function avisos(B) {
+    var A = B.A, T = B.T, L = [];
+    function turma(a) { return T.filter(function (t) { return t.id == a.turma; })[0]; }
+    var total = A.length;
+    function nT(f) { return A.filter(function (a) { return f(turma(a)); }).length; }
+    [["Reunião de pais do 4º bimestre", "As reuniões com as famílias acontecem no próximo sábado, das 8h às 12h, por turma. Confira o horário da sua turma no portal.", { tipo: "escola" }, 3, total, .78],
+     ["Rematrícula 2027: prazo final", "A rematrícula de 2027 segue até o dia 15. Quem ainda não confirmou pode falar com a secretaria pelo WhatsApp ou pelo portal.", { tipo: "escola" }, 6, total, .83],
+     ["Feira de Ciências do 6º ao 9º ano", "A Feira de Ciências abre para as famílias na sexta-feira, a partir das 14h, no pátio coberto.", { tipo: "segmento", valor: "fund2" }, 8, nT(function (t) { return t.seg == "fund2"; }), .71],
+     ["Passeio do Pré II", "O passeio do Pré II precisa da autorização assinada até quarta-feira. O modelo está no portal.", { tipo: "turma", valor: T.filter(function (t) { return t.serie == "Pré II"; })[0].id }, 10, nT(function (t) { return t.serie == "Pré II" && t.per == "Manhã"; }), .92],
+     ["Simulado do 3º ano do médio", "O simulado acontece no sábado, das 8h às 13h. Trazer documento com foto e caneta preta.", { tipo: "segmento", valor: "medio" }, 12, nT(function (t) { return t.seg == "medio"; }), .66],
+     ["Horário especial na semana de provas", "Na semana de provas, a saída do Fundamental II e do Médio será às 11h20.", { tipo: "segmento", valor: "fund2" }, 18, nT(function (t) { return t.seg == "fund2"; }), .88]
+    ].forEach(function (c, k) { L.push({ id: "c" + k, titulo: c[0], texto: c[1], pub: c[2], em: subUteis(HOJE, c[3]), por: k % 2 ? "Secretaria" : "Direção", total: c[4], lidos: Math.round(c[4] * c[5]) }); });
+
+    return L;
+  }
+
+  // ---------- agenda da escola (eventos): a mesma nos dois portais ----------
+  function eventos(B) {
+    var A = B.A, T = B.T, w = diaSemana(HOJE);
+    function nT(f) { return A.filter(function (a) { return f(T.filter(function (t) { return t.id == a.turma; })[0]); }).length; }
+    var sab = addDias(HOJE, ((6 - w + 7) % 7) || 7), sex = addDias(HOJE, ((5 - w + 7) % 7) || 7);
+    var t3 = T.filter(function (t) { return t.serie == "3ª série"; })[0];
+    return [
+      { id: "ev1", titulo: "Reunião de pais do 4º bimestre", data: sab, hora: "08:00", local: "Salas de aula, por turma", pub: { tipo: "escola" }, confirma: true, total: A.length, f: .58 },
+      { id: "ev2", titulo: "Feira de Ciências do 6º ao 9º ano", data: sex, hora: "14:00", local: "Pátio coberto", pub: { tipo: "segmento", valor: "fund2" }, confirma: true, total: nT(function (t) { return t.seg == "fund2"; }), f: .41 },
+      { id: "ev3", titulo: "Conselho de classe: sem aula à tarde", data: addUteis(HOJE, 6), hora: "13:00", local: "Escola", pub: { tipo: "escola" }, confirma: false, total: A.length, f: 0 },
+      { id: "ev4", titulo: "Festa de encerramento da Educação Infantil", data: addDias(sab, 7), hora: "09:00", local: "Quadra coberta", pub: { tipo: "segmento", valor: "infantil" }, confirma: true, total: nT(function (t) { return t.seg == "infantil"; }), f: .33 },
+      { id: "ev5", titulo: "Formatura do 3º ano do médio", data: addDias(sab, 13), hora: "19:30", local: "Quadra coberta", pub: { tipo: "turma", valor: t3.id }, confirma: true, total: nT(function (t) { return t.id == t3.id; }), f: .27 }
+    ].map(function (e) { e.sim = Math.round(e.total * e.f); e.nao = e.confirma ? Math.round(e.total * e.f * .08) : 0; delete e.f; return e; });
+  }
+
+  // gerador de sorteio para quem usa esta base (o Portal da Equipe cria o estado da demonstração com outra semente)
+  function sorteio(s) { R = rng(s); return { R: function () { return R(); }, ri: ri, pick: pick, chance: chance, tel: tel, docRG: docRG, placa: placa, veiculo: veiculo }; }
+
+  return { SEMENTE: SEMENTE, gerarBase: gerarBase, avisos: avisos, eventos: eventos, sorteio: sorteio, rng: rng, NOMES: { MENINAS: MENINAS, MENINOS: MENINOS, SOBRE: SOBRE, MULHERES: MULHERES, HOMENS: HOMENS, AVOS_F: AVOS_F, AVOS_M: AVOS_M }, HOJE: HOJE, addDias: addDias, addUteis: addUteis, subUteis: subUteis, diaSemana: diaSemana, agoraHM: agoraHM, pad: pad, ETAPAS: ["Interessado", "Visita agendada", "Visitou", "Pré-matrícula", "Documentos", "Contrato assinado", "Matriculado"] };
+})();
+if (typeof module !== "undefined") module.exports = DADOS;
+
+// Página de opções de login (só para o Wendel escolher). Dois modos no mesmo arquivo:
+// galeria (padrão) e "tela" (?tela=1&c=1..4&p=equipe|familia&m=claro|escuro&h=manha|tarde|noite), que é a maquete viva
+// carregada nos iframes e no "Ver em tela cheia".
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  var IC = {
+    olho: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    olhoX: '<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1" fill="currentColor"/>',
+    agenda: '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h8M9 17h6"/>',
+    externo: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+  };
+  function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + "</svg>"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // ---------- hora e data em São Paulo ----------
+  function agoraSP() { return new Intl.DateTimeFormat("en-GB", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()); }
+  function periodo() { var h = q.get("h"); if (h == "manha" || h == "tarde" || h == "noite") return h; var x = +agoraSP().slice(0, 2); return x < 5 || x >= 18 ? "noite" : x < 12 ? "manha" : "tarde"; }
+  var SAUD = { manha: "Bom dia", tarde: "Boa tarde", noite: "Boa noite" }, NOMEP = { manha: "Manhã", tarde: "Tarde", noite: "Noite" };
+  var DS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function fext(iso) { var p = iso.split("-"); return DS[DADOS.diaSemana(iso)] + ", " + (+p[2]) + " de " + MES[+p[1] - 1]; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // ---------- formulário (os dois portais) ----------
+  var SUB = { equipe: "Equipe", familia: "Aluno e Família" };
+  function campoSenha(id) {
+    return '<div class="cp"><div class="rt"><label for="' + id + '">Senha</label><a class="esq" href="#" data-acao="esqueci">Esqueceu a senha?</a></div><div class="in-w"><input type="password" id="' + id + '" name="senha" autocomplete="current-password" required><button class="olho" type="button" data-acao="olho" aria-label="Mostrar senha" aria-pressed="false">' + ic("olho") + "</button></div></div>";
+  }
+  function passo(p, n, ola) {
+    var h = '<div class="ola"><h2>' + esc(ola) + "</h2><p>" + (p == "equipe" ? "Entre com o seu e-mail da escola." : "Responsável ou aluno, comece por aqui.") + "</p></div>";
+    if (n == 1 && p == "equipe") return h + '<div class="cp"><label for="f-mail">E-mail</label><input type="email" id="f-mail" name="mail" autocomplete="username" inputmode="email" required></div>' + campoSenha("f-senha") + '<p class="erro" role="alert"></p><button class="bt" type="submit">Entrar</button><p class="sec">Ainda não tem acesso? <a href="#" data-acao="ajuda">Fale com a direção</a></p><p class="termos">Acesso só para a equipe do colégio. A conta é pessoal e cada entrada fica registrada.</p>';
+    if (n == 1) return h + '<div class="cp"><label for="f-id">CPF do responsável ou RA do aluno</label><input type="text" id="f-id" name="id" inputmode="numeric" autocomplete="username" maxlength="14" required><span class="aj">Responsável: o CPF, com 11 números. Aluno: o RA da carteirinha.</span></div><p class="erro" role="alert"></p><button class="bt" type="submit">Continuar</button><p class="sec"><a href="#" data-acao="primeiro">Primeiro acesso</a> · <a href="#" data-acao="ajuda">Preciso de ajuda</a></p><p class="termos">Ao continuar, você concorda com os <a href="#" data-acao="termos">Termos de uso</a> e a <a href="#" data-acao="termos">Política de privacidade</a> do colégio.</p>';
+    if (n == "cod") return '<div class="ola"><h2>Confirme que é você</h2><p>' + (p == "equipe" ? "Digite o código de 6 números do aplicativo autenticador ou do WhatsApp." : "Enviamos um código de 6 números para o seu WhatsApp (11) 9••••-0000.") + '</p></div><div class="cp"><label for="f-cod">Código</label><input class="cod" type="text" id="f-cod" name="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></div><p class="erro" role="alert"></p><button class="bt" type="submit">' + (p == "equipe" ? "Confirmar" : "Entrar") + '</button><p class="sim">' + ic("info") + '<span>Prévia: qualquer código de 6 números entra.</span></p><p class="sec"><a href="#" data-acao="voltar">Voltar</a></p>';
+    if (n == "senha") return '<div class="ola"><h2>Olá! Agora, a senha</h2><p>RA reconhecido. Digite a sua senha.</p></div>' + campoSenha("f-senha2") + '<p class="erro" role="alert"></p><button class="bt" type="submit">Entrar</button><p class="sec"><a href="#" data-acao="voltar">Usar outro CPF ou RA</a></p>';
+    return '<div class="ok-box"><b>Pronto.</b><p>Prévia: aqui o ' + (p == "equipe" ? "Portal da Equipe" : "Portal do Aluno e da Família") + ' abriria.</p><a class="esq" href="#" data-acao="voltar">Voltar ao começo</a></div>';
+  }
+  function formulario(p, ola) { return '<form class="fm" data-p="' + p + '" data-ola="' + esc(ola) + '" data-n="1" novalidate>' + passo(p, 1, ola) + "</form>"; }
+  function ir(f, n) { f.dataset.n = n; f.innerHTML = passo(f.dataset.p, n, f.dataset.ola); var i = f.querySelector("input"); if (i) i.focus({ preventScroll: true }); }
+  function enviar(f) {
+    var e = f.querySelector(".erro"), n = f.dataset.n, p = f.dataset.p, v;
+    if (n == "1" && p == "equipe") {
+      if (!/@/.test(f.mail.value)) { e.textContent = "Digite o seu e-mail."; return; }
+      if (!f.senha.value) { e.textContent = "Digite a senha."; return; }
+      return ir(f, "cod");
+    }
+    if (n == "1") {
+      v = f.id.value.replace(/\D/g, "");
+      if (!v) { e.textContent = "Digite o CPF ou o RA."; return; }
+      return ir(f, v.length == 11 ? "cod" : "senha");
+    }
+    if (n == "cod") { if (!/^\d{6}$/.test(f.cod.value.trim())) { e.textContent = "O código tem 6 números."; return; } return ir(f, "fim"); }
+    if (n == "senha") { if (!f.senha.value) { e.textContent = "Digite a senha."; return; } return ir(f, "fim"); }
+  }
+  var AVISOS = { esqueci: "Prévia: aqui abriria a troca de senha.", ajuda: "Prévia: no portal real, abre o WhatsApp da secretaria.", primeiro: "Prévia: aqui abriria a explicação do primeiro acesso.", termos: "Prévia: aqui abriria o texto." };
+  function eventosForm() {
+    document.addEventListener("submit", function (ev) { var f = ev.target.closest("form.fm"); if (!f) return; ev.preventDefault(); enviar(f); });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest("[data-acao]"); if (!a) return;
+      var k = a.dataset.acao; ev.preventDefault();
+      if (k == "olho") {
+        var i = a.parentNode.querySelector("input"), mostra = i.type == "password";
+        i.type = mostra ? "text" : "password"; i.classList.toggle("com-olho", mostra);
+        a.setAttribute("aria-pressed", mostra); a.setAttribute("aria-label", mostra ? "Ocultar senha" : "Mostrar senha"); a.innerHTML = ic(mostra ? "olhoX" : "olho"); return;
+      }
+      if (k == "voltar") { return ir(a.closest("form.fm"), 1); }
+      var f = a.closest("form.fm"), e = f && f.querySelector(".erro");
+      if (AVISOS[k]) { if (e) { e.style.color = "var(--muted)"; e.textContent = AVISOS[k]; } }
+    });
+    document.addEventListener("input", function (ev) { var e = ev.target.form && ev.target.form.querySelector(".erro"); if (e) { e.textContent = ""; e.style.color = ""; } });
+  }
+
+  // ---------- os quatro conceitos ----------
+  var TIT = {
+    equipe: ["A rotina da escola", "num lugar ", "só", "."],
+    familia: ["A escola de cada um,", "no ", "celular", "."]
+  };
+  var FRASE = { equipe: "Portaria, matrículas, ocorrências e pedidos das famílias, cada pessoa da equipe com o seu acesso.", familia: "Notas, frequência, avisos e o que precisa de você. Cada pessoa vê só o que é seu." };
+  function marca(p, mono) { return '<a class="marca" href="#" aria-label="Portal Dom Bosco, ' + SUB[p] + '">' + mono + "<span><b>Portal Dom Bosco</b><small>" + SUB[p] + "</small></span></a>"; }
+  function titulo(p) { var t = TIT[p]; return "<h1>" + t[0] + "<br>" + t[1] + "<em>" + t[2] + "</em>" + t[3] + "</h1>"; }
+  var escuro = document.documentElement.getAttribute("data-tema") == "escuro";
+  function c1(p) {
+    var ola = p == "equipe" ? "Que bom ver você de novo" : "Que bom ver você por aqui";
+    return '<div class="c1"><aside class="pn">' + marca(p, MONO_C) + MONO_W.replace("<svg ", '<svg class="agua" ') +
+      '<svg class="visto" viewBox="0 0 560 360" aria-hidden="true"><defs><radialGradient id="gl"><stop offset="0" stop-color="#FFB21C"/><stop offset=".35" stop-color="#FF891C" stop-opacity=".9"/><stop offset="1" stop-color="#FF891C" stop-opacity="0"/></radialGradient></defs><path class="tr" d="M40 200l110 112L516 44"/><path class="tr2" d="M40 200l110 112L516 44"/><circle class="brilho" cx="516" cy="44" r="40" fill="url(#gl)"/><circle class="brilho" cx="516" cy="44" r="9" fill="#FFF3D1"/></svg>' +
+      '<div style="flex:1;min-height:120px"></div><div class="tt">' + titulo(p) + "<p>" + FRASE[p] + '</p></div><p class="cr">&copy; 2026 Colégio Dom Bosco Vila Matilde</p></aside><main class="dir">' + formulario(p, ola) + "</main></div>";
+  }
+  function c2(p) {
+    var h = periodo(), est = "";
+    for (var i = 0; i < 26; i++) est += '<i style="left:' + ((i * 37) % 100) + "%;top:" + ((i * 53) % 90) + "%;opacity:" + (.4 + (i % 3) * .25) + '"></i>';
+    var ola = SAUD[h] + ", que bom ver você de novo";
+    var noiteOuEscuro = h == "noite" || escuro;
+    return '<div class="c2 h-' + h + '"><div class="ceu" aria-hidden="true"><div class="estrelas">' + est + '</div></div><div class="topo2">' + marca(p, noiteOuEscuro ? MONO_C : MONO_A) + '</div><div class="cena2">' + ESCOLA + '</div><p class="cap">Colégio Dom Bosco · Vila Matilde</p><div class="cartao"><div class="fm" style="gap:6px;margin-bottom:12px"><span class="hora">' + ic(h == "noite" ? "lua" : "sol") + NOMEP[h] + " em São Paulo" + (q.get("h") ? "" : ", " + agoraSP()) + "</span></div>" + formulario(p, ola) + "</div></div>";
+  }
+  function c3(p) {
+    var ola = p == "equipe" ? "Que bom ver você de novo" : "Que bom ver você por aqui";
+    return '<div class="c3"><div class="col"><div class="mono-g">' + (escuro ? MONO_C : MONO_A) + '</div><div class="nome"><b>Portal Dom Bosco</b><small>' + SUB[p] + '</small></div><div class="cartao">' + formulario(p, ola) + '</div><p class="cr">&copy; 2026 Colégio Dom Bosco Vila Matilde</p></div></div>';
+  }
+  function c4(p) {
+    var B = DADOS.gerarBase(), E = DADOS.eventos(B), hoje = DADOS.HOJE, h = periodo();
+    var reu = E.filter(function (e) { return e.id == "ev1"; })[0], con = E.filter(function (e) { return e.id == "ev3"; })[0];
+    function hr(x) { return x.replace(/^0/, "").replace(":00", "h").replace(":", "h"); }
+    var L = p == "equipe"
+      ? [["agenda", reu.titulo, cap(fext(reu.data)) + ", às " + hr(reu.hora) + ". Salas de aula, por turma."], ["doc", con.titulo, cap(fext(con.data)) + ", às " + hr(con.hora) + "."], ["relogio", "Secretaria aberta hoje até as 18h", "Atendimento no balcão e pelo WhatsApp."]]
+      : [["agenda", reu.titulo, cap(fext(reu.data)) + ", às " + hr(reu.hora) + ". Confirme a presença depois de entrar."], ["relogio", "Secretaria aberta hoje até as 18h", "Atendimento no balcão e pelo WhatsApp."], ["doc", "Rematrícula 2027 até o dia 15", "Feita on-line, sem fila, pelo responsável financeiro."]];
+    var ola = p == "equipe" ? "Que bom ver você de novo" : "Que bom ver você por aqui";
+    return '<div class="c4"><aside class="pn">' + marca(p, MONO_C) + '<div class="dia"><span class="eb">Hoje em São Paulo</span><h1>' + cap(fext(hoje)) + "</h1><p>" + SAUD[h] + ". Antes de entrar, o que acontece na escola:</p></div>" +
+      '<div class="agenda">' + L.map(function (x) { return '<div class="it"><span class="ic">' + ic(x[0]) + "</span><b>" + esc(x[1]) + ' <span class="ex">Exemplo</span></b><span class="ds">' + esc(x[2]) + "</span></div>"; }).join("") + '</div><p class="cr">&copy; 2026 Colégio Dom Bosco Vila Matilde · Dados de exemplo</p></aside><main class="dir">' + formulario(p, ola) + "</main></div>";
+  }
+  var C = { 1: c1, 2: c2, 3: c3, 4: c4 };
+
+  // ---------- modo tela (maquete viva) ----------
+  if (q.get("tela")) {
+    var c = C[q.get("c")] ? q.get("c") : "1", p = q.get("p") == "familia" ? "familia" : "equipe";
+    document.title = ["", "Dividida com a marca", "Fachada da escola", "Cartão central", "Útil antes de entrar"][c] + " | " + (p == "equipe" ? "Equipe" : "Aluno e Família");
+    document.getElementById("galeria").remove();
+    document.getElementById("tela").innerHTML = C[c](p);
+    eventosForm();
+    return;
+  }
+
+  // ---------- galeria ----------
+  document.getElementById("tela").remove();
+  var modo = "claro", EST = { 1: { p: "equipe", h: "" }, 2: { p: "equipe", h: "" }, 3: { p: "equipe", h: "" }, 4: { p: "equipe", h: "" } };
+  function src(c, w) { var s = EST[c]; return "./?tela=1&c=" + c + "&p=" + s.p + "&m=" + modo + (s.h ? "&h=" + s.h : "") + "&w=" + w; }
+  function escala(vp) {
+    var fr = vp.querySelector("iframe"); if (!fr) return;
+    var W = vp.clientWidth, base = vp.dataset.vp == "d" ? 1280 : 390, k = W / base;
+    fr.style.transform = "scale(" + k + ")";
+    if (vp.dataset.vp == "m") vp.style.height = Math.round(844 * k) + "px";
+  }
+  function carregar(c) {
+    document.querySelectorAll('.vp[data-c="' + c + '"]').forEach(function (vp) {
+      var d = vp.dataset.vp == "d", fr = vp.querySelector("iframe");
+      if (!fr) { fr = document.createElement("iframe"); fr.setAttribute("loading", "lazy"); fr.setAttribute("tabindex", "-1"); fr.width = d ? 1280 : 390; fr.height = d ? 800 : 844; vp.appendChild(fr); }
+      fr.title = "Maquete do conceito " + c + (d ? " no computador" : " no celular");
+      fr.src = src(c, d ? "d" : "m"); escala(vp);
+    });
+    var s = EST[c], a = document.querySelector('[data-cheia="' + c + '"]'); if (a) a.href = src(c, "cheia");
+    var u = document.querySelector('[data-url="' + c + '"]'); if (u) u.textContent = s.p == "equipe" ? "portaldombosco.vercel.app" : "alunodombosco.vercel.app";
+  }
+  [1, 2, 3, 4].forEach(carregar);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { escala(e.target); }); }); document.querySelectorAll(".vp").forEach(function (v) { ro.observe(v); }); }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-modo]");
+    if (b) { modo = b.dataset.modo; document.querySelectorAll("[data-modo]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.modo == modo); }); [1, 2, 3, 4].forEach(carregar); return; }
+    var pt = ev.target.closest("[data-portal]");
+    if (pt) { var c = pt.closest("[data-seg-c]").dataset.segC; EST[c].p = pt.dataset.portal; pt.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === pt); }); carregar(c); return; }
+    var hb = ev.target.closest("[data-hora]");
+    if (hb) { EST[2].h = hb.dataset.hora; hb.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === hb); }); carregar(2); }
+  });
+  // menu do celular (modelo menu-celular.html)
+  (function () {
+    var bt = document.querySelector(".menu-bt"), m = document.getElementById("menu"), topo = document.querySelector(".g-topo"), H = document.documentElement;
+    function alt() { H.style.setProperty("--hh", topo.getBoundingClientRect().height + "px"); }
+    var Y = 0, trav = false;
+    function trava(on) { var st = document.body.style; if (on && !trav) { trav = true; Y = scrollY; H.classList.add("menu-on"); st.position = "fixed"; st.top = (-Y) + "px"; st.left = "0"; st.right = "0"; st.width = "100%"; } else if (!on && trav) { trav = false; H.classList.remove("menu-on"); st.position = st.top = st.left = st.right = st.width = ""; scrollTo({ top: Y, left: 0, behavior: "instant" }); } }
+    function set(on) { if (on) { alt(); trava(true); } m.classList.toggle("on", on); document.body.classList.toggle("menu-on", on); if (!on) trava(false); bt.setAttribute("aria-expanded", on); bt.setAttribute("aria-label", on ? "Fechar menu" : "Abrir menu"); }
+    bt.addEventListener("click", function () { set(!m.classList.contains("on")); });
+    m.addEventListener("click", function (e) { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    window.addEventListener("resize", function () { if (innerWidth > 980) set(false); alt(); });
+    alt();
+  })();
+})();
+
+</script>
+</body>
+</html>

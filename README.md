@@ -65,3 +65,7 @@ Educação Infantil e Fundamental I não têm login de aluno (explicado na entra
 
 - **Recebe** em `#/chegou?d=<base64url(JSON)>`: `ocorrencia` (vai para Hoje, "Precisa de você", com "Estou ciente"), `evento` (Agenda, com Vou / Não vou), `comunicado` (Avisos, com Li) e `atraso` (Registros do dia). Mostra "Chegou agora do Portal da Equipe" e destaca o item; o mesmo link aberto de novo não duplica (pelo `id`). Campos: os de "Campos exatos usados pelo Portal da Equipe" no PONTE.md (`categoria`, `publico: {tipo, valor}` etc.).
 - **Envia** para `https://portaldombosco.vercel.app/#/chegou?d=`: `autorizado` (depois de propor um autorizado) e `pedido` (depois de abrir um protocolo com prazo), pelo link discreto "Prévia: ver como isso chega no Portal da Equipe".
+
+## Opções de login (página interna, só para escolher)
+
+`opcoes-login/index.html`, gerada por `python3 assets-src/build_opcoes.py` (fonte: `assets-src/opcoes-login.src.html` e `assets-src/opcoes.js`). Endereço: https://alunodombosco.vercel.app/opcoes-login/ (noindex, sem link a partir do portal). Mostra 4 conceitos de tela de login (Dividida com a marca, Fachada da escola, Cartão central com o monograma, Útil antes de entrar) nos dois portais, no computador e no celular, com seletor de claro e escuro. Cada maquete é a mesma página em `?tela=1&c=1..4&p=equipe|familia&m=claro|escuro&h=manha|tarde|noite`. Nenhum conceito foi aplicado nos portais.
