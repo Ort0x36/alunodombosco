@@ -566,3 +566,54 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .acoes-lista a:hover{transform:translateY(-2px);border-color:var(--brand)}
 .acoes-lista .t{flex:1;min-width:0}
 .acoes-lista .vai-s{width:20px;height:20px;color:var(--teal-txt);flex:none}
+
+/* ---------- entrada = tela de login ---------- */
+.faixa{flex-wrap:wrap;gap:6px 14px;padding:4px 16px}
+.faixa>span{display:inline-flex;align-items:center;gap:8px}
+.fx-c{display:none}
+@media (max-width:400px){.fx-l{display:none}.fx-c{display:inline}}
+@media (max-width:359px){.faixa{padding:4px 8px;gap:6px}.faixa:before{display:none}.demo-bt{padding:4px 8px}}
+.demo-bt{min-height:40px;padding:4px 12px;border:1px solid var(--deep-line);border-radius:10px;background:transparent;color:var(--on-deep);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.demo-bt:hover{background:var(--deep-line)}
+.login-tela{display:grid;gap:20px;align-items:stretch;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.login-tela{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;min-height:520px}}
+.marca-l{position:relative;overflow:hidden;border-radius:28px;padding:28px 24px;background:var(--deep);color:var(--on-deep);display:grid;gap:12px;align-content:center}
+.marca-l:before{content:"";position:absolute;right:-90px;top:-110px;width:260px;height:260px;border-radius:50%;border:28px solid var(--cta);opacity:.9}
+.marca-l:after{content:"";position:absolute;right:40px;bottom:-130px;width:220px;height:220px;border-radius:50%;background:var(--teal-txt);opacity:.4}
+.marca-l>*{position:relative;z-index:1;max-width:520px}
+.marca-l .mono-ent{width:92px;height:64px}
+.marca-l .eb{color:#FFC48A}
+.marca-l h1{color:var(--on-deep);font-size:clamp(38px,5.4vw,60px);line-height:.98}
+.marca-l h1 em{font-style:normal;color:#FFB21C}
+.marca-l .lead{color:var(--deep-muted);font-size:18px;line-height:1.55}
+@media (max-width:640px){.marca-l{padding:22px 18px;border-radius:22px}.marca-l:before{width:170px;height:170px;border-width:20px;right:-112px;top:-122px}.marca-l .mono-ent{width:64px;height:45px}.marca-l .lead{font-size:16px}}
+@media (max-width:359px){.marca-l h1{font-size:34px}}
+.login-tela .login-c{align-self:center;justify-self:stretch;max-width:none}
+.login-c h2{font-size:34px}
+.login-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.login-links a{color:var(--teal-txt);font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.login-nota{font-size:15px;color:var(--muted);max-width:70ch}
+.js .bt.pisca{animation:pisca 1s ease-out 1}
+@keyframes pisca{0%{box-shadow:0 0 0 0 var(--cta)}100%{box-shadow:0 0 0 14px transparent}}
+.passo-pa{display:flex;gap:12px;align-items:flex-start}
+.passo-pa b{display:block;font-size:17px}
+.passo-pa p{font-size:15px;color:var(--muted)}
+/* painel das contas de demonstração (<dialog>) */
+dialog.demo{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog.demo::backdrop{background:rgba(7,15,32,.62)}
+.demo-c{display:grid;gap:12px;padding:18px 18px 20px}
+.demo-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-h h2{font-size:28px}
+.demo-x{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.demo-x svg{width:20px;height:20px}
+.demo-c h3{font-size:20px;margin-top:4px}
+.demo-l{list-style:none;margin:0;padding:0;display:grid}
+.demo-l li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.demo-l li>div{display:grid;gap:2px;min-width:0}
+.demo-l b{font-size:16px}
+.demo-l span{font-size:14px;color:var(--muted);line-height:1.35}
+.demo-l code{font:700 14px/1.3 var(--f-tx);color:var(--brand);letter-spacing:.02em}
+.demo-l .bt{flex:none;min-height:44px;padding:8px 12px;font-size:15px}
+@media (max-width:480px){.demo-l li{flex-wrap:wrap}.demo-l .bt{width:100%}}
+.demo-p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:6px}
+html.demo-on{overflow:hidden}

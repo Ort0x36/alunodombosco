@@ -9,7 +9,7 @@ SITE = "https://alunodombosco.vercel.app/"
 OG_VER = 1
 PREVIEW = True   # noindex enquanto for prévia
 
-js = """const DB=require(%s),IC=require(%s);const o={mono:DB.mono('class="mono"'),intro:DB.mono(''),ico:{}};
+js = """const DB=require(%s),IC=require(%s);const o={mono:DB.mono('class="mono"'),intro:DB.mono(''),ent:DB.mono('class="mono-ent"'),ico:{}};
 for(const k of Object.keys(IC))o.ico[k]='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
 process.stdout.write(JSON.stringify(o));""" % (json.dumps(str(HERE / "marca.js")), json.dumps(str(HERE / "icones.js")))
 M = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
@@ -22,13 +22,14 @@ assert "#" not in "".join(re.findall(r"\b(?:fill|stroke)=\"#", css)), "cor solta
 I = {
  "MONO": pref(M["mono"], "dbh"),
  "MONO_INTRO": pref(M["intro"], "dbi"),
+ "MONO_ENT": pref(M["ent"], "dbn"),
  "CSS": css,
  "JS": "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app4.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")
 t = re.sub(r"\{\{ico:(\w+)\}\}", lambda m: M["ico"][m.group(1)], t)
-for k in ["MONO", "MONO_INTRO", "CSS"]:
+for k in ["MONO_ENT", "MONO_INTRO", "MONO", "CSS"]:
     t = t.replace("{{%s}}" % k, I[k])
 assert "{{" not in t.replace("{{JS}}", ""), "marcador sem valor: " + t[t.index("{{"):t.index("{{") + 30]
 t = t.replace("{{JS}}", I["JS"])  # por último: o JS pode ter chaves duplas no meio do código

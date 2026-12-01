@@ -63,7 +63,7 @@
 </div></div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="topo">
- <div class="faixa" role="note">Prévia com dados fictícios</div>
+ <div class="faixa"><span role="note"><span class="fx-l">Prévia com dados fictícios</span><span class="fx-c">Prévia</span></span><button class="demo-bt" type="button" data-acao="demo" aria-haspopup="dialog">Contas de demonstração</button></div>
  <header id="hd"><div class="hd">
   <a class="logo" href="#/" aria-label="Portal Dom Bosco, Aluno e Família: tela de entrada">{{MONO}}<span class="lt"><b>Portal Dom Bosco</b><small id="logo-sub">Aluno e Família</small></span></a>
   <a class="bt cta preciso-bt" href="#/preciso">{{ico:mais2}}O que você precisa?</a>
@@ -73,10 +73,11 @@
  </div></header>
  <div class="filhos" id="filhos" aria-label="Escolher o filho"></div>
 </div>
+<dialog class="demo" id="demo" aria-labelledby="t-demo"></dialog>
 <div class="casca">
  <nav class="menu" id="menu" aria-label="Menu do portal">
   <div id="menu-itens"><p class="mt">Entrar como</p><ul>
-   <li><a href="#/entrar/camila">Responsável</a></li><li><a href="#/entrar/al-pedro">Aluno</a></li>
+   <li><a href="#/">Entrar</a></li><li><a href="#/primeiro-acesso">Primeiro acesso</a></li>
   </ul></div>
   <div class="mpe">
    <div class="tema-bloco mtema"><span class="rot" id="rot-tema-m">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-m" data-tema-sel></div></div>
@@ -88,46 +89,22 @@
  <main id="conteudo" tabindex="-1">
   <noscript><p class="sem-js">O portal precisa do JavaScript ligado para funcionar.</p></noscript>
   <div class="entrada" id="entrada">
-   <section class="hero" aria-labelledby="t-entrada">
-    <div class="tx">
+   <section class="hero login-tela" aria-labelledby="t-entrada">
+    <div class="marca-l">
+     {{MONO_ENT}}
      <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
-     <h1 id="t-entrada"><span class="w">A</span> <span class="w">escola</span> <span class="w">de</span> <span class="w">cada</span> <span class="w"><em>um,</em></span> <span class="w"><em>no</em></span> <span class="w"><em>celular</em></span></h1>
-     <p class="lead">O responsável acompanha cada filho e resolve o que precisa dele em poucos toques. O aluno vê a própria rotina: próxima aula, provas, notas e avisos. Ninguém vê o que não é seu, e nada da direção aparece aqui.</p>
+     <h1 id="t-entrada"><span class="w">Portal</span> <span class="w">do</span> <span class="w"><em>Aluno</em></span> <span class="w"><em>e</em></span> <span class="w"><em>da</em></span> <span class="w"><em>Família</em></span></h1>
+     <p class="lead">Notas, frequência, avisos, pedidos e o que precisa de você, num lugar só. Cada pessoa vê só o que é seu.</p>
     </div>
-    <div class="cel" aria-hidden="true">
-     <div class="t">Hoje</div><div class="s">Boa tarde, Camila</div>
-     <div class="k"><span class="on"><i>LS</i>Laura</span><span><i>PS</i>Pedro</span></div>
-     <div class="c"><b>Pedro: ocorrência para dar ciência</b><span>Uso de celular em aula, ontem</span><em>Estou ciente</em></div>
-     <div class="c"><b>Reunião de pais no sábado</b><span>08:00, salas de aula</span><em>Vou</em></div>
-     <div class="c"><b>Laura: declaração pronta</b><span>Declaração de matrícula em PDF</span><em>Baixar</em></div>
-    </div>
+    <form class="login-c" id="form-id" data-form="identificar" novalidate>
+     <h2>Entrar</h2>
+     <div class="campo"><label for="l-id">CPF do responsável ou RA do aluno</label><input type="text" id="l-id" name="id" inputmode="numeric" autocomplete="username" maxlength="14" required><span class="aj">Responsável: o CPF, com 11 números. Aluno: o RA da carteirinha.</span></div>
+     <p class="erro" role="alert"></p>
+     <button class="bt cta gr" type="submit" id="bt-continuar">Continuar</button>
+     <div class="login-links"><a href="#/primeiro-acesso">Primeiro acesso</a><button type="button" class="lk" data-acao="ajuda">Preciso de ajuda</button></div>
+    </form>
    </section>
-
-   <section class="bloco-ent" aria-labelledby="t-resp">
-    <div class="cab"><span class="ic al">{{ico:casa}}</span><div><h2 id="t-resp">Entrar como responsável</h2><p>Escolha uma família fictícia.</p></div></div>
-    <div class="perfis" id="perfis-resp"></div>
-   </section>
-
-   <section class="bloco-ent" aria-labelledby="t-aluno">
-    <div class="cab"><span class="ic ok">{{ico:mochila}}</span><div><h2 id="t-aluno">Entrar como aluno</h2><p>Só do Fundamental II, do Ensino Médio e do pré-vestibular.</p></div></div>
-    <div class="perfis" id="perfis-aluno"></div>
-    <div class="sem-login"><b>Educação Infantil e Fundamental I não têm login de aluno.</b><p>Até o 5º ano, quem acompanha tudo é a família, pelo login do responsável. O aluno ganha o próprio acesso a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p></div>
-   </section>
-
-   <p class="login">{{ico:trava}}<span>No portal de verdade, o responsável entra com CPF e um código no WhatsApp; o aluno, com RA e senha. Na prévia, a tela de entrada é simulada: os campos já vêm preenchidos e qualquer código de 6 números entra.</span></p>
-
-   <section class="liga" aria-labelledby="t-liga">
-    <h2 id="t-liga">Ligado ao Portal da Equipe</h2>
-    <p>São dois portais separados, no mesmo banco de dados. A secretaria, a coordenação e a portaria usam o Portal da Equipe; a família e o aluno usam este. O que a equipe registra chega aqui, e o que a família pede chega lá.</p>
-    <ul><li>Ocorrência, evento, comunicado e atraso saem da equipe e aparecem aqui destacados.</li><li>Pedido de documento e inclusão de autorizado saem daqui e entram nos pedidos da secretaria.</li></ul>
-    <p>Teste: abra o <a href="https://portaldombosco.vercel.app" target="_blank" rel="noopener">Portal da Equipe</a> e toque nos links da prévia "ver como isso chega no Portal da Família".</p>
-   </section>
-
-   <div class="aviso-p">
-    <p>Todos os nomes, notas e registros desta prévia foram gerados por computador. Nada aqui é de aluno, família ou funcionário real. O que você fizer fica guardado só neste aparelho.</p>
-    <div class="ent-tema"><span id="rot-tema-e">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-e" data-tema-sel></div></div>
-    <button class="bt ln" type="button" data-acao="restaurar">Restaurar a prévia</button>
-   </div>
+   <p class="login-nota">Até o 5º ano, quem entra é o responsável, com o CPF. O aluno tem acesso próprio a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p>
   </div>
   <div id="app" hidden></div>
  </main>

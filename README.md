@@ -51,7 +51,9 @@ Educação Infantil e Fundamental I não têm login de aluno (explicado na entra
 
 ## O que é prévia
 
-- Login simulado: o cartão da entrada abre a tela Entrar com os campos já preenchidos (responsável: CPF e depois código de 6 números, qualquer um entra; aluno e ex-aluno: RA e senha). Em Minha conta, "Sair deste aparelho" e "Sair de todos" funcionam na prévia.
+- A entrada é a tela de login: um campo "CPF do responsável ou RA do aluno" (11 números é CPF), "Continuar", "Primeiro acesso" e "Preciso de ajuda". CPF leva ao código no WhatsApp (já preenchido; qualquer código de 6 números entra); RA leva à senha (já preenchida). Qualquer aluno do 6º ano em diante da base entra pelo RA; RA do infantil ou do fundamental I recebe o aviso de que não há login de aluno.
+- As contas de exemplo ficam escondidas no botão "Contas de demonstração" da faixa do topo (um `<dialog>`): "Usar esta conta" preenche o campo da entrada. CPFs e RAs no `sistema/proposta-sistema/roteiro-portal-familia.md`.
+- Em Minha conta, "Sair deste aparelho" e "Sair de todos" funcionam na prévia.
 - Hoje sempre começa por "Precisa de você". Formulários que avisam alguém mostram o resumo "Ao enviar" antes do botão.
 - O que a pessoa faz (ciente, Vou, Li, propor autorizado, pedidos, rematrícula, saída antecipada) fica no `localStorage` do aparelho, chave `pfa-estado`; a conta em `pfa-conta`, o filho escolhido em `pfa-filho` e a aparência em `pfa-tema`. Num dia novo, os dados voltam ao começo. "Restaurar a prévia" (menu e entrada) apaga as ações.
 - Botões de fora (Minhas Faturas da educbank, AVA do SAE, baixar PDF, trocar senha) mostram um aviso de prévia.

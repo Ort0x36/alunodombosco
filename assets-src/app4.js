@@ -45,15 +45,8 @@
 
   // ---------- entrada ----------
   F.entrada = function () {
-    var C = F.CONTAS, cur = F.conta();
-    function card(k) {
-      var x = C[k], resp = x.tipo == "resp";
-      return '<a class="perfil' + (cur && cur.id == k ? " atual" : "") + '" href="#/entrar/' + k + '"><div class="top">' + F.av(x.nome, resp ? "c2" : x.tipo == "ex" ? "c3" : "c0") + "<div><b>" + esc(x.nome.split(" ").slice(0, resp ? 1 : 2).join(" ")) + "</b>" + F.st(x.tag, resp ? (x.tag == "Vínculo encerrado" ? "pe" : "al") : x.tipo == "ex" ? "in" : "ok") + "</div></div><p>" + esc(x.resumo) + '</p><span class="vai">Entrar' + ic("seta") + "</span></a>";
-    }
-    var r = document.getElementById("perfis-resp"), a = document.getElementById("perfis-aluno");
-    if (r) r.innerHTML = ["camila", "luciana", "andre", "renata"].map(card).join("");
-    if (a) a.innerHTML = ["al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(card).join("");
     F.aplicarTema(F.temaEscolhido());
+    if (F.preencherEntrada) F.preencherEntrada();
   };
 
   // ---------- ponte: o que chega do Portal da Equipe (#/chegou?d=) ----------

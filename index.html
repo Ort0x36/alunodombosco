@@ -613,6 +613,57 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .acoes-lista .t{flex:1;min-width:0}
 .acoes-lista .vai-s{width:20px;height:20px;color:var(--teal-txt);flex:none}
 
+/* ---------- entrada = tela de login ---------- */
+.faixa{flex-wrap:wrap;gap:6px 14px;padding:4px 16px}
+.faixa>span{display:inline-flex;align-items:center;gap:8px}
+.fx-c{display:none}
+@media (max-width:400px){.fx-l{display:none}.fx-c{display:inline}}
+@media (max-width:359px){.faixa{padding:4px 8px;gap:6px}.faixa:before{display:none}.demo-bt{padding:4px 8px}}
+.demo-bt{min-height:40px;padding:4px 12px;border:1px solid var(--deep-line);border-radius:10px;background:transparent;color:var(--on-deep);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.demo-bt:hover{background:var(--deep-line)}
+.login-tela{display:grid;gap:20px;align-items:stretch;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.login-tela{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;min-height:520px}}
+.marca-l{position:relative;overflow:hidden;border-radius:28px;padding:28px 24px;background:var(--deep);color:var(--on-deep);display:grid;gap:12px;align-content:center}
+.marca-l:before{content:"";position:absolute;right:-90px;top:-110px;width:260px;height:260px;border-radius:50%;border:28px solid var(--cta);opacity:.9}
+.marca-l:after{content:"";position:absolute;right:40px;bottom:-130px;width:220px;height:220px;border-radius:50%;background:var(--teal-txt);opacity:.4}
+.marca-l>*{position:relative;z-index:1;max-width:520px}
+.marca-l .mono-ent{width:92px;height:64px}
+.marca-l .eb{color:#FFC48A}
+.marca-l h1{color:var(--on-deep);font-size:clamp(38px,5.4vw,60px);line-height:.98}
+.marca-l h1 em{font-style:normal;color:#FFB21C}
+.marca-l .lead{color:var(--deep-muted);font-size:18px;line-height:1.55}
+@media (max-width:640px){.marca-l{padding:22px 18px;border-radius:22px}.marca-l:before{width:170px;height:170px;border-width:20px;right:-112px;top:-122px}.marca-l .mono-ent{width:64px;height:45px}.marca-l .lead{font-size:16px}}
+@media (max-width:359px){.marca-l h1{font-size:34px}}
+.login-tela .login-c{align-self:center;justify-self:stretch;max-width:none}
+.login-c h2{font-size:34px}
+.login-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.login-links a{color:var(--teal-txt);font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.login-nota{font-size:15px;color:var(--muted);max-width:70ch}
+.js .bt.pisca{animation:pisca 1s ease-out 1}
+@keyframes pisca{0%{box-shadow:0 0 0 0 var(--cta)}100%{box-shadow:0 0 0 14px transparent}}
+.passo-pa{display:flex;gap:12px;align-items:flex-start}
+.passo-pa b{display:block;font-size:17px}
+.passo-pa p{font-size:15px;color:var(--muted)}
+/* painel das contas de demonstração (<dialog>) */
+dialog.demo{width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog.demo::backdrop{background:rgba(7,15,32,.62)}
+.demo-c{display:grid;gap:12px;padding:18px 18px 20px}
+.demo-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-h h2{font-size:28px}
+.demo-x{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.demo-x svg{width:20px;height:20px}
+.demo-c h3{font-size:20px;margin-top:4px}
+.demo-l{list-style:none;margin:0;padding:0;display:grid}
+.demo-l li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.demo-l li>div{display:grid;gap:2px;min-width:0}
+.demo-l b{font-size:16px}
+.demo-l span{font-size:14px;color:var(--muted);line-height:1.35}
+.demo-l code{font:700 14px/1.3 var(--f-tx);color:var(--brand);letter-spacing:.02em}
+.demo-l .bt{flex:none;min-height:44px;padding:8px 12px;font-size:15px}
+@media (max-width:480px){.demo-l li{flex-wrap:wrap}.demo-l .bt{width:100%}}
+.demo-p{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:6px}
+html.demo-on{overflow:hidden}
+
 /* abertura com a marca (modelo abertura-marca.html): o monograma monta e uma mochila atravessa a barra */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
 #intro{display:none}
@@ -653,7 +704,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 </div></div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="topo">
- <div class="faixa" role="note">Prévia com dados fictícios</div>
+ <div class="faixa"><span role="note"><span class="fx-l">Prévia com dados fictícios</span><span class="fx-c">Prévia</span></span><button class="demo-bt" type="button" data-acao="demo" aria-haspopup="dialog">Contas de demonstração</button></div>
  <header id="hd"><div class="hd">
   <a class="logo" href="#/" aria-label="Portal Dom Bosco, Aluno e Família: tela de entrada"><svg class="mono" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbh1d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5C78"/><stop offset="1" stop-color="#239394"/></linearGradient><linearGradient id="dbh1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbh1b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbh1d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg><span class="lt"><b>Portal Dom Bosco</b><small id="logo-sub">Aluno e Família</small></span></a>
   <a class="bt cta preciso-bt" href="#/preciso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>O que você precisa?</a>
@@ -663,10 +714,11 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
  </div></header>
  <div class="filhos" id="filhos" aria-label="Escolher o filho"></div>
 </div>
+<dialog class="demo" id="demo" aria-labelledby="t-demo"></dialog>
 <div class="casca">
  <nav class="menu" id="menu" aria-label="Menu do portal">
   <div id="menu-itens"><p class="mt">Entrar como</p><ul>
-   <li><a href="#/entrar/camila">Responsável</a></li><li><a href="#/entrar/al-pedro">Aluno</a></li>
+   <li><a href="#/">Entrar</a></li><li><a href="#/primeiro-acesso">Primeiro acesso</a></li>
   </ul></div>
   <div class="mpe">
    <div class="tema-bloco mtema"><span class="rot" id="rot-tema-m">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-m" data-tema-sel></div></div>
@@ -678,46 +730,22 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
  <main id="conteudo" tabindex="-1">
   <noscript><p class="sem-js">O portal precisa do JavaScript ligado para funcionar.</p></noscript>
   <div class="entrada" id="entrada">
-   <section class="hero" aria-labelledby="t-entrada">
-    <div class="tx">
+   <section class="hero login-tela" aria-labelledby="t-entrada">
+    <div class="marca-l">
+     <svg class="mono-ent" viewBox="0 0 132 92" aria-hidden="true"><defs><linearGradient id="dbn3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E5C78"/><stop offset="1" stop-color="#239394"/></linearGradient><linearGradient id="dbn3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF891C"/><stop offset="1" stop-color="#FFB21C"/></linearGradient></defs><path fill="url(#dbn3b)" d="M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z"/><path fill="url(#dbn3d)" d="M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z"/><path fill="none" stroke="#FF891C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" d="M12 48l12 13L52 28"/></svg>
      <span class="eb" id="saud">Colégio Dom Bosco Vila Matilde</span>
-     <h1 id="t-entrada"><span class="w">A</span> <span class="w">escola</span> <span class="w">de</span> <span class="w">cada</span> <span class="w"><em>um,</em></span> <span class="w"><em>no</em></span> <span class="w"><em>celular</em></span></h1>
-     <p class="lead">O responsável acompanha cada filho e resolve o que precisa dele em poucos toques. O aluno vê a própria rotina: próxima aula, provas, notas e avisos. Ninguém vê o que não é seu, e nada da direção aparece aqui.</p>
+     <h1 id="t-entrada"><span class="w">Portal</span> <span class="w">do</span> <span class="w"><em>Aluno</em></span> <span class="w"><em>e</em></span> <span class="w"><em>da</em></span> <span class="w"><em>Família</em></span></h1>
+     <p class="lead">Notas, frequência, avisos, pedidos e o que precisa de você, num lugar só. Cada pessoa vê só o que é seu.</p>
     </div>
-    <div class="cel" aria-hidden="true">
-     <div class="t">Hoje</div><div class="s">Boa tarde, Camila</div>
-     <div class="k"><span class="on"><i>LS</i>Laura</span><span><i>PS</i>Pedro</span></div>
-     <div class="c"><b>Pedro: ocorrência para dar ciência</b><span>Uso de celular em aula, ontem</span><em>Estou ciente</em></div>
-     <div class="c"><b>Reunião de pais no sábado</b><span>08:00, salas de aula</span><em>Vou</em></div>
-     <div class="c"><b>Laura: declaração pronta</b><span>Declaração de matrícula em PDF</span><em>Baixar</em></div>
-    </div>
+    <form class="login-c" id="form-id" data-form="identificar" novalidate>
+     <h2>Entrar</h2>
+     <div class="campo"><label for="l-id">CPF do responsável ou RA do aluno</label><input type="text" id="l-id" name="id" inputmode="numeric" autocomplete="username" maxlength="14" required><span class="aj">Responsável: o CPF, com 11 números. Aluno: o RA da carteirinha.</span></div>
+     <p class="erro" role="alert"></p>
+     <button class="bt cta gr" type="submit" id="bt-continuar">Continuar</button>
+     <div class="login-links"><a href="#/primeiro-acesso">Primeiro acesso</a><button type="button" class="lk" data-acao="ajuda">Preciso de ajuda</button></div>
+    </form>
    </section>
-
-   <section class="bloco-ent" aria-labelledby="t-resp">
-    <div class="cab"><span class="ic al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 18s-3-1.8-3-4a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.2-3 4-3 4z"/></svg></span><div><h2 id="t-resp">Entrar como responsável</h2><p>Escolha uma família fictícia.</p></div></div>
-    <div class="perfis" id="perfis-resp"></div>
-   </section>
-
-   <section class="bloco-ent" aria-labelledby="t-aluno">
-    <div class="cab"><span class="ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6V4.5a3 3 0 0 1 6 0V6"/><rect x="4.5" y="6" width="15" height="15" rx="4"/><path d="M8.5 13.5h7v4h-7z"/></svg></span><div><h2 id="t-aluno">Entrar como aluno</h2><p>Só do Fundamental II, do Ensino Médio e do pré-vestibular.</p></div></div>
-    <div class="perfis" id="perfis-aluno"></div>
-    <div class="sem-login"><b>Educação Infantil e Fundamental I não têm login de aluno.</b><p>Até o 5º ano, quem acompanha tudo é a família, pelo login do responsável. O aluno ganha o próprio acesso a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p></div>
-   </section>
-
-   <p class="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>No portal de verdade, o responsável entra com CPF e um código no WhatsApp; o aluno, com RA e senha. Na prévia, a tela de entrada é simulada: os campos já vêm preenchidos e qualquer código de 6 números entra.</span></p>
-
-   <section class="liga" aria-labelledby="t-liga">
-    <h2 id="t-liga">Ligado ao Portal da Equipe</h2>
-    <p>São dois portais separados, no mesmo banco de dados. A secretaria, a coordenação e a portaria usam o Portal da Equipe; a família e o aluno usam este. O que a equipe registra chega aqui, e o que a família pede chega lá.</p>
-    <ul><li>Ocorrência, evento, comunicado e atraso saem da equipe e aparecem aqui destacados.</li><li>Pedido de documento e inclusão de autorizado saem daqui e entram nos pedidos da secretaria.</li></ul>
-    <p>Teste: abra o <a href="https://portaldombosco.vercel.app" target="_blank" rel="noopener">Portal da Equipe</a> e toque nos links da prévia "ver como isso chega no Portal da Família".</p>
-   </section>
-
-   <div class="aviso-p">
-    <p>Todos os nomes, notas e registros desta prévia foram gerados por computador. Nada aqui é de aluno, família ou funcionário real. O que você fizer fica guardado só neste aparelho.</p>
-    <div class="ent-tema"><span id="rot-tema-e">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-e" data-tema-sel></div></div>
-    <button class="bt ln" type="button" data-acao="restaurar">Restaurar a prévia</button>
-   </div>
+   <p class="login-nota">Até o 5º ano, quem entra é o responsável, com o CPF. O aluno tem acesso próprio a partir do 6º ano, sem financeiro, sem saúde e sem autorizados de busca.</p>
   </div>
   <div id="app" hidden></div>
  </main>
@@ -864,6 +892,7 @@ var ICONES = {
   conta: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   ava: '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 8.5l4.5 2-4.5 2z" fill="currentColor"/>',
   conversa: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13.5h5"/>',
+  lista: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>',
   mais2: '<path d="M12 5v14M5 12h14"/>',
   celular: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   busca: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
@@ -1276,6 +1305,7 @@ var F = (function () {
     if (!id) return null;
     if (CONTAS[id]) return CONTAS[id];
     if (/^x-a\d+$/.test(id) && AL[id.slice(2)]) return DF.contaDe(AL[id.slice(2)]);
+    if (/^xa-a\d+$/.test(id) && AL[id.slice(3)]) { var al = AL[id.slice(3)], sg = TU[al.turma].seg; if (sg == "fund2" || sg == "medio" || sg == "prevest") return { id: id, tipo: "aluno", nome: al.nome, aluno: al.id, resumo: "", tag: "", maior: sg == "prevest" }; }
     return null;
   }
   if (!contaDeId(contaId)) contaId = null;
@@ -1388,7 +1418,7 @@ var F = (function () {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     fecharMenu();
     if (r.mod == "chegou") { var dest = api.chegou ? api.chegou(r.q.d) : "#/"; history.replaceState(null, "", location.pathname + location.search + dest); r = rota(); }
-    if (r.mod == "entrar" && api.telaLogin) {
+    if ((r.mod == "entrar" || r.mod == "primeiro-acesso") && api.telaLogin) {
       ent.hidden = true; app.hidden = false; body.className = "sem-perfil com-login";
       montarTopo(true); montarMenu(); montarAbas(true);
       app.innerHTML = '<div class="vista' + (reduz ? "" : " entra") + '">' + api.telaLogin(r) + "</div>";
@@ -1476,7 +1506,7 @@ var F = (function () {
   function montarMenu() {
     var r = rota(), box = document.getElementById("menu-itens"), c = conta(), h = "";
     if (!c) {
-      h = '<p class="mt">Entrar como</p><ul>' + ["camila", "luciana", "andre", "renata", "al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(function (k) { var x = CONTAS[k]; return '<li><a href="#/entrar/' + k + '">' + ic(x.tipo == "resp" ? "casa" : "mochila") + "<span>" + esc(x.nome.split(" ")[0]) + " (" + (x.tipo == "resp" ? esc(x.par.toLowerCase()) : x.tipo == "ex" ? "ex-aluno" : "aluno") + ")</span></a></li>"; }).join("") + "</ul>";
+      h = '<p class="mt">Acesso</p><ul><li><a href="#/">' + ic("conta") + '<span>Entrar</span></a></li><li><a href="#/primeiro-acesso">' + ic("info") + '<span>Primeiro acesso</span></a></li><li><a href="#/" data-acao="ajuda">' + ic("conversa") + '<span>Preciso de ajuda</span></a></li></ul><p class="mt">Prévia</p><ul><li><a href="#/" data-acao="demo">' + ic("lista") + "<span>Contas de demonstração</span></a></li></ul>";
     } else {
       h = '<div class="mconta">' + av(c.nome, c.tipo == "aluno" ? "c0" : "c2") + "<div><b>" + esc(c.nome) + "</b><small>" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno, somente documentos" : "Aluno") + "</small></div></div>";
       itensMenu().forEach(function (g) {
@@ -2139,34 +2169,59 @@ var R2 = (function () {
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 
   // ---------- login simulado ----------
+  // Passo 1 é a própria tela de entrada (#/): um campo só, "CPF do responsável ou RA do aluno".
+  // 11 números é CPF (código no WhatsApp); o resto é RA (senha). Passo 2 em #/entrar/<conta>.
   function cpfFicticio(nome) { var n = String(F.DF.hashN(nome + "cpf")).padStart(9, "3").slice(0, 9); return n.slice(0, 3) + "." + n.slice(3, 6) + "." + n.slice(6, 9) + "-00"; }
+  function so(s) { return String(s || "").replace(/\D/g, ""); }
+  var DEMO_RESP = ["camila", "luciana", "andre", "renata"], DEMO_ALUNO = ["al-pedro", "al-mariana", "al-lucas", "ex-rafael"];
+  function numeroDe(k) { var c = F.CONTAS[k]; return c.tipo == "resp" ? cpfFicticio(c.nome) : raDe(c); }
+  F.numeroDemo = numeroDe;
   function telDe(c) {
     var t = "";
     c.filhos.some(function (id) { var r = F.AL[id].resp.filter(function (x) { return x.nome == c.nome; })[0]; if (r) { t = r.tel; return true; } return false; });
     return t ? t.replace(/9(\d{4})-/, "9••••-") : "(11) 9••••-0000";
   }
   function raDe(c) { return c.tipo == "ex" ? F.DF.EX.mat : F.AL[c.aluno].mat; }
+  function mascaraCpf(c) { var x = cpfFicticio(c.nome); return x.slice(0, 4) + "•••.•••-" + x.slice(-2); }
+  F.FORMS.identificar = function (f) {
+    var e = f.querySelector(".erro"), d = so(f.id.value), achou = null;
+    e.textContent = "";
+    if (!d) { e.textContent = "Digite o CPF do responsável ou o RA do aluno."; return; }
+    if (d.length == 11) {
+      DEMO_RESP.forEach(function (k) { if (so(cpfFicticio(F.CONTAS[k].nome)) == d) achou = k; });
+      if (!achou) { e.textContent = "Não achamos esse CPF na escola. Confira o número ou toque em Preciso de ajuda."; return; }
+    } else {
+      DEMO_ALUNO.forEach(function (k) { if (raDe(F.CONTAS[k]) == d) achou = k; });
+      if (!achou) {
+        var a = F.B.A.filter(function (x) { return x.mat == d; })[0];
+        if (!a) { e.textContent = d.length > 11 ? "O CPF tem 11 números." : "Não achamos esse RA. Confira na carteirinha ou toque em Preciso de ajuda."; return; }
+        var sg = F.turmaDe(a).seg;
+        if (sg == "infantil" || sg == "fund1") { e.textContent = "Até o 5º ano não há login de aluno. Quem entra é o responsável, com o CPF."; return; }
+        achou = "xa-" + a.id;
+      }
+    }
+    F.ir("#/entrar/" + achou);
+  };
   F.telaLogin = function (r) {
+    if (r.mod == "primeiro-acesso") {
+      return '<a class="lk" href="#/">' + ic("voltar") + 'Voltar para a entrada</a><section class="login-c" aria-labelledby="t-login"><span class="eb">Primeiro acesso</span><h1 id="t-login">Como entrar pela primeira vez</h1>' +
+        '<div class="passo-pa"><span class="ic">' + ic("casa") + '</span><div><b>Responsável</b><p>Digite o CPF que está no cadastro da escola. O código chega no WhatsApp cadastrado. Se o número mudou, avise a secretaria antes.</p></div></div>' +
+        '<div class="passo-pa"><span class="ic ok">' + ic("mochila") + '</span><div><b>Aluno do 6º ano em diante</b><p>Digite o RA, que está na carteirinha e no boletim. No primeiro acesso, a senha é criada com um código enviado à sua família.</p></div></div>' +
+        '<div class="passo-pa"><span class="ic al">' + ic("info") + '</span><div><b>Até o 5º ano</b><p>Não há login de aluno. Quem acompanha é a família, pelo CPF do responsável.</p></div></div>' +
+        '<a class="bt cta gr" href="#/">Ir para a entrada</a><button class="lk" type="button" data-acao="ajuda">Preciso de ajuda</button></section>';
+    }
     var c = F.contaDeId(r.seg[0]);
     if (!c) return '<div class="trancado"><h1>Conta não encontrada</h1><a class="bt" href="#/">Voltar para a entrada</a></div>';
-    var passo = r.q.passo == "2" ? 2 : 1, h = '<a class="lk" href="#/">' + ic("voltar") + "Voltar para a entrada</a>";
-    h += '<section class="login-c" aria-labelledby="t-login"><div class="login-top">' + F.av(c.nome, c.tipo == "resp" ? "c2" : c.tipo == "ex" ? "c3" : "c0", true) + "<div><span class=\"eb\">" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno" : "Aluno") + '</span><h1 id="t-login">Entrar</h1><p class="muted">' + esc(c.nome) + "</p></div></div>";
-    if (c.tipo == "resp" && passo == 1) {
-      h += '<form class="form" data-form="login-cpf" data-conta="' + esc(c.id) + '"><div class="campo"><label for="l-cpf">CPF</label><input type="text" id="l-cpf" name="cpf" inputmode="numeric" autocomplete="username" value="' + cpfFicticio(c.nome) + '" required></div><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">' + ic("whats") + "Receber código no WhatsApp</button></form>";
-      h += '<p class="nota">Sem senha para esquecer: a cada entrada, um código de 6 números chega no WhatsApp cadastrado na escola.</p>';
-    } else if (c.tipo == "resp") {
+    var h = '<a class="lk" href="#/">' + ic("voltar") + "Usar outro CPF ou RA</a>";
+    h += '<section class="login-c" aria-labelledby="t-login"><div class="login-top">' + F.av(c.nome, c.tipo == "resp" ? "c2" : c.tipo == "ex" ? "c3" : "c0", true) + "<div><span class=\"eb\">" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno" : "Aluno") + '</span><h1 id="t-login">Olá, ' + esc(c.nome.split(" ")[0]) + '</h1><p class="muted">' + (c.tipo == "resp" ? "CPF " + esc(mascaraCpf(c)) : "RA " + esc(raDe(c))) + "</p></div></div>";
+    if (c.tipo == "resp") {
       h += '<form class="form" data-form="login-codigo" data-conta="' + esc(c.id) + '"><p>Enviamos um código de 6 números para o WhatsApp <b>' + esc(telDe(c)) + '</b>.</p><div class="campo"><label for="l-cod">Código</label><input type="text" id="l-cod" name="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482915" required class="cod"></div><label class="aceite"><input type="checkbox" name="confiar" checked><span>Confiar neste aparelho por 90 dias</span></label><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="reenviar">Não recebi o código</button></form>';
-      h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: qualquer código de 6 números entra. No portal real, o código chega no seu WhatsApp e vale 5 minutos.</span></p>";
+      h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: o código já vem preenchido e qualquer código de 6 números entra. No portal real, ele chega no WhatsApp e vale 5 minutos.</span></p>";
     } else {
-      h += '<form class="form" data-form="login-ra" data-conta="' + esc(c.id) + '"><div class="campo"><label for="l-ra">RA</label><input type="text" id="l-ra" name="ra" inputmode="numeric" autocomplete="username" value="' + esc(raDe(c)) + '" required></div><div class="campo"><label for="l-senha">Senha</label><input type="password" id="l-senha" name="senha" autocomplete="current-password" value="previa2026" required></div><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="esqueci">Esqueci a senha</button></form>';
-      h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: os campos já vêm preenchidos. No portal real, a senha é criada no primeiro acesso, com um código enviado à família.</span></p>";
+      h += '<form class="form" data-form="login-ra" data-conta="' + esc(c.id) + '"><input type="hidden" name="ra" value="' + esc(raDe(c)) + '"><div class="campo"><label for="l-senha">Senha</label><input type="password" id="l-senha" name="senha" autocomplete="current-password" value="previa2026" required></div><p class="erro" role="alert"></p><button class="bt cta gr" type="submit">Entrar</button><button class="lk" type="button" data-acao="esqueci">Esqueci a senha</button></form>';
+      h += '<p class="aviso-sim">' + ic("info") + "<span>Simulação: a senha já vem preenchida. No portal real, ela é criada no primeiro acesso, com um código enviado à família.</span></p>";
     }
     return h + "</section>";
-  };
-  F.FORMS["login-cpf"] = function (f) {
-    var d = String(f.cpf.value).replace(/\D/g, "");
-    if (d.length != 11) { f.querySelector(".erro").textContent = "O CPF tem 11 números."; return; }
-    F.ir("#/entrar/" + f.dataset.conta + "?passo=2");
   };
   function entrar(id) {
     var s = S(), w = innerWidth < 760 ? "Celular" : "Computador", agora = F.agora();
@@ -2181,11 +2236,54 @@ var R2 = (function () {
     entrar(f.dataset.conta);
   };
   F.FORMS["login-ra"] = function (f) {
-    if (!String(f.ra.value).trim() || !String(f.senha.value)) { f.querySelector(".erro").textContent = "Preencha o RA e a senha."; return; }
+    if (!String(f.senha.value)) { f.querySelector(".erro").textContent = "Digite a senha."; return; }
     entrar(f.dataset.conta);
   };
   F.ACOES.reenviar = function () { F.toast("Prévia: no portal real, dá para pedir o código de novo por SMS depois de 30 segundos."); };
   F.ACOES.esqueci = function () { F.toast("Peça à sua família: o responsável cria uma nova senha pelo portal dele."); };
+  F.ACOES.ajuda = function () { F.toast("Prévia: no portal real, abre o WhatsApp da secretaria com a mensagem pronta."); };
+
+  // ---------- contas de demonstração (ferramenta da prévia, escondida na faixa) ----------
+  var dlg = null, Yd = 0;
+  function linha(k) {
+    var c = F.CONTAS[k], resp = c.tipo == "resp";
+    return '<li><div><b>' + esc(c.nome) + '</b><span>' + esc(c.resumo) + '</span><code>' + (resp ? "CPF " : "RA ") + esc(numeroDe(k)) + '</code></div><button class="bt ln" type="button" data-acao="usar-demo" data-k="' + k + '">Usar esta conta</button></li>';
+  }
+  function montarDemo() {
+    dlg = document.getElementById("demo");
+    dlg.innerHTML = '<div class="demo-c"><div class="demo-h"><h2 id="t-demo">Contas de demonstração</h2><button class="demo-x" type="button" data-acao="fechar-demo" aria-label="Fechar">' + ic("x") + '</button></div>' +
+      '<p class="muted">Ferramenta da prévia. No portal real esta lista não existe: cada pessoa entra com o próprio CPF ou RA. "Usar esta conta" preenche a tela de entrada para você ver o login acontecer.</p>' +
+      '<h3>Responsáveis</h3><ul class="demo-l">' + DEMO_RESP.map(linha).join("") + '</ul><h3>Alunos</h3><ul class="demo-l">' + DEMO_ALUNO.map(linha).join("") + "</ul>" +
+      '<div class="demo-p"><button class="bt dc" type="button" data-acao="restaurar">Restaurar a prévia</button><a class="lk" href="https://portaldombosco.vercel.app/" target="_blank" rel="noopener">' + ic("externo") + 'Abrir o Portal da Equipe</a></div></div>';
+  }
+  function travar(on) {
+    var H = document.documentElement, st = document.body.style;
+    if (on) { Yd = scrollY; H.classList.add("demo-on"); st.position = "fixed"; st.top = (-Yd) + "px"; st.left = st.right = "0"; st.width = "100%"; }
+    else { H.classList.remove("demo-on"); st.position = st.top = st.left = st.right = st.width = ""; scrollTo({ top: Yd, behavior: "instant" }); }
+  }
+  F.ACOES.demo = function () {
+    montarDemo();
+    if (dlg.open) return;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    travar(true);
+    dlg.addEventListener("close", fechou, { once: true });
+  };
+  function fechou() { travar(false); }
+  F.ACOES["fechar-demo"] = function () { if (dlg && dlg.open) dlg.close(); };
+  document.addEventListener("click", function (e) { if (dlg && dlg.open && e.target === dlg) dlg.close(); });
+  F.ACOES["usar-demo"] = function (b) {
+    var k = b.dataset.k; F.ACOES["fechar-demo"]();
+    if (F.conta()) F.sairConta();
+    F.V.preencher = numeroDe(k);
+    if (location.hash == "" || location.hash == "#/" || location.hash == "#") F.render(); else F.ir("#/");
+  };
+  F.preencherEntrada = function () {
+    var v = F.V.preencher; if (!v) return; F.V.preencher = null;
+    var i = document.getElementById("l-id"), bt = document.getElementById("bt-continuar"); if (!i) return;
+    i.value = v; i.dispatchEvent(new Event("input"));
+    bt.classList.remove("pisca"); void bt.offsetWidth; bt.classList.add("pisca"); bt.focus({ preventScroll: true });
+    F.toast("Conta de demonstração preenchida. Toque em Continuar.");
+  };
 
   // ---------- aparelhos conectados (Minha conta) ----------
   function aparelhosIniciais() {
@@ -2324,15 +2422,8 @@ var R2 = (function () {
 
   // ---------- entrada ----------
   F.entrada = function () {
-    var C = F.CONTAS, cur = F.conta();
-    function card(k) {
-      var x = C[k], resp = x.tipo == "resp";
-      return '<a class="perfil' + (cur && cur.id == k ? " atual" : "") + '" href="#/entrar/' + k + '"><div class="top">' + F.av(x.nome, resp ? "c2" : x.tipo == "ex" ? "c3" : "c0") + "<div><b>" + esc(x.nome.split(" ").slice(0, resp ? 1 : 2).join(" ")) + "</b>" + F.st(x.tag, resp ? (x.tag == "Vínculo encerrado" ? "pe" : "al") : x.tipo == "ex" ? "in" : "ok") + "</div></div><p>" + esc(x.resumo) + '</p><span class="vai">Entrar' + ic("seta") + "</span></a>";
-    }
-    var r = document.getElementById("perfis-resp"), a = document.getElementById("perfis-aluno");
-    if (r) r.innerHTML = ["camila", "luciana", "andre", "renata"].map(card).join("");
-    if (a) a.innerHTML = ["al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(card).join("");
     F.aplicarTema(F.temaEscolhido());
+    if (F.preencherEntrada) F.preencherEntrada();
   };
 
   // ---------- ponte: o que chega do Portal da Equipe (#/chegou?d=) ----------

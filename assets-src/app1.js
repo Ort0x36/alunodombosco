@@ -26,6 +26,7 @@ var F = (function () {
     if (!id) return null;
     if (CONTAS[id]) return CONTAS[id];
     if (/^x-a\d+$/.test(id) && AL[id.slice(2)]) return DF.contaDe(AL[id.slice(2)]);
+    if (/^xa-a\d+$/.test(id) && AL[id.slice(3)]) { var al = AL[id.slice(3)], sg = TU[al.turma].seg; if (sg == "fund2" || sg == "medio" || sg == "prevest") return { id: id, tipo: "aluno", nome: al.nome, aluno: al.id, resumo: "", tag: "", maior: sg == "prevest" }; }
     return null;
   }
   if (!contaDeId(contaId)) contaId = null;
@@ -138,7 +139,7 @@ var F = (function () {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     fecharMenu();
     if (r.mod == "chegou") { var dest = api.chegou ? api.chegou(r.q.d) : "#/"; history.replaceState(null, "", location.pathname + location.search + dest); r = rota(); }
-    if (r.mod == "entrar" && api.telaLogin) {
+    if ((r.mod == "entrar" || r.mod == "primeiro-acesso") && api.telaLogin) {
       ent.hidden = true; app.hidden = false; body.className = "sem-perfil com-login";
       montarTopo(true); montarMenu(); montarAbas(true);
       app.innerHTML = '<div class="vista' + (reduz ? "" : " entra") + '">' + api.telaLogin(r) + "</div>";
@@ -226,7 +227,7 @@ var F = (function () {
   function montarMenu() {
     var r = rota(), box = document.getElementById("menu-itens"), c = conta(), h = "";
     if (!c) {
-      h = '<p class="mt">Entrar como</p><ul>' + ["camila", "luciana", "andre", "renata", "al-pedro", "al-mariana", "al-lucas", "ex-rafael"].map(function (k) { var x = CONTAS[k]; return '<li><a href="#/entrar/' + k + '">' + ic(x.tipo == "resp" ? "casa" : "mochila") + "<span>" + esc(x.nome.split(" ")[0]) + " (" + (x.tipo == "resp" ? esc(x.par.toLowerCase()) : x.tipo == "ex" ? "ex-aluno" : "aluno") + ")</span></a></li>"; }).join("") + "</ul>";
+      h = '<p class="mt">Acesso</p><ul><li><a href="#/">' + ic("conta") + '<span>Entrar</span></a></li><li><a href="#/primeiro-acesso">' + ic("info") + '<span>Primeiro acesso</span></a></li><li><a href="#/" data-acao="ajuda">' + ic("conversa") + '<span>Preciso de ajuda</span></a></li></ul><p class="mt">Prévia</p><ul><li><a href="#/" data-acao="demo">' + ic("lista") + "<span>Contas de demonstração</span></a></li></ul>";
     } else {
       h = '<div class="mconta">' + av(c.nome, c.tipo == "aluno" ? "c0" : "c2") + "<div><b>" + esc(c.nome) + "</b><small>" + (c.tipo == "resp" ? "Responsável" : c.tipo == "ex" ? "Ex-aluno, somente documentos" : "Aluno") + "</small></div></div>";
       itensMenu().forEach(function (g) {
