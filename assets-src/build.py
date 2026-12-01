@@ -29,14 +29,16 @@ def molde(estatico):
 LOGIN_ENTRADA = molde(True).replace("<!--CONTEUDO-->", (LG / "login-passo1.html").read_text(encoding="utf-8"))
 LOGIN_MOLDE_JS = "var LOGIN_MOLDE = " + json.dumps(molde(False)) + ";\n"
 LOGIN_CSS = (LG / "login-base.css").read_text(encoding="utf-8") + "\n" + (LG / f"login-{LOGIN_ESTILO}.css").read_text(encoding="utf-8")
-css = (HERE / "portal.css").read_text(encoding="utf-8").replace("/*ESCURO*/", escuro) + "\n" + LOGIN_CSS
+# design system comum (fonte única: sistema/ux/ds/, copiado sem mudança para assets-src/ds/): antes do portal.css
+DS_CSS = (HERE / "ds" / "ds.css").read_text(encoding="utf-8")
+css = DS_CSS + "\n" + (HERE / "portal.css").read_text(encoding="utf-8").replace("/*ESCURO*/", escuro) + "\n" + LOGIN_CSS
 assert "#" not in "".join(re.findall(r"\b(?:fill|stroke)=\"#", css)), "cor solta em atributo"
 I = {
  "MONO": pref(M["mono"], "dbh"),
  "MONO_INTRO": pref(M["intro"], "dbi"),
  "MONO_ENT": pref(M["ent"], "dbn"),
  "CSS": css,
- "JS": LOGIN_MOLDE_JS + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app6.js", "app4.js"]),
+ "JS": LOGIN_MOLDE_JS + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ["marca.js", "ds/ds.js", "icones.js", "dados-escola.js", "dados-familia.js", "app1.js", "app2.js", "app3.js", "app5.js", "app6.js", "app4.js"]),
 }
 t = (HERE / "index.src.html").read_text(encoding="utf-8")
 t = t.replace("{{SITE}}", SITE).replace("{{OG_VER}}", str(OG_VER)).replace("{{ROBOTS}}", '<meta name="robots" content="noindex">' if PREVIEW else "")

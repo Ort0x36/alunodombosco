@@ -72,12 +72,12 @@ var F = (function () {
   function av(n, cor, gr) { return '<span class="av ' + (cor || "c" + (DF.hashN(n) % 5)) + (gr ? " gr" : "") + '" aria-hidden="true">' + esc(ini(n)) + "</span>"; }
   function primeiro(n) { return String(n).split(" ")[0]; }
   function kid(id) { var a = AL[id]; return '<span class="kid ' + corFilho(id) + '"><span class="av" aria-hidden="true">' + esc(ini(a.nome)) + "</span>" + esc(primeiro(a.nome)) + "</span>"; }
-  var DS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], DSC = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  var DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"], DSC = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   var MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   function fd(iso) { if (!iso) return ""; var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1]; }
   function fdc(iso) { if (!iso) return ""; var p = iso.slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   function fdl(iso) { return DSC[DADOS.diaSemana(iso.slice(0, 10))] + ", " + fd(iso); }
-  function fext(iso) { var p = iso.split("-"); return DS[DADOS.diaSemana(iso)] + ", " + (+p[2]) + " de " + MES[+p[1] - 1]; }
+  function fext(iso) { var p = iso.split("-"); return DIAS[DADOS.diaSemana(iso)] + ", " + (+p[2]) + " de " + MES[+p[1] - 1]; }
   function difDias(iso) { return Math.round((Date.parse(iso.slice(0, 10) + "T12:00:00Z") - Date.parse(HOJE + "T12:00:00Z")) / 864e5); }
   function rel(iso) { var d = difDias(iso); return d == 0 ? "hoje" : d == 1 ? "amanhã" : d == -1 ? "ontem" : d > 1 ? "em " + d + " dias" : "há " + (-d) + " dias"; }
   function st(t, c) { return '<span class="st ' + (c || "") + '">' + esc(t) + "</span>"; }
