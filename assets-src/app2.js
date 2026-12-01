@@ -183,19 +183,20 @@ var R2 = (function () {
     if (w == 0 || w == 6 || ag >= fim) d = DADOS.addUteis(HOJE, 1);
     return { data: d, hoje: d == HOJE, w: DADOS.diaSemana(d) };
   }
-  F.tela("horario", "ambos", function () {
+  F.tela("horario", "ambos", function (r) {
     var a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), dd = diaAulas(a), ag = F.agora();
     var h = ph(ebFilho(a), "Horário", "Turma " + esc(t.nome) + ", " + esc(t.sala) + ". Horário fictício da prévia.");
     if (E.infantil) return h + '<section class="cx"><h2>Rotina do dia</h2><ul class="lista">' + E.rotina.map(function (x) { return '<li><span class="h">' + x[0] + "</span><div><span class=\"t\">" + esc(x[1]) + "</span></div></li>"; }).join("") + "</ul></section>";
-    var dia = E.grade[dd.w - 1];
-    h += '<section class="cx"><div class="cx-h"><h2>' + (dd.hoje ? "Hoje" : "Próximo dia de aula") + ", " + esc(F.fext(dd.data)) + '</h2></div><div class="hor">' + dia.map(function (disc, i) {
-      var hr = E.horas[i], cls = dd.hoje && ag >= hr[1] ? " foi" : dd.hoje && ag >= hr[0] && ag < hr[1] ? " agora" : "";
+    var esc1 = +r.q.d >= 1 && +r.q.d <= 5 ? +r.q.d : dd.w, ehDia = esc1 == dd.w, dia = E.grade[esc1 - 1];
+    h += '<div class="abas" role="group" aria-label="Dia da semana">' + DSEM.map(function (n, i) { return '<a href="#/horario?d=' + (i + 1) + '"' + (esc1 == i + 1 ? ' aria-current="page"' : "") + ">" + n + (i + 1 == dd.w ? (dd.hoje ? " (hoje)" : " (próximo)") : "") + "</a>"; }).join("") + "</div>";
+    h += '<section class="cx"><div class="cx-h"><h2>' + (ehDia ? (dd.hoje ? "Hoje" : "Próximo dia de aula") + ", " + esc(F.fext(dd.data)) : DSEM[esc1 - 1]) + '</h2></div><div class="hor">' + dia.map(function (disc, i) {
+      var hr = E.horas[i], vivo = ehDia && dd.hoje, cls = vivo && ag >= hr[1] ? " foi" : vivo && ag >= hr[0] && ag < hr[1] ? " agora" : "";
       var d = E.disc.filter(function (x) { return x.nome == disc; })[0] || {};
       return (i == 3 ? '<div class="int">Intervalo</div>' : "") + '<div class="aula' + cls + '"><span class="h">' + hr[0] + " a " + hr[1] + "</span><div><b>" + esc(disc) + "</b><small>" + esc(d.prof || "") + (cls == " agora" ? " · agora" : "") + "</small></div></div>";
     }).join("") + "</div></section>";
-    h += '<section class="cx"><div class="cx-h"><h2>Semana</h2></div><div style="overflow-x:auto"><table class="semana"><thead><tr><th style="width:92px">Horário</th>' + DSEM.map(function (n, i) { return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody>" + E.horas.map(function (hr, i) {
-      return "<tr><td class=\"h\">" + hr[0] + "</td>" + E.grade.map(function (dia, k) { return '<td class="' + (dd.w - 1 == k ? "hj" : "") + '">' + esc(dia[i]) + "</td>"; }).join("") + "</tr>";
-    }).join("") + "</tbody></table></div></section>";
+    h += '<section class="cx so-larga"><div class="cx-h"><h2>Semana</h2></div><table class="semana"><thead><tr><th style="width:92px">Horário</th>' + DSEM.map(function (n) { return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody>" + E.horas.map(function (hr, i) {
+      return "<tr><td class=\"h\">" + hr[0] + "</td>" + E.grade.map(function (d2, k) { return '<td class="' + (dd.w - 1 == k ? "hj" : "") + '">' + esc(d2[i]) + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table></section>";
     return h;
   });
 

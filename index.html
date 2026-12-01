@@ -430,7 +430,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .hor .int{padding:6px 14px;font-size:14px;color:var(--muted);font-weight:700}
 .semana{width:100%;border-collapse:separate;border-spacing:6px;font-size:15px;table-layout:fixed}
 .semana th{font-size:14px;color:var(--muted);text-align:left;padding:4px 8px}
-.semana td{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;vertical-align:top;font-weight:600;overflow-wrap:anywhere}
+.semana td{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;vertical-align:top;font-weight:600;hyphens:auto}
+@media (max-width:899px){.so-larga{display:none}}
 .semana td.hj{border-color:var(--brand);background:var(--surface-2)}
 .semana td.h{background:transparent;border:0;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;padding-left:0}
 
@@ -448,7 +449,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 
 /* carteirinha */
 .cart{position:relative;overflow:hidden;max-width:420px;border-radius:24px;padding:22px;background:var(--deep);color:var(--on-deep);display:grid;gap:14px;box-shadow:var(--sh)}
-.cart:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:22px solid var(--cta);opacity:.85}
+.cart:before{content:"";position:absolute;right:-58px;top:-66px;width:130px;height:130px;border-radius:50%;border:16px solid var(--cta);opacity:.9}
 .cart>*{position:relative}
 .cart .cab{display:flex;gap:10px;align-items:center}
 .cart .cab svg{width:52px;height:36px}
@@ -457,7 +458,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .cart .pess{display:flex;gap:14px;align-items:center}
 .cart .pess .av{width:72px;height:72px;font-size:26px}
 .cart .pess b{display:block;font-size:20px;line-height:1.2}
-.cart .pess span{display:block;color:var(--deep-muted);font-size:15px}
+.cart .pess>div>span{display:block;color:var(--deep-muted);font-size:15px}
 .cart .qr{display:flex;gap:14px;align-items:center}
 .cart .qr .qrb{background:#fff;border-radius:12px;padding:8px;flex:none}
 .cart .qr svg{width:116px;height:116px}
@@ -1119,9 +1120,18 @@ var DADOS_FAMILIA = (function () {
     D.forEach(function (d) { for (var k = 0; k < d[1]; k++) slots.push(d[0]); });
     while (slots.length < n * 5) slots.push(D[0][0]);
     for (var i = slots.length - 1; i > 0; i--) { var j = Math.floor(Rt() * (i + 1)), x = slots[i]; slots[i] = slots[j]; slots[j] = x; }
-    E.grade = [0, 1, 2, 3, 4].map(function (dd) { return slots.slice(dd * n, dd * n + n); });
-    // aulas duplas lado a lado ficam mais naturais: junta repetidas do mesmo dia
-    E.grade.forEach(function (dia) { dia.sort(function (p, q) { return dia.indexOf(p) - dia.indexOf(q); }); });
+    // distribui: no máximo 2 aulas da mesma matéria por dia; as duas ficam lado a lado (aula dupla)
+    var dias = [[], [], [], [], []], ini = Math.floor(Rt() * 5);
+    slots.forEach(function (sd, k) {
+      for (var tt = 0; tt < 10; tt++) {
+        var di = (ini + k + tt) % 5, dd = dias[di];
+        var rep = dd.filter(function (x) { return x == sd; }).length;
+        if (dd.length < n && rep < 2) { dd.push(sd); return; }
+      }
+      for (var q = 0; q < 5; q++) if (dias[q].length < n) { dias[q].push(sd); return; }
+    });
+    dias.forEach(function (dd) { var ordem = []; dd.forEach(function (x) { if (ordem.indexOf(x) < 0) ordem.push(x); }); dd.sort(function (p1, p2) { return ordem.indexOf(p1) - ordem.indexOf(p2); }); });
+    E.grade = dias;
     // provas do 4º bimestre: uma por dia útil, começando 3 dias úteis atrás
     var prov = E.disc.filter(function (d) { return d.nome != "Educação Física" && d.nome != "Arte"; });
     var dia0 = subUteis(HOJE, 3), w0 = diaSemana(HOJE);
@@ -1677,19 +1687,20 @@ var R2 = (function () {
     if (w == 0 || w == 6 || ag >= fim) d = DADOS.addUteis(HOJE, 1);
     return { data: d, hoje: d == HOJE, w: DADOS.diaSemana(d) };
   }
-  F.tela("horario", "ambos", function () {
+  F.tela("horario", "ambos", function (r) {
     var a = F.filho(), E = F.escolar(a), t = F.turmaDe(a), dd = diaAulas(a), ag = F.agora();
     var h = ph(ebFilho(a), "Horário", "Turma " + esc(t.nome) + ", " + esc(t.sala) + ". Horário fictício da prévia.");
     if (E.infantil) return h + '<section class="cx"><h2>Rotina do dia</h2><ul class="lista">' + E.rotina.map(function (x) { return '<li><span class="h">' + x[0] + "</span><div><span class=\"t\">" + esc(x[1]) + "</span></div></li>"; }).join("") + "</ul></section>";
-    var dia = E.grade[dd.w - 1];
-    h += '<section class="cx"><div class="cx-h"><h2>' + (dd.hoje ? "Hoje" : "Próximo dia de aula") + ", " + esc(F.fext(dd.data)) + '</h2></div><div class="hor">' + dia.map(function (disc, i) {
-      var hr = E.horas[i], cls = dd.hoje && ag >= hr[1] ? " foi" : dd.hoje && ag >= hr[0] && ag < hr[1] ? " agora" : "";
+    var esc1 = +r.q.d >= 1 && +r.q.d <= 5 ? +r.q.d : dd.w, ehDia = esc1 == dd.w, dia = E.grade[esc1 - 1];
+    h += '<div class="abas" role="group" aria-label="Dia da semana">' + DSEM.map(function (n, i) { return '<a href="#/horario?d=' + (i + 1) + '"' + (esc1 == i + 1 ? ' aria-current="page"' : "") + ">" + n + (i + 1 == dd.w ? (dd.hoje ? " (hoje)" : " (próximo)") : "") + "</a>"; }).join("") + "</div>";
+    h += '<section class="cx"><div class="cx-h"><h2>' + (ehDia ? (dd.hoje ? "Hoje" : "Próximo dia de aula") + ", " + esc(F.fext(dd.data)) : DSEM[esc1 - 1]) + '</h2></div><div class="hor">' + dia.map(function (disc, i) {
+      var hr = E.horas[i], vivo = ehDia && dd.hoje, cls = vivo && ag >= hr[1] ? " foi" : vivo && ag >= hr[0] && ag < hr[1] ? " agora" : "";
       var d = E.disc.filter(function (x) { return x.nome == disc; })[0] || {};
       return (i == 3 ? '<div class="int">Intervalo</div>' : "") + '<div class="aula' + cls + '"><span class="h">' + hr[0] + " a " + hr[1] + "</span><div><b>" + esc(disc) + "</b><small>" + esc(d.prof || "") + (cls == " agora" ? " · agora" : "") + "</small></div></div>";
     }).join("") + "</div></section>";
-    h += '<section class="cx"><div class="cx-h"><h2>Semana</h2></div><div style="overflow-x:auto"><table class="semana"><thead><tr><th style="width:92px">Horário</th>' + DSEM.map(function (n, i) { return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody>" + E.horas.map(function (hr, i) {
-      return "<tr><td class=\"h\">" + hr[0] + "</td>" + E.grade.map(function (dia, k) { return '<td class="' + (dd.w - 1 == k ? "hj" : "") + '">' + esc(dia[i]) + "</td>"; }).join("") + "</tr>";
-    }).join("") + "</tbody></table></div></section>";
+    h += '<section class="cx so-larga"><div class="cx-h"><h2>Semana</h2></div><table class="semana"><thead><tr><th style="width:92px">Horário</th>' + DSEM.map(function (n) { return "<th>" + n + "</th>"; }).join("") + "</tr></thead><tbody>" + E.horas.map(function (hr, i) {
+      return "<tr><td class=\"h\">" + hr[0] + "</td>" + E.grade.map(function (d2, k) { return '<td class="' + (dd.w - 1 == k ? "hj" : "") + '">' + esc(d2[i]) + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table></section>";
     return h;
   });
 

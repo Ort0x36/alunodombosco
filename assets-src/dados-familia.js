@@ -72,9 +72,18 @@ var DADOS_FAMILIA = (function () {
     D.forEach(function (d) { for (var k = 0; k < d[1]; k++) slots.push(d[0]); });
     while (slots.length < n * 5) slots.push(D[0][0]);
     for (var i = slots.length - 1; i > 0; i--) { var j = Math.floor(Rt() * (i + 1)), x = slots[i]; slots[i] = slots[j]; slots[j] = x; }
-    E.grade = [0, 1, 2, 3, 4].map(function (dd) { return slots.slice(dd * n, dd * n + n); });
-    // aulas duplas lado a lado ficam mais naturais: junta repetidas do mesmo dia
-    E.grade.forEach(function (dia) { dia.sort(function (p, q) { return dia.indexOf(p) - dia.indexOf(q); }); });
+    // distribui: no máximo 2 aulas da mesma matéria por dia; as duas ficam lado a lado (aula dupla)
+    var dias = [[], [], [], [], []], ini = Math.floor(Rt() * 5);
+    slots.forEach(function (sd, k) {
+      for (var tt = 0; tt < 10; tt++) {
+        var di = (ini + k + tt) % 5, dd = dias[di];
+        var rep = dd.filter(function (x) { return x == sd; }).length;
+        if (dd.length < n && rep < 2) { dd.push(sd); return; }
+      }
+      for (var q = 0; q < 5; q++) if (dias[q].length < n) { dias[q].push(sd); return; }
+    });
+    dias.forEach(function (dd) { var ordem = []; dd.forEach(function (x) { if (ordem.indexOf(x) < 0) ordem.push(x); }); dd.sort(function (p1, p2) { return ordem.indexOf(p1) - ordem.indexOf(p2); }); });
+    E.grade = dias;
     // provas do 4º bimestre: uma por dia útil, começando 3 dias úteis atrás
     var prov = E.disc.filter(function (d) { return d.nome != "Educação Física" && d.nome != "Arte"; });
     var dia0 = subUteis(HOJE, 3), w0 = diaSemana(HOJE);
