@@ -2860,6 +2860,13 @@ var R2 = (function () {
   }
   function raDe(c) { return c.tipo == "ex" ? F.DF.EX.mat : F.AL[c.aluno].mat; }
   function mascaraCpf(c) { var x = cpfFicticio(c.nome); return x.slice(0, 4) + "•••.•••-" + x.slice(-2); }
+  // CPF antigo de demonstração ("-00"): ao sair do campo, vira o número novo da mesma pessoa, antes da validação
+  // do DS (que acusaria "os dígitos não batem" e deslocaria o botão). Ouvinte em captura, roda antes do DS.
+  document.addEventListener("focusout", function (e) {
+    var i = e.target; if (!i || i.id != "l-id") return;
+    var d = so(i.value); if (d.length != 11 || DS.cpfValido(d)) return;
+    DEMO_RESP.forEach(function (k) { var n = cpfFicticio(F.CONTAS[k].nome); if (so(n).slice(0, 9) == d.slice(0, 9)) i.value = n; });
+  }, true);
   F.FORMS.identificar = function (f) {
     var d = so(f.id.value), achou = null;
     function erro(m) { DS.erroCampo(f, "id", m); }
