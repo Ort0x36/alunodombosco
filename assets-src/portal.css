@@ -606,3 +606,9 @@ body.menu-on .inst{display:none!important}
 .ios-share{display:inline-block;width:22px;height:22px;vertical-align:-5px;color:#0A84FF}
 [data-tema="escuro"] .ios-share{color:#5EB1FF}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .ios-share{color:#5EB1FF}}
+
+/* sem rodapé de página (pedido do Wendel, 01/12/2026): o crédito fica no fim do menu e em Minha conta */
+.cred-conta{font-size:15px;color:var(--muted);text-align:center}
+.cred-conta a{color:var(--brand);display:inline-block;padding:10px 0;text-underline-offset:3px}
+/* cartões lado a lado não esticam até a altura do vizinho (achado no Portal da Equipe, 01/12/2026) */
+.grade,.filhos-hoje{align-items:start}

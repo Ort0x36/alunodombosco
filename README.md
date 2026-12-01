@@ -77,3 +77,7 @@ O login fica isolado em `assets-src/login/`: `login-base.css` (formulário, igua
 ## App instalável (PWA)
 
 `manifest.webmanifest`, `sw.js` e `offline.html` são gerados pelo `build.py`; os ícones, pelo `assets-src/make_icons.py`. O aviso "Instalar" (uma vez, depois do primeiro login) e o bloco de Minha conta ficam em `assets-src/app6.js`. Detalhes e estratégia de cache: `sistema/login-opcoes/PWA.md`.
+
+## Sem rodapé de página
+
+Pedido do Wendel (01/12/2026): sem o rodapé de página, nem no login nem dentro do portal. O crédito "Website by Sentiero AI" (instagram.com/wxrtiz) fica no fim do menu e no fim de Minha conta, e "Prévia com dados fictícios" fica na faixa do topo. O `dispositivos.py` acusa "credito" e "rodapeCoberto" por isso: é esperado neste portal. A tela de login ocupa a altura exata da tela (`100dvh`, com `100vh` de reserva) e não rola no computador.

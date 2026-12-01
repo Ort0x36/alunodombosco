@@ -660,6 +660,12 @@ body.menu-on .inst{display:none!important}
 [data-tema="escuro"] .ios-share{color:#5EB1FF}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .ios-share{color:#5EB1FF}}
 
+/* sem rodapé de página (pedido do Wendel, 01/12/2026): o crédito fica no fim do menu e em Minha conta */
+.cred-conta{font-size:15px;color:var(--muted);text-align:center}
+.cred-conta a{color:var(--brand);display:inline-block;padding:10px 0;text-underline-offset:3px}
+/* cartões lado a lado não esticam até a altura do vizinho (achado no Portal da Equipe, 01/12/2026) */
+.grade,.filhos-hoje{align-items:start}
+
 /* LOGIN: conteúdo do formulário. Igual nos estilos 1 e 3 (só o layout em volta muda). Cores só por token. */
 .tela-login main,.com-login main{padding:0}
 .tela-login .entrada,.com-login .vista{max-width:none;display:block}
@@ -703,7 +709,9 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-fm .lk{justify-self:center}
 
 /* LOGIN, estilo 1 "Dividida com a marca": painel marinho com a marca à esquerda, formulário limpo à direita. */
-.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 48px)}
+.lg-1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - var(--th,48px));min-height:calc(100dvh - var(--th,48px))}
+/* telas baixas de computador: tudo cabe sem rolar */
+@media (min-width:900px) and (max-height:820px){.lg-pn{padding:28px 48px;gap:18px}.lg-esp{min-height:60px}.lg-dir{padding:24px 32px}.lg-fm,.lg-form{gap:14px}.lg-ola h2{font-size:34px}.lg-nota{display:none}.lg-tt h1{font-size:clamp(40px,4.2vw,56px)}}
 .lg-pn{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);padding:44px 56px;display:flex;flex-direction:column;gap:28px;min-width:0}
 [data-tema="escuro"] .lg-pn{background:#08122A}
 @media (prefers-color-scheme:dark){:root:not([data-tema="claro"]) .lg-pn{background:#08122A}}
@@ -726,7 +734,7 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
 .lg-tt h1{color:#fff;font-size:clamp(44px,4.6vw,64px);line-height:.98}
 .lg-tt h1 em{font-style:normal;color:#FF9B3D}
 .lg-tt .lead{color:var(--deep-muted);font-size:18px;line-height:1.55;max-width:44ch}
-.lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA}
+.lg-cr{position:relative;z-index:2;font-size:14px;color:#AFC0DA;text-align:left;align-self:flex-start}
 .lg-dir{background:var(--surface);display:grid;place-items:center;padding:48px 32px;min-width:0}
 @media (min-width:900px){.tela-login header{display:none}}
 @media (max-width:899px){
@@ -740,6 +748,8 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
  .lg-agua{width:240px;right:-60px;bottom:-40px}
  .lg-dir{padding:28px 20px 36px;place-items:start center}
 }
+@media (min-width:900px) and (max-height:760px){.lg-dir{padding:14px 32px}.lg-quem h2,.lg-ola h2{font-size:30px}.lg-quem .av.gr{width:52px;height:52px;font-size:19px}.aviso-sim{padding:8px 12px;font-size:14px}.lg-fm .lk{min-height:40px;padding:8px 0}}
+@media (max-width:899px){.lg-tema{display:none}}
 
 /* abertura com a marca (modelo abertura-marca.html): o monograma monta e uma mochila atravessa a barra */
 :root{--in-fundo:#0B1F49;--in-cor:#fff;--in-destaque:#FF891C}
@@ -835,13 +845,6 @@ input.cod{font:700 30px/1 var(--f-tt);letter-spacing:.3em;text-align:center}
  </main>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Atalhos"></nav>
-<footer><div class="fw">
- <p class="rod-av">Prévia com dados fictícios. Notas e frequência reais vêm do diário oficial da escola; cobranças, da educbank; atividades, do AVA do sistema de ensino. O portal mostra tudo num lugar só, sem substituir nenhum deles.</p>
- <div class="rod-fim">
-  <p>&copy; 2026 Colégio Dom Bosco Vila Matilde · Portal do Aluno e da Família</p>
-  <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
- </div>
-</div></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 var LOGIN_MOLDE = "<div class=\"lg lg-1\">\n <aside class=\"lg-pn hero\">\n  <a class=\"lg-marca\" href=\"#/\" aria-label=\"Portal Dom Bosco, Aluno e Fam\u00edlia: entrada\"><svg  viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"lpj4d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5CC9C6\"/><stop offset=\"1\" stop-color=\"#9BE6E3\"/></linearGradient><linearGradient id=\"lpj4b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF891C\"/><stop offset=\"1\" stop-color=\"#FFB21C\"/></linearGradient></defs><path fill=\"url(#lpj4b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#lpj4d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#FF891C\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg><span><b>Portal Dom Bosco</b><small>Aluno e Fam\u00edlia</small></span></a>\n  <svg class=\"lg-agua\" viewBox=\"0 0 132 92\" aria-hidden=\"true\"><defs><linearGradient id=\"laj5d\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient><linearGradient id=\"laj5b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#fff\"/></linearGradient></defs><path fill=\"url(#laj5b)\" d=\"M72 6h24c13 0 21 7 21 18 0 7-3.5 12-9 14.5 7.5 2.5 12 8.5 12 17 0 13-9.5 21-24 21H66l5-14h23c5.5 0 8.5-2.8 8.5-7.3S99.5 48 94 48H80l4.5-12H93c4.6 0 7.2-2.4 7.2-6.2S97.6 24 93 24H66z\"/><path fill=\"url(#laj5d)\" d=\"M20 6h37c22 0 36 15 36 37.5S79 82 57 82H36l6.5-15H56c13 0 20.5-9.5 20.5-23.5S69 21 56 21H14z\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 48l12 13L52 28\"/></svg>\n  <svg class=\"lg-visto\" viewBox=\"0 0 560 360\" aria-hidden=\"true\"><defs><radialGradient id=\"lg-gl-j\"><stop offset=\"0\" stop-color=\"#FFB21C\"/><stop offset=\".35\" stop-color=\"#FF891C\" stop-opacity=\".9\"/><stop offset=\"1\" stop-color=\"#FF891C\" stop-opacity=\"0\"/></radialGradient></defs><path class=\"tr\" d=\"M40 200l110 112L516 44\"/><path class=\"tr2\" d=\"M40 200l110 112L516 44\"/><circle class=\"brilho\" cx=\"516\" cy=\"44\" r=\"40\" fill=\"url(#lg-gl-j)\"/><circle class=\"brilho\" cx=\"516\" cy=\"44\" r=\"9\" fill=\"#FFF3D1\"/></svg>\n  <div class=\"lg-esp\"></div>\n  <div class=\"lg-tt\"><span class=\"eb\">Col\u00e9gio Dom Bosco Vila Matilde</span>\n   <h1><span class=\"w\">A</span> <span class=\"w\">escola</span> <span class=\"w\">de</span> <span class=\"w\">cada</span> <span class=\"w\">um,</span><br><span class=\"w\">no</span> <span class=\"w\"><em>celular</em>.</span></h1>\n   <p class=\"lead\">Notas, frequ\u00eancia, avisos e o que precisa de voc\u00ea. Cada pessoa v\u00ea s\u00f3 o que \u00e9 seu.</p></div>\n  <p class=\"lg-cr\">&copy; 2026 Col\u00e9gio Dom Bosco Vila Matilde</p>\n </aside>\n <div class=\"lg-dir\"><div class=\"lg-fm\"><!--CONTEUDO--></div></div>\n</div>\n";
@@ -1636,7 +1639,7 @@ var F = (function () {
     if (window.ResizeObserver) new ResizeObserver(alt).observe(topo);
     // a barra de abas some quando o rodapé aparece (não cobre o crédito)
     var bar = document.getElementById("tabbar"), ft = document.querySelector("body>footer");
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle("some", e.isIntersecting); }); }, { rootMargin: "0px 0px -10px 0px" }).observe(ft);
+    if (ft && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle("some", e.isIntersecting); }); }, { rootMargin: "0px 0px -10px 0px" }).observe(ft);
   }
 
   // ---------- abertura com a marca (modelo abertura-marca.html) ----------
@@ -2243,6 +2246,7 @@ var R2 = (function () {
     }
     if (F.blocoInstalar) h += F.blocoInstalar();
     h += '<section class="cx"><div class="tema-bloco"><span class="rot" id="rot-tema-c">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-c" data-tema-sel></div></div></section>';
+    h += '<p class="cred-conta">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>';
     F.aoRender(function () { F.aplicarTema(F.temaEscolhido()); });
     return h;
   });

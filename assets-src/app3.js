@@ -313,6 +313,7 @@
     }
     if (F.blocoInstalar) h += F.blocoInstalar();
     h += '<section class="cx"><div class="tema-bloco"><span class="rot" id="rot-tema-c">Aparência</span><div class="tema" role="group" aria-labelledby="rot-tema-c" data-tema-sel></div></div></section>';
+    h += '<p class="cred-conta">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>';
     F.aoRender(function () { F.aplicarTema(F.temaEscolhido()); });
     return h;
   });

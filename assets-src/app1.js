@@ -270,7 +270,7 @@ var F = (function () {
     if (window.ResizeObserver) new ResizeObserver(alt).observe(topo);
     // a barra de abas some quando o rodapé aparece (não cobre o crédito)
     var bar = document.getElementById("tabbar"), ft = document.querySelector("body>footer");
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle("some", e.isIntersecting); }); }, { rootMargin: "0px 0px -10px 0px" }).observe(ft);
+    if (ft && "IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle("some", e.isIntersecting); }); }, { rootMargin: "0px 0px -10px 0px" }).observe(ft);
   }
 
   // ---------- abertura com a marca (modelo abertura-marca.html) ----------
