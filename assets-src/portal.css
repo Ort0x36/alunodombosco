@@ -62,7 +62,7 @@ header .hd{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px
 @media (min-width:981px){.hd .tema{display:inline-flex}}
 
 /* seletor de tema (Claro, Escuro, Sistema) */
-.tema{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.tema{display:inline-flex;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
 .tema button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
 .tema button svg{width:18px;height:18px;flex:none}
 .tema button[aria-pressed="true"]{background:var(--surface);color:var(--brand);box-shadow:0 0 0 1.5px var(--brand)}
@@ -98,15 +98,20 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu.on{opacity:1;visibility:visible}
 .menu ul{list-style:none;margin:0;padding:0}
 html.menu-on,body.menu-on{overflow:hidden}
-body.menu-on header{position:fixed;left:0;right:0;top:0;z-index:31}
+/* só o topo do site: o cabeçalho de cada tela (.ph) também é um <header> e cobria o menu e o botão de fechar */
+body.menu-on #hd{position:fixed;left:0;right:0;top:0;z-index:31}
+/* com o menu aberto, a troca de filho (que fica logo abaixo do topo) cobria o começo do menu */
+body.menu-on.com-resp .filhos{display:none}
 body.menu-on .tabbar,body.menu-on #toast{display:none!important}
 @media (max-width:980px){header nav{display:none}.menu-bt{display:inline-flex}}
 .menu .mt{font:700 14px/1.2 var(--f-tx);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-txt);margin:16px 0 4px}
-.menu li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:2px 0;border-radius:12px;font-weight:600;color:var(--text);text-decoration:none}
-.menu li a svg{width:22px;height:22px;flex:none;color:var(--teal-txt)}
+.menu li a:not(.ds-bt){display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:2px 0;border-radius:12px;font-weight:600;color:var(--text);text-decoration:none}
+.menu li a:not(.ds-bt) svg{width:22px;height:22px;flex:none;color:var(--teal-txt)}
 .menu li a .n{margin-left:auto;min-width:28px;height:26px;padding:0 8px;border-radius:13px;background:var(--warn-f);color:var(--warn-t);font-size:14px;font-weight:700;display:inline-grid;place-items:center}
-.menu li a:hover{background:var(--bg)}
+.menu li a:not(.ds-bt):hover{background:var(--bg)}
 .menu li a[aria-current="page"]{background:var(--surface-2);color:var(--brand);box-shadow:inset 4px 0 0 var(--cta)}
+/* Sair no fim do menu: o botão de saída do DS (vermelho vem dele), separado das telas */
+.menu li.li-sair{margin-top:12px}
 .menu .mconta{display:flex;gap:12px;align-items:center;padding:6px 0 14px;border-bottom:1px solid var(--line)}
 .menu .mconta>div{display:grid;min-width:0}
 .menu .mconta b{font-size:16px}
@@ -119,7 +124,7 @@ body.menu-on .tabbar,body.menu-on #toast{display:none!important}
  .com-perfil .casca{display:grid;grid-template-columns:var(--lado) minmax(0,1fr);align-items:start}
  .com-perfil .menu{position:sticky;top:var(--th,98px);height:calc(100vh - var(--th,98px));opacity:1;visibility:visible;border-right:1px solid var(--line);padding:16px 16px 24px;z-index:1}
  .com-perfil .menu .mconta,.com-perfil .menu .mtema{display:none}
- .com-perfil .menu li a{min-height:44px;padding:8px 12px}
+ .com-perfil .menu li a:not(.ds-bt){min-height:44px;padding:8px 12px}
  .com-perfil .menu .mt{margin:12px 0 2px}
  .sem-perfil .menu{display:none}
  .com-perfil>footer{margin-left:var(--lado)}
@@ -179,7 +184,7 @@ main{min-width:0;padding:22px 16px 40px;outline:none}
 .bt.on{box-shadow:inset 0 0 0 2px currentColor}
 .lk svg{width:20px;height:20px;flex:none}
 .lk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--teal-txt);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:16px;display:inline-flex;align-items:center;gap:6px}
-.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:640px){.acoes>.bt{flex:1 1 auto}}
 
 /* etiquetas */
@@ -197,7 +202,7 @@ main{min-width:0;padding:22px 16px 40px;outline:none}
 .kid.c1{background:var(--c1f);color:var(--c1t)}.kid.c2{background:var(--c2f);color:var(--c2t)}.kid.c3{background:var(--c3f);color:var(--c3t)}.kid.c4{background:var(--c4f);color:var(--c4t)}
 
 /* abas */
-.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.abas{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;-webkit-overflow-scrolling:touch}
 .abas::-webkit-scrollbar{display:none}
 .abas a,.abas button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-weight:700;font-size:15px;color:var(--brand);text-decoration:none;cursor:pointer;white-space:nowrap}
 .abas [aria-current="page"],.abas [aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
@@ -294,13 +299,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .secao-t{display:flex;align-items:center;gap:10px}
 .secao-t .n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--cta);color:var(--on-cta);font:700 16px/1 var(--f-tx)}
 .pend{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.pi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);position:relative;overflow:hidden;transition:opacity .35s,transform .35s}
+.pi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh);position:relative;overflow:hidden;transition:opacity .35s,transform .35s}
 .pi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cta)}
 .pi.k-oc:before{background:var(--danger-t)}.pi.k-ev:before{background:var(--teal-txt)}.pi.k-av:before{background:var(--brand)}.pi.k-aut:before{background:var(--warn-t)}.pi.k-ped:before{background:var(--ok)}
 .pi>.ic{grid-row:span 3}
 .pi .tit{font-weight:700;font-size:17px;line-height:1.35}
 .pi .tx{font-size:15px;color:var(--muted);line-height:1.45}
-.pi .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pi .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pi .acoes{grid-column:2}
 @media (max-width:520px){.pi{grid-template-columns:minmax(0,1fr)}.pi>.ic{display:none}.pi .acoes{grid-column:1}}
 .pi.sai{opacity:0;transform:translateX(30px)}
@@ -351,7 +356,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .js .fq-tr i.pre{transform:scaleX(0)}
 .fq-tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);text-decoration:none}
 .fq-tr u.lim{background:var(--danger-t);width:3px}
-.fq-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.fq-leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted)}
 
 /* notas */
 .notas{width:100%;border-collapse:collapse;font-size:16px}
@@ -366,14 +371,18 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 @media (max-width:760px){
  .notas thead{display:none}
  .notas,.notas tbody,.notas tr,.notas td{display:block;width:100%}
- .notas tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:var(--surface);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .notas tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--surface);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr);gap:4px 8px}
  .notas td{border:0;padding:4px 0;text-align:center}
- .notas td.disc{grid-column:1/-1;text-align:left;font-weight:700;font-size:17px}
+ .notas td.disc{grid-column:1/4;grid-row:1;text-align:left;font-weight:700;font-size:17px}
  .notas td.n:before{content:attr(data-r);display:block;font-size:14px;color:var(--muted);font-weight:700}
- .notas td.mm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:8px;text-align:left}
- .notas td.mm:before{content:"Média do ano";font-size:15px;color:var(--muted);font-weight:700}
- .notas td.b4{grid-column:1/-1;display:flex;gap:10px;align-items:center;text-align:left}
- .notas td.b4:before{display:inline!important}
+ .notas td.mm{grid-column:4;grid-row:1;display:grid;justify-items:end;align-content:start;gap:2px;text-align:right}
+ .notas td.mm:before{content:"Média";font-size:14px;color:var(--muted);font-weight:700}
+ .notas td.b4{text-align:center}
+ .notas td.b4 .esp{font-size:14px;padding:2px 6px}
+}
+@media (max-width:379px){
+ .notas tr{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);padding:10px;gap:4px 6px}
+ .notas td.b4 .esp{padding:2px 4px}
 }
 
 /* horário */
@@ -394,7 +403,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 
 /* provas e agenda */
 .evs{display:grid;gap:12px}
-.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
 .ev .data{grid-row:span 4;width:64px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;text-align:center;padding:8px 4px;align-self:start}
 .ev .data b{font:700 30px/1 var(--f-tt);color:var(--brand)}
 .ev .data small{font-size:14px;font-weight:700;color:var(--accent-txt);text-transform:uppercase}
@@ -433,7 +442,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .doc .cod{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
 
 /* passos (rematrícula) */
-.passos{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.passos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .passos li{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:10px;background:var(--ne-f);color:var(--ne-t);font-size:15px;font-weight:700}
 .passos li.feito{background:var(--ok-f);color:var(--ok-t)}
 .passos li.atual{background:var(--brand);color:var(--on-brand)}
@@ -453,7 +462,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 /* ---------- entrada ---------- */
 .entrada{max-width:1180px;margin:0 auto;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 .vista{grid-template-columns:minmax(0,1fr)}
-.hero{display:grid;gap:24px;align-items:center}
+/* sem align-items:center: o .hero hoje é só o painel do login, e o center tirava o texto da coluna do logo (bug do Wendel a 1900 px) */
+.hero{display:grid;gap:24px}
 @media (min-width:980px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 .hero .tx{display:grid;gap:14px}
 .hero h1{font-size:clamp(40px,6.2vw,64px);line-height:.98}
@@ -557,11 +567,11 @@ svg.ii{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 .acoes-lista .t{flex:1;min-width:0}
 .acoes-lista .vai-s{width:20px;height:20px;color:var(--teal-txt);flex:none}
 
-.faixa{flex-wrap:wrap;gap:6px 14px;padding:4px 16px}
+.faixa{flex-wrap:wrap;gap:8px 14px;padding:4px 16px}
 .faixa>span{display:inline-flex;align-items:center;gap:8px}
 .fx-c{display:none}
 @media (max-width:400px){.fx-l{display:none}.fx-c{display:inline}}
-@media (max-width:359px){.faixa{padding:4px 8px;gap:6px}.faixa:before{display:none}.demo-bt{padding:4px 8px}}
+@media (max-width:359px){.faixa{padding:4px 8px;gap:8px}.faixa:before{display:none}.demo-bt{padding:4px 8px}}
 .demo-bt{min-height:40px;padding:4px 12px;border:1px solid var(--deep-line);border-radius:10px;background:transparent;color:var(--on-deep);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .demo-bt:hover{background:var(--deep-line)}
 .js .bt.pisca{animation:pisca 1s ease-out 1}
@@ -623,3 +633,30 @@ body.menu-on .inst{display:none!important}
 @media (max-width:639px){.ph .ph-a{width:100%}.ph .ph-a .ds-bt{width:100%;min-height:56px}}
 /* o aviso "Instalar" é de quem já entrou: nunca fica por cima do login (achado depois de Restaurar e de Sair) */
 .tela-login .inst{display:none!important}
+
+/* ---------- rodada "nada colado, pouca rolagem" (QUALIDADE.md, Portais e modo escuro) ---------- */
+/* grupos de botões e etiquetas: ds-grupo (gap de 8 px nas linhas e nas colunas); as abas continuam numa linha que rola de lado */
+.abas .ab-n{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:var(--surface-2);color:var(--text);font-size:14px;font-weight:700}
+.abas [aria-current="page"] .ab-n{background:var(--on-brand);color:var(--brand)}
+.mais-l{margin-top:14px;justify-content:flex-start}
+.sub-l{font-size:20px;margin:22px 0 10px}
+/* linha destacada (ponte, ?ir=): respiro igual dos dois lados, não só do lado da faixa */
+.lista>li.realce,.acomp li.realce{padding-inline:14px;border-radius:12px}
+/* O que você precisa?: agrupado por assunto, duas colunas também no celular */
+.prec-g{margin-top:18px}
+.prec-g>h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-txt);margin:0 0 8px}
+.prec-g[hidden]{display:none}
+@media (max-width:759px){
+ .acoes-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .acoes-lista a{gap:10px;min-height:64px;padding:10px 12px;font-size:15px;line-height:1.25}
+ .acoes-lista .ic{width:36px;height:36px;flex:none}
+ .acoes-lista .vai-s{display:none}
+}
+/* menu do celular: itens em duas colunas por grupo; Sair ocupa a linha toda, no fim */
+@media (max-width:980px){
+ .menu ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .menu li a:not(.ds-bt){margin:0;min-height:52px;padding:8px 10px;gap:8px;font-size:15px;line-height:1.2;border:1px solid var(--line)}
+ .menu li a:not(.ds-bt) svg{width:20px;height:20px}
+ .menu li a .n{min-width:24px;height:24px;padding:0 6px}
+ .menu li.li-sair{grid-column:1/-1}
+}

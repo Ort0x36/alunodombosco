@@ -79,6 +79,25 @@ var R2 = (function () {
   // ---------- peças de tela ----------
   // acao (opcional): a ação principal da tela no cabeçalho (FA4, FA5), um DS.botao
   function ph(eb, t, sub, acao) { return '<header class="ph' + (acao ? " ph-com-acao" : "") + '"><div class="ph-t"><span class="eb">' + esc(eb) + "</span><h1>" + esc(t) + "</h1>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + "</div>" + (acao ? '<div class="ph-a">' + acao + "</div>" : "") + "</header>"; }
+  // ---------- listas longas (QUALIDADE.md, "Lista longa demais para rolar") ----------
+  // abrem no que importa agora, com abas de contagem; depois de 20 itens, "Mostrar mais"
+  var POR_VEZ = 20;
+  function lista(k, L, fn) {
+    var n = (F.V.mais || {})[k] || POR_VEZ, r = L.length - n;
+    return { h: L.slice(0, n).map(fn).join(""), bt: r > 0 ? '<div class="mais-l ds-grupo">' + DS.botao({ tipo: "secundario", acao: "mais", rotulo: "Mostrar mais " + Math.min(POR_VEZ, r), dados: { k: k } }) + '<span class="conta-c">Mostrando ' + n + " de " + L.length + "</span></div>" : "" };
+  }
+  F.ACOES.mais = function (b) {
+    var k = b.dataset.k, M = F.V.mais = F.V.mais || {}, n = M[k] || POR_VEZ; M[k] = n + POR_VEZ;
+    F.aoRender(function () { var el = document.querySelectorAll('[data-lista="' + k + '"]>*')[n]; if (el) { el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); } });
+    F.rerender(true);
+  };
+  // "já passaram": ficam guardados atrás de um botão, abaixo do que vem pela frente
+  function passados(k, n, rotulo) { return n ? '<div class="mais-l">' + DS.botao({ tipo: "texto", acao: "passados", rotulo: rotulo + " (" + n + ")", dados: { k: k } }) + "</div>" : ""; }
+  F.ACOES.passados = function (b) { var P = F.V.passados = F.V.passados || {}; P[b.dataset.k] = 1; F.aoRender(function () { var el = document.getElementById("t-pass-" + b.dataset.k); if (el) el.focus({ preventScroll: true }); }); F.rerender(true); };
+  function verPassados(k) { return !!(F.V.passados || {})[k]; }
+  function aba(href, rot, n, atual) { return '<a href="' + href + '"' + (atual ? ' aria-current="page"' : "") + ">" + rot + (n != null ? ' <span class="ab-n">' + n + "</span>" : "") + "</a>"; }
+  function abas(rot, itens) { return '<div class="abas ds-grupo" role="group" aria-label="' + esc(rot) + '">' + itens.join("") + "</div>"; }
+
   function ebFilho(a) { return F.ehResp() ? F.primeiro(a.nome) + " · " + F.turmaDe(a).nome : F.turmaDe(a).nome; }
   function chegouBanner() {
     var v = F.V.chegou; if (!v) return "";
@@ -89,21 +108,25 @@ var R2 = (function () {
 
   // ---------- Agenda e eventos / provas ----------
   F.tela("agenda", "ambos", function (r) {
-    var a = F.filho(), aba = r.q.v == "provas" ? "provas" : "eventos", resp = F.ehResp();
+    var a = F.filho(), vista = r.q.v == "provas" ? "provas" : "eventos", resp = F.ehResp(), E = F.escolar(a);
     var h = chegouBanner() + ph(resp ? "Agenda da família" : ebFilho(a), resp ? "Agenda e eventos" : "Agenda e provas", resp ? "Eventos da escola para os seus filhos e as provas de " + esc(F.primeiro(a.nome)) + ". Confirme presença aqui: a escola vê quem vai, sem grupo de WhatsApp." : "Eventos da sua turma e o calendário de provas.");
-    h += '<div class="abas" role="group" aria-label="Ver"><a href="#/agenda"' + (aba == "eventos" ? ' aria-current="page"' : "") + ">Eventos</a><a href=\"#/agenda?v=provas\"" + (aba == "provas" ? ' aria-current="page"' : "") + ">Provas" + (resp ? " de " + esc(F.primeiro(a.nome)) : "") + "</a></div>";
-    if (aba == "provas") {
-      var E = F.escolar(a);
+    // abre no que vem pela frente; o que já passou fica guardado atrás de um botão, no fim
+    var L = eventos(), evP = L.filter(function (x) { return x.e.data >= HOJE; }), evA = L.filter(function (x) { return x.e.data < HOJE; }).reverse();
+    var PV = E.infantil ? [] : E.provas.slice().sort(function (x, y) { return x.data < y.data ? -1 : 1; }), pvP = PV.filter(function (p) { return p.data >= HOJE; }), pvA = PV.filter(function (p) { return p.data < HOJE; }).reverse();
+    h += abas("Ver", [aba("#/agenda", "Eventos", evP.length, vista == "eventos"), aba("#/agenda?v=provas", "Provas" + (resp ? " de " + esc(F.primeiro(a.nome)) : ""), E.infantil ? null : pvP.length, vista == "provas")]);
+    if (vista == "provas") {
       if (E.infantil) return h + '<p class="vazio">Na Educação Infantil não há provas. O acompanhamento é feito por relatório.</p>';
-      h += '<div class="evs">' + E.provas.map(function (p) {
-        var passou = p.data < HOJE;
-        return '<article class="ev">' + dataBox(p.data) + '<div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + '</div><div class="tx">' + esc(F.fdl(p.data)) + ", " + esc(F.rel(p.data)) + ". Conteúdo: " + esc(p.conteudo) + '.</div><div class="acoes">' + (passou ? F.st("Já feita", "ok") : p.data == HOJE ? F.st("Hoje", "al") : F.st("Vem aí", "in")) + "</div></article>";
-      }).join("") + "</div><p class=\"nota\">Calendário fictício do 4º bimestre. No portal real, vem do planejamento da coordenação.</p>";
-      return h;
+      var prova = function (p) {
+        return '<article class="ev">' + dataBox(p.data) + '<div class="tit">' + esc(p.tipo) + " de " + esc(p.disc) + '</div><div class="tx">' + esc(F.fdl(p.data)) + ", " + esc(F.rel(p.data)) + ". Conteúdo: " + esc(p.conteudo) + '.</div><div class="acoes ds-grupo">' + (p.data < HOJE ? F.st("Já feita", "ok") : p.data == HOJE ? F.st("Hoje", "al") : F.st("Vem aí", "in")) + "</div></article>";
+      };
+      var lp = lista("provas", pvP, prova);
+      h += pvP.length ? '<div class="evs" data-lista="provas">' + lp.h + "</div>" + lp.bt : '<p class="vazio">Nenhuma prova marcada daqui para a frente.</p>';
+      if (verPassados("provas")) { var la = lista("provas-a", pvA, prova); h += '<h2 class="sub-l" id="t-pass-provas" tabindex="-1">Já feitas</h2><div class="evs" data-lista="provas-a">' + la.h + "</div>" + la.bt; }
+      else h += passados("provas", pvA.length, "Ver as que já foram feitas");
+      return h + '<p class="nota">Calendário fictício do 4º bimestre. No portal real, vem do planejamento da coordenação.</p>';
     }
-    var L = eventos();
     if (!L.length) return h + '<p class="vazio">Nenhum evento para ' + (resp ? "os seus filhos" : "a sua turma") + " por enquanto.</p>";
-    h += '<div class="evs">' + L.map(function (x) {
+    var evento = function (x) {
       var e = x.e, rp = resposta(e.id), passou = e.data < HOJE, real = F.V.chegou && F.V.chegou.id == e.id;
       var acoes = "";
       if (e.confirma && !passou) {
@@ -112,8 +135,12 @@ var R2 = (function () {
         if (rp) acoes += '<span class="conta-c">' + (rp == "sim" ? "Presença confirmada." : "A escola sabe que você não vai.") + "</span>";
       } else if (!e.confirma) acoes = F.st("Só para saber", "in");
       else acoes = F.st("Já aconteceu", "");
-      return '<article class="ev' + (real ? " realce" : "") + '" id="ev-' + e.id + '">' + dataBox(e.data) + '<div class="tit">' + esc(e.titulo) + '</div><div class="tx">' + esc(F.fext(e.data)) + ", às " + esc(e.hora) + ". " + esc(e.local) + ".</div>" + (resp ? '<div class="meta">' + kids(x.kids) + "</div>" : "") + '<div class="acoes">' + acoes + "</div></article>";
-    }).join("") + "</div>";
+      return '<article class="ev' + (real ? " realce" : "") + '" id="ev-' + e.id + '">' + dataBox(e.data) + '<div class="tit">' + esc(e.titulo) + '</div><div class="tx">' + esc(F.fext(e.data)) + ", às " + esc(e.hora) + ". " + esc(e.local) + ".</div>" + (resp ? '<div class="meta ds-grupo">' + kids(x.kids) + "</div>" : "") + '<div class="acoes ds-grupo">' + acoes + "</div></article>";
+    };
+    var le = lista("eventos", evP, evento);
+    h += evP.length ? '<div class="evs" data-lista="eventos">' + le.h + "</div>" + le.bt : '<p class="vazio">Nenhum evento daqui para a frente.</p>';
+    if (verPassados("eventos") || (F.V.chegou && evA.some(function (x) { return x.e.id == F.V.chegou.id; }))) { var lq = lista("eventos-a", evA, evento); h += '<h2 class="sub-l" id="t-pass-eventos" tabindex="-1">Já aconteceram</h2><div class="evs" data-lista="eventos-a">' + lq.h + "</div>" + lq.bt; }
+    else h += passados("eventos", evA.length, "Ver os que já aconteceram");
     return h;
   });
   F.ACOES.presenca = function (b) {
@@ -127,20 +154,23 @@ var R2 = (function () {
 
   // ---------- Avisos ----------
   F.tela("avisos", "ambos", function (r) {
-    var L = avisos(), so = r.q.v == "nao-lidos", nl = naoLidos().length, resp = F.ehResp();
+    // abre nos não lidos quando há algum; o que foi lido agora continua na lista até sair da tela
+    var T = avisos(), nl = naoLidos().length, resp = F.ehResp(), LA = F.V.lidosAgora || {};
+    var so = r.q.v == "nao-lidos" || (r.q.v != "todos" && (nl > 0 || Object.keys(LA).length > 0));
     var h = chegouBanner() + ph(resp ? "Comunicados da escola" : F.turmaDe(F.filho()).nome, "Avisos", resp ? "Cada aviso diz para qual filho é. Toque em \"Li\" e a escola sabe que chegou; ela só lembra quem ainda não leu." : "Avisos da escola para a sua turma.");
-    h += '<div class="abas" role="group" aria-label="Filtro"><a href="#/avisos"' + (!so ? ' aria-current="page"' : "") + ">Todos</a><a href=\"#/avisos?v=nao-lidos\"" + (so ? ' aria-current="page"' : "") + ">Não lidos (" + nl + ")</a></div>";
-    if (so) L = L.filter(function (x) { return !lido(x.c.id); });
+    h += abas("Filtro", [aba("#/avisos?v=nao-lidos", "Não lidos", nl, so), aba("#/avisos?v=todos", "Todos", T.length, !so)]);
+    var L = so ? T.filter(function (x) { return x.c.pedeLeitura !== false && (!lido(x.c.id) || LA[x.c.id]); }) : T;
     if (!L.length) return h + '<p class="vazio">' + (so ? "Tudo lido. Nenhum aviso esperando você." : "Nenhum aviso por enquanto.") + "</p>";
-    h += '<div class="evs">' + L.map(function (x) {
+    var la = lista(so ? "avisos-nl" : "avisos", L, function (x) {
       var c = x.c, li = lido(c.id), real = F.V.chegou && F.V.chegou.id == c.id;
       return '<article class="ev' + (real ? " realce" : "") + '" id="av-' + esc(c.id) + '">' + dataBox(c.em.slice(0, 10)) + '<div class="tit">' + esc(c.titulo) + (c.novo ? ' <span class="selo-novo">Novo</span>' : "") + '</div><div class="tx">' + esc(c.texto) + "</div>" +
-        '<div class="meta">' + (resp ? kids(x.kids) + " " : "") + '<span class="conta-c">' + esc(c.por || "Escola") + ", " + esc(F.fdl(c.em.slice(0, 10))) + "</span></div>" +
-        '<div class="acoes">' + (c.pedeLeitura === false ? F.st("Sem confirmação", "") : li ? F.st("Lido " + (S().lidos[chave(c.id)] == HOJE ? "hoje" : "em " + F.fd(S().lidos[chave(c.id)])), "ok") : '<button class="bt ok" type="button" data-acao="li" data-id="' + esc(c.id) + '">' + ic("check") + "Li</button>") + "</div></article>";
-    }).join("") + "</div>";
+        '<div class="meta ds-grupo">' + (resp ? kids(x.kids) + " " : "") + '<span class="conta-c">' + esc(c.por || "Escola") + ", " + esc(F.fdl(c.em.slice(0, 10))) + "</span></div>" +
+        '<div class="acoes ds-grupo">' + (c.pedeLeitura === false ? F.st("Sem confirmação", "") : li ? F.st("Lido " + (S().lidos[chave(c.id)] == HOJE ? "hoje" : "em " + F.fd(S().lidos[chave(c.id)])), "ok") : '<button class="bt ok" type="button" data-acao="li" data-id="' + esc(c.id) + '">' + ic("check") + "Li</button>") + "</div></article>";
+    });
+    h += '<div class="evs" data-lista="' + (so ? "avisos-nl" : "avisos") + '">' + la.h + "</div>" + la.bt;
     return h;
   });
-  F.ACOES.li = function (b) { S().lidos[chave(b.dataset.id)] = HOJE; F.salvar(); F.toast("Leitura confirmada. A escola vê que você leu."); F.rerender(true); };
+  F.ACOES.li = function (b) { S().lidos[chave(b.dataset.id)] = HOJE; (F.V.lidosAgora = F.V.lidosAgora || {})[b.dataset.id] = 1; F.salvar(); F.toast("Leitura confirmada. A escola vê que você leu."); F.rerender(true); };
 
   // ---------- Frequência ----------
   F.tela("frequencia", "ambos", function () {
@@ -150,23 +180,28 @@ var R2 = (function () {
     if (E.infantil) return h;
     if (f.alerta.length) {
       h += f.alerta.map(function (x) {
-        return '<div class="alerta ' + x.nivel + '"><h3>' + (x.nivel == "pe" ? "Acima do limite" : "Atenção") + " em " + esc(x.nome) + "</h3><p>" + (resp ? esc(nome) + " já faltou" : "Você já faltou") + " a " + x.faltas + " de " + x.dadas + " aulas (" + F.num(x.pct) + "%). O limite é 25%: " + (x.falta25 ? "faltam " + F.plural(x.falta25, "falta", "faltas") + " para chegar nele." : "o limite foi atingido.") + "</p>" + (resp ? '<div class="acoes"><a class="bt ln" href="#/pedidos?novo=reuniao&amp;obs=' + encodeURIComponent("Conversar sobre as faltas em " + x.nome) + '">Conversar com a coordenação</a></div>' : "") + "</div>";
+        return '<div class="alerta ' + x.nivel + '"><h3>' + (x.nivel == "pe" ? "Acima do limite" : "Atenção") + " em " + esc(x.nome) + "</h3><p>" + (resp ? esc(nome) + " já faltou" : "Você já faltou") + " a " + x.faltas + " de " + x.dadas + " aulas (" + F.num(x.pct) + "%). O limite é 25%: " + (x.falta25 ? "faltam " + F.plural(x.falta25, "falta", "faltas") + " para chegar nele." : "o limite foi atingido.") + "</p>" + (resp ? '<div class="acoes ds-grupo"><a class="bt ln" href="#/pedidos?novo=reuniao&amp;obs=' + encodeURIComponent("Conversar sobre as faltas em " + x.nome) + '">Conversar com a coordenação</a></div>' : "") + "</div>";
       }).join("");
     } else h += '<div class="alerta ok"><h3>Tudo dentro do esperado</h3><p>Nenhuma matéria perto do limite de faltas.</p></div>';
-    h += '<section class="cx"><div class="cx-h"><h2>Por matéria</h2></div><div class="fq">' + f.L.map(function (x) {
+    h += '<section class="cx"><div class="cx-h"><h2>Por matéria</h2><p class="muted">Da que tem mais faltas para a que tem menos.</p></div><div class="fq">' + f.L.slice().sort(function (x, y) { return y.pct - x.pct; }).map(function (x) {
       return '<div class="fq-l"><div class="r"><b>' + esc(x.nome) + "</b><span>" + F.plural(x.faltas, "falta", "faltas") + " · " + F.num(x.pct) + '%</span></div><div class="fq-tr" aria-hidden="true"><i class="pre ' + x.nivel + '" style="width:' + Math.min(100, x.pct * 3) + '%"></i><u style="left:45%"></u><u style="left:60%"></u><u class="lim" style="left:75%"></u></div></div>';
     }).join("") + '</div><p class="fq-leg"><span>A barra vai até 33% de faltas.</span><span>Marcas: 15% (atenção), 20% (a escola liga) e 25% (limite).</span></p></section>';
     return h;
   });
 
   // ---------- Notas ----------
-  F.tela("notas", "ambos", function () {
+  F.tela("notas", "ambos", function (r) {
     var a = F.filho(), E = F.escolar(a), resp = F.ehResp(), nome = F.primeiro(a.nome);
     var h = ph(ebFilho(a), "Notas", "Notas fictícias. Na versão real, vêm do diário oficial da escola e só aparecem depois que o professor libera a etapa.");
     if (E.infantil) return h + '<div class="alerta in"><h3>Na Educação Infantil não há nota</h3><p>A avaliação é feita por acompanhamento e registro do desenvolvimento, sem objetivo de promoção (LDB, art. 31). O relatório do semestre aparece aqui quando a professora entrega.</p></div>';
     var esp = E.disc.filter(function (d) { return d.st4 == "espera"; }).length, lib = E.disc.filter(function (d) { return d.st4 == "liberada" && d.prova; }).length;
     if (esp) h += '<div class="alerta al"><h3>' + F.plural(esp, "nota do 4º bimestre ainda não foi liberada", "notas do 4º bimestre ainda não foram liberadas") + "</h3><p>A prova já aconteceu, mas o professor ainda não liberou a etapa no diário. A nota não sumiu: aparece aqui assim que for liberada" + (resp ? ", e você recebe o aviso." : ".") + "</p></div>";
-    h += '<section class="cx"><table class="notas"><thead><tr><th>Matéria</th><th class="n">1º bim.</th><th class="n">2º bim.</th><th class="n">3º bim.</th><th class="n">4º bim.</th><th class="n">Média do ano</th></tr></thead><tbody>' + E.disc.map(function (d) {
+    // filtros com contagem: o boletim abre inteiro (é o retrato do ano), e dá para ver só o que pede atenção
+    var baixa = E.disc.filter(function (d) { return media(d) < MEDIA || d.notas.some(function (x) { return x < MEDIA; }) || (d.st4 == "liberada" && d.b4 < MEDIA); }), sem4 = E.disc.filter(function (d) { return d.st4 != "liberada"; });
+    var fil = r.q.f == "baixa" ? "baixa" : r.q.f == "sem4" ? "sem4" : "todas", DL = fil == "baixa" ? baixa : fil == "sem4" ? sem4 : E.disc;
+    h += abas("Filtro", [aba("#/notas", "Todas as matérias", E.disc.length, fil == "todas"), aba("#/notas?f=baixa", "Com nota abaixo da média", baixa.length, fil == "baixa"), aba("#/notas?f=sem4", "Sem a nota do 4º", sem4.length, fil == "sem4")]);
+    if (!DL.length) return h + '<p class="vazio">' + (fil == "baixa" ? "Nenhuma nota abaixo da média." : "Todas as notas do 4º bimestre já saíram.") + "</p>";
+    h += '<section class="cx"><table class="notas"><thead><tr><th>Matéria</th><th class="n">1º bim.</th><th class="n">2º bim.</th><th class="n">3º bim.</th><th class="n">4º bim.</th><th class="n">Média do ano</th></tr></thead><tbody>' + DL.map(function (d) {
       var m = media(d), b4;
       if (d.st4 == "liberada") b4 = '<span class="' + (d.b4 < MEDIA ? "baixa" : "") + '">' + F.num(d.b4) + "</span>";
       else if (d.st4 == "espera") b4 = '<span class="esp">Aguardando o professor</span>';
@@ -191,7 +226,7 @@ var R2 = (function () {
     var h = ph(ebFilho(a), "Horário", "Turma " + esc(t.nome) + ", " + esc(t.sala) + ". Horário fictício da prévia.");
     if (E.infantil) return h + '<section class="cx"><h2>Rotina do dia</h2><ul class="lista">' + E.rotina.map(function (x) { return '<li><span class="h">' + x[0] + "</span><div><span class=\"t\">" + esc(x[1]) + "</span></div></li>"; }).join("") + "</ul></section>";
     var esc1 = +r.q.d >= 1 && +r.q.d <= 5 ? +r.q.d : dd.w, ehDia = esc1 == dd.w, dia = E.grade[esc1 - 1];
-    h += '<div class="abas" role="group" aria-label="Dia da semana">' + DSEM.map(function (n, i) { return '<a href="#/horario?d=' + (i + 1) + '"' + (esc1 == i + 1 ? ' aria-current="page"' : "") + ">" + n + (i + 1 == dd.w ? (dd.hoje ? " (hoje)" : " (próximo)") : "") + "</a>"; }).join("") + "</div>";
+    h += '<div class="abas ds-grupo" role="group" aria-label="Dia da semana">' + DSEM.map(function (n, i) { return '<a href="#/horario?d=' + (i + 1) + '"' + (esc1 == i + 1 ? ' aria-current="page"' : "") + ">" + n + (i + 1 == dd.w ? (dd.hoje ? " (hoje)" : " (próximo)") : "") + "</a>"; }).join("") + "</div>";
     h += '<section class="cx"><div class="cx-h"><h2>' + (ehDia ? (dd.hoje ? "Hoje" : "Próximo dia de aula") + ", " + esc(F.fext(dd.data)) : DSEM[esc1 - 1]) + '</h2></div><div class="hor">' + dia.map(function (disc, i) {
       var hr = E.horas[i], vivo = ehDia && dd.hoje, cls = vivo && ag >= hr[1] ? " foi" : vivo && ag >= hr[0] && ag < hr[1] ? " agora" : "";
       var d = E.disc.filter(function (x) { return x.nome == disc; })[0] || {};
@@ -204,30 +239,38 @@ var R2 = (function () {
   });
 
   // ---------- Ocorrências ----------
-  F.tela("ocorrencias", "ambos", function () {
+  F.tela("ocorrencias", "ambos", function (r) {
     var resp = F.ehResp(), a = F.filho(), L = S().oc.filter(function (o) { return o.aluno == a.id; }).sort(function (x, y) { return x.data < y.data ? 1 : -1; });
     var h = chegouBanner() + ph(ebFilho(a), "Ocorrências", resp ? "O registro completo do que a escola anotou. Toque em \"Estou ciente\" para a coordenação saber que você leu. Se quiser conversar, peça uma reunião." : "Um resumo dos registros sobre você. Os detalhes ficam com a sua família e a coordenação.");
     if (resp) F.filhos().forEach(function (id) {
       if (id == a.id) return; var n = S().oc.filter(function (o) { return o.aluno == id && !o.ciencia; }).length;
-      if (n) h += '<div class="alerta al"><p>' + F.kid(id) + " tem " + (n == 1 ? "uma ocorrência" : n + " ocorrências") + ' para dar ciência. <button class="lk" type="button" data-filho="' + id + '">Ver ' + F.artigo(F.AL[id]) + " " + esc(F.primeiro(F.AL[id].nome)) + "</button></p></div>";
+      if (n) h += '<div class="alerta al"><p>' + F.kid(id) + " tem " + (n == 1 ? "uma ocorrência" : n + " ocorrências") + ' para dar ciência.</p><div class="acoes ds-grupo"><button class="lk" type="button" data-filho="' + id + '">Ver ' + F.artigo(F.AL[id]) + " " + esc(F.primeiro(F.AL[id].nome)) + "</button></div></div>";
     });
     if (!L.length) return h + '<p class="vazio">Nenhuma ocorrência registrada para ' + (resp ? esc(F.primeiro(a.nome)) : "você") + ".</p>";
-    h += '<div class="evs">' + L.map(function (o) {
+    // responsável: abre no que espera a ciência dele; quem deu ciência agora continua na lista até sair da tela
+    var CA = F.V.cienteAgora || {}, falta = L.filter(function (o) { return !o.ciencia || CA[o.id]; }), nf = L.filter(function (o) { return !o.ciencia; }).length;
+    var so = resp && (r.q.v == "ciencia" || (r.q.v != "todas" && falta.length > 0));
+    if (resp) h += abas("Filtro", [aba("#/ocorrencias?v=ciencia", "Aguardando ciência", nf, so), aba("#/ocorrencias?v=todas", "Todas", L.length, !so)]);
+    if (so) L = falta;
+    if (!L.length) return h + '<p class="vazio">Nenhuma ocorrência esperando a sua ciência.</p>';
+    var k = so ? "oc-ciencia" : "oc";
+    var lo = lista(k, L, function (o) {
       var real = F.V.chegou && F.V.chegou.id == o.id;
-      if (!resp) return '<article class="ev' + (real ? " realce" : "") + '">' + dataBox(o.data) + '<div class="tit">' + esc(o.categoria) + '</div><div class="tx">' + esc(F.fdl(o.data)) + (o.hora ? ", " + esc(o.hora) : "") + ". O que a escola fez: " + esc(o.prov) + '</div><div class="acoes">' + (o.ciencia ? F.st("Sua família já leu", "ok") : F.st("Sua família foi avisada", "in")) + "</div></article>";
+      if (!resp) return '<article class="ev' + (real ? " realce" : "") + '">' + dataBox(o.data) + '<div class="tit">' + esc(o.categoria) + '</div><div class="tx">' + esc(F.fdl(o.data)) + (o.hora ? ", " + esc(o.hora) : "") + ". O que a escola fez: " + esc(o.prov) + '</div><div class="acoes ds-grupo">' + (o.ciencia ? F.st("Sua família já leu", "ok") : F.st("Sua família foi avisada", "in")) + "</div></article>";
       return '<article class="ev' + (real ? " realce" : "") + '" id="oc-' + esc(o.id) + '">' + dataBox(o.data) + '<div class="tit">' + esc(o.categoria) + ' <span class="conta-c">' + esc(o.id) + "</span></div>" +
         '<dl class="dl"><div><dt>Quando</dt><dd>' + esc(F.fdl(o.data)) + (o.hora ? ", " + esc(o.hora) : "") + (o.local ? ". " + esc(o.local) : "") + "</dd></div><div><dt>O que aconteceu</dt><dd>" + esc(o.relato) + "</dd></div><div><dt>O que a escola fez</dt><dd>" + esc(o.prov) + "</dd></div><div><dt>Quem registrou</dt><dd>" + esc(o.quem) + "</dd></div></dl>" +
-        '<div class="acoes">' + (o.ciencia ? F.st("Ciente: " + o.ciencia.por + ", " + F.fd(o.ciencia.em), "ok") : '<button class="bt ok" type="button" data-acao="ciente" data-id="' + esc(o.id) + '">' + ic("check") + "Estou ciente</button>") + '<a class="bt ln" href="#/pedidos?novo=reuniao&amp;obs=' + encodeURIComponent("Sobre a ocorrência " + o.id) + '">Quero conversar</a></div></article>';
-    }).join("") + "</div>";
+        '<div class="acoes ds-grupo">' + (o.ciencia ? F.st("Ciente: " + o.ciencia.por + ", " + F.fd(o.ciencia.em), "ok") : '<button class="bt ok" type="button" data-acao="ciente" data-id="' + esc(o.id) + '">' + ic("check") + "Estou ciente</button>") + '<a class="bt ln" href="#/pedidos?novo=reuniao&amp;obs=' + encodeURIComponent("Sobre a ocorrência " + o.id) + '">Quero conversar</a></div></article>';
+    });
+    h += '<div class="evs" data-lista="' + k + '">' + lo.h + "</div>" + lo.bt;
     return h;
   });
   F.ACOES.ciente = function (b) {
     var o = S().oc.filter(function (x) { return x.id == b.dataset.id; })[0]; if (!o) return;
-    o.ciencia = { em: HOJE, por: F.conta().nome.split(" ")[0] + " (" + F.conta().par.toLowerCase() + ")" }; F.salvar();
+    o.ciencia = { em: HOJE, por: F.conta().nome.split(" ")[0] + " (" + F.conta().par.toLowerCase() + ")" }; F.salvar(); (F.V.cienteAgora = F.V.cienteAgora || {})[o.id] = 1;
     var li = b.closest(".pi");
     F.toast("Ciência registrada. A coordenação vê que você leu.");
     if (li && !F.reduz) { li.classList.add("sai"); setTimeout(function () { F.rerender(true); }, 330); } else F.rerender(true);
   };
 
-  return { eventos: eventos, avisos: avisos, naoLidos: naoLidos, lido: lido, resposta: resposta, chave: chave, autorizados: autorizados, vence: vence, propostas: propostas, freq: freq, media: media, provasSemana: provasSemana, pendencias: pendencias, ph: ph, ebFilho: ebFilho, chegouBanner: chegouBanner, dataBox: dataBox, kids: kids, diaAulas: diaAulas, PROX: DADOS_PROX, MEDIA: MEDIA };
+  return { eventos: eventos, avisos: avisos, naoLidos: naoLidos, lido: lido, resposta: resposta, chave: chave, autorizados: autorizados, vence: vence, propostas: propostas, freq: freq, media: media, provasSemana: provasSemana, pendencias: pendencias, ph: ph, ebFilho: ebFilho, lista: lista, passados: passados, verPassados: verPassados, aba: aba, abas: abas, chegouBanner: chegouBanner, dataBox: dataBox, kids: kids, diaAulas: diaAulas, PROX: DADOS_PROX, MEDIA: MEDIA };
 })();

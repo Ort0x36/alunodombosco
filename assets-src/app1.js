@@ -23,7 +23,7 @@ var F = (function () {
     S = DF.estadoInicial(B); api.S = S; salvar();
     contaId = null; gravarLS(KC, null); filhoSel = {}; gravarLS(KF, null); gravarLS("pfa-instalar", null);
     try { sessionStorage.removeItem("pfa-inst-agora"); } catch (e) { }
-    V.depois = null; V.chegou = null; V.novaProp = V.novoPed = V.remOk = V.exPed = null;
+    V.depois = null; V.chegou = null; V.novaProp = V.novoPed = V.remOk = V.exPed = null; V.mais = V.passados = V.lidosAgora = V.cienteAgora = null;
   }
 
   // ---------- contas ----------
@@ -141,7 +141,7 @@ var F = (function () {
     if (t.perm == "fin") return c.tipo == "resp" && c.fin.length > 0;
     return false;
   }
-  var manterRolagem = false, focarTitulo = true, ultimaRota = "";
+  var manterRolagem = false, focarTitulo = true, ultimaRota = "", ultimoMod = null;
   function render() {
     var r = rota(), app = document.getElementById("app"), ent = document.getElementById("entrada"), body = document.body;
     fecharMenu();
@@ -167,6 +167,8 @@ var F = (function () {
     ent.hidden = true; app.hidden = false;
     body.className = "com-perfil " + (c.tipo == "resp" ? "com-resp" : c.tipo == "ex" ? "com-ex" : "com-aluno");
     montarTopo(); montarMenu(); montarAbas();
+    // ao trocar de tela, as listas voltam ao começo (o "Mostrar mais", os já passados e o que foi lido ou ciente agora)
+    if (r.mod != ultimoMod) { V.mais = V.passados = V.lidosAgora = V.cienteAgora = null; ultimoMod = r.mod; }
     var html;
     if (!TELAS[r.mod]) html = TELAS.naoachei.fn(r);
     else if (!pode(r.mod)) html = TELAS.semacesso.fn(r);
@@ -242,7 +244,7 @@ var F = (function () {
         h += '<p class="mt">' + esc(g[0]) + "</p><ul>" + g[1].map(function (it) {
           var n = contagem(it[0]);
           return '<li><a href="#/' + it[0] + '"' + (r.mod == it[0] ? ' aria-current="page"' : "") + ">" + ic(it[2]) + "<span>" + esc(it[1]) + "</span>" + (n ? '<span class="n" aria-label="' + n + ' pendentes">' + n + "</span>" : "") + "</a></li>";
-        }).join("") + (g[0] == "Conta" ? '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>" + (window.DECISOES && DECISOES.familiaSair ? "Sair" : "Trocar de perfil") + "</span></a></li>" : "") + "</ul>";
+        }).join("") + (g[0] == "Conta" ? (window.DECISOES && DECISOES.familiaSair ? '<li class="li-sair">' + DS.botao({ tipo: "sair", href: "#/", rotulo: "Sair", largo: true, dados: { sair: 1 } }) + "</li>" : '<li><a href="#/" data-sair="1">' + ic("voltar") + "<span>Trocar de perfil</span></a></li>") : "") + "</ul>";
       });
     }
     box.innerHTML = h;

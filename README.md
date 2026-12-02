@@ -92,3 +92,20 @@ Pedido do Wendel (01/12/2026): sem o rodapé de página, nem no login nem dentro
 - **Ponte (FA6):** o realce do item que chega aparece no claro e no escuro.
 - **Decisões do Wendel (`assets-src/decisoes.js`):** `alunoSoDele` (o "Precisa de você" do aluno só com o que é dele) e `familiaSair` ("Trocar de perfil" virou "Sair"). Para voltar atrás, troque para `false` e gere de novo.
 - **Restaurar a prévia:** volta exatamente ao estado inicial (sem conta, filho padrão, aviso Instalar de novo, tela de entrada). A aparência escolhida fica.
+
+## Rodada "Sair em vermelho, nada colado, pouca rolagem" (01/12/2026)
+
+- **Sair em vermelho:** o "Sair" do menu, "Sair deste aparelho" e "Sair de todos" usam `DS.botao({ tipo: "sair" })` (classe `ds-bt-sair` do DS: texto, contorno e ícone vermelhos, fundo transparente, tokens `--sair-t` e `--sair-f` no claro e no escuro). O vermelho vem só do DS, igual ao da Equipe. "Restaurar a prévia" e as outras ações não mudaram.
+- **Nada colado:** todo grupo de botões e etiquetas tem a classe `ds-grupo` (8 px entre eles, na linha e na coluna). No máximo 2 etiquetas por linha.
+- **Listas longas (`R2.lista`, `R2.abas`, `R2.aba`, `R2.passados` em `app2.js`):** abrem no que importa agora, com abas de contagem; "Mostrar mais" depois de 20 itens, com o foco no primeiro novo.
+  - Agenda: o que vem pela frente; o que passou em "Ver os que já aconteceram" (provas: "Ver as que já foram feitas").
+  - Avisos: "Não lidos" quando há algum; o que foi lido agora fica na lista até sair da tela.
+  - Ocorrências (responsável): "Aguardando ciência" quando há alguma.
+  - Pedidos: "Meus pedidos" antes do formulário, abrindo em "Em aberto".
+  - Notas: filtros "Todas as matérias", "Com nota abaixo da média" e "Sem a nota do 4º"; no celular, cada matéria em duas linhas.
+  - Frequência: da matéria com mais faltas para a com menos.
+- **Telas com muitas opções:** "O que você precisa?" agrupado por assunto, em duas colunas no celular; o menu do celular em duas colunas por grupo; em Minha conta, vínculo e login dos filhos numa seção só e "Neste aparelho" (instalar e aparência) juntos.
+- **Texto com dado vazio:** o teste varre todas as telas de todos os perfis atrás de `undefined`, `NaN`, `null`, "às" ou "em" soltos e "·" sobrando (nada encontrado).
+- **Linha destacada (ponte, `?ir=`):** respiro igual dos dois lados (`padding-inline:14px` nas linhas de lista).
+- **Login no computador:** o texto do painel azul fica na coluna do logo (o `.hero` não centraliza mais), como na Equipe.
+- **Menu aberto:** o cabeçalho de cada tela (`.ph`, que também é um `<header>`) cobria o menu e o botão de fechar; a regra do menu aberto agora vale só para o topo do site (`#hd`); e a troca de filho some enquanto o menu está aberto (cobria o começo do menu).

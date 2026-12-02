@@ -52,8 +52,10 @@
   F.ACOES["inst-abrir"] = function () { mostrar(); };
 
   // bloco em Minha conta
-  F.blocoInstalar = function () {
-    if (standalone()) return '<section class="cx" id="instalar"><div class="cx-h"><h2>App no aparelho</h2></div><p class="muted">O portal já está instalado neste aparelho.</p></section>';
-    return '<section class="cx" id="instalar"><div class="cx-h"><h2>App no aparelho</h2></div><p class="muted">Instale o portal para abrir direto da tela de início, como um app. Não precisa de loja.</p><div class="acoes" style="margin-top:12px"><button class="bt" type="button" data-acao="inst-abrir">' + ic("baixar") + "Instalar o app</button></div></section>";
+  // extra: o que mais é "deste aparelho" (a aparência, em Minha conta), na mesma seção, para rolar menos
+  F.blocoInstalar = function (extra) {
+    extra = extra || "";
+    if (standalone()) return '<section class="cx" id="instalar"><div class="cx-h"><h2>Neste aparelho</h2></div><p class="muted">O portal já está instalado neste aparelho.</p>' + extra + "</section>";
+    return '<section class="cx" id="instalar"><div class="cx-h"><h2>Neste aparelho</h2></div><p class="muted">Instale o portal para abrir direto da tela de início, como um app. Não precisa de loja.</p><div class="acoes ds-grupo" style="margin-top:12px"><button class="bt" type="button" data-acao="inst-abrir">' + ic("baixar") + "Instalar o app</button></div>" + extra + "</section>";
   };
 })();
